@@ -25,6 +25,7 @@ const login: React.FC = () => {
 
   const [registerDialogOpen, setRegisterDialogOpen] = React.useState(false)
   const [forgotPasswordOpen, setForgotPasswordOpen] = React.useState(false)
+  const [clenDialogOpen, setClenDialogOpen] = React.useState(false)
 
   const auth = useAuth()
   const { login } = useAuthRepository()
@@ -112,6 +113,12 @@ const login: React.FC = () => {
       >
         Registrace
       </Button>
+      <Button
+        sx={{ width: '100%', py: 1, mt: 1, mx: 'auto' }}
+        variant="outlined" onClick={() => setClenDialogOpen(true)}
+      >
+        Nefunguje vám přihlášení pomocí &#34;člen&#34;?
+      </Button>
       <SimpleDialog
         open={forgotPasswordOpen}
         onClose={() => setForgotPasswordOpen(false)}
@@ -127,7 +134,16 @@ const login: React.FC = () => {
         title={'Registrace'}
       >
         <Box m={3}>
-          Abychom zabránili registraci lidí, kteří nejsou v našich oddílech, může registraci udělat pouze vedoucí. Prosím, kontaktujte <Link href={Routes.contacts}>některého z vedoucích</Link>  a požádejte ho o vytvoření účtu.
+          Abychom zabránili registraci lidí, kteří nejsou v našich oddílech, může registraci udělat pouze vedoucí. Prosím, kontaktujte <Link href={Routes.contacts}>některého z vedoucích vašeho oddílu</Link>  a požádejte o vytvoření účtu.
+        </Box>
+      </SimpleDialog>
+      <SimpleDialog
+        open={clenDialogOpen}
+        onClose={() => setClenDialogOpen(false)}
+        title={'Přihlášení pomocí přihlašovacího jména "Člen"'}
+      >
+        <Box m={3}>
+          Šlo pouze o dočasné řešení. Prosím, kontaktujte <Link href={Routes.contacts}>některého z vedoucích vašeho oddílu</Link> a požádejte o vytvoření vlastního účtu.
         </Box>
       </SimpleDialog>
     </Container>
