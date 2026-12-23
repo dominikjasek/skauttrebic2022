@@ -29,6 +29,19 @@ export const useApiCall = (options = defaultApiCallOptions) => {
 
       return config
     })
+
+    // A stored JWT the API no longer accepts (e.g. issued before the Strapi 5 upgrade)
+    // makes every request fail with 401, even for public data. Drop it and retry anonymously.
+    apiCall.interceptors.response.use(undefined, async (error) => {
+      const config = error.config
+      if (error.response?.status === 401 && config?.headers?.Authorization && !config._jwtRetried) {
+        new JwtCookieStorage().delete()
+        config._jwtRetried = true
+        delete config.headers.Authorization
+        return apiCall.request(config)
+      }
+      return Promise.reject(error)
+    })
   }
 
   return apiCall
