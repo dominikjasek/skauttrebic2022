@@ -32,7 +32,11 @@ export const PostIdPage: NextPage = () => {
   }
 
   const { data: post, isLoading, isFetched } = useQuery(['post', postId], async () => {
-    const postData = await getPost(Number(postId))
+    const postData = await getPost(postId as string)
+    if (!postData.data) {
+      await router.replace('/404')
+      return null
+    }
     const isPostPrivate = postData.data.attributes.title === null
     if (isPostPrivate){
       if (user === null) await router.replace(Routes.login + `?redirect=${router.asPath}`)
@@ -41,19 +45,20 @@ export const PostIdPage: NextPage = () => {
 
     return postData
   }, { enabled: router.isReady })
-  const { data: comments, isLoading: isCommentsLoading } = useQuery(['comments', postId], () => getComments(Number(postId)), { enabled: router.isReady })
+  const postDocumentId = post?.data?.documentId
+  const { data: comments, isLoading: isCommentsLoading } = useQuery(['comments', postId], () => getComments(postDocumentId as string), { enabled: !!postDocumentId })
   const { mutateAsync: submitCreateComment, isLoading: isCommentSubmitLoading } = useMutation(['create-comment', postId], async (content: string) => {
-    await createComment(Number(postId), content)
+    await createComment(postDocumentId as string, content)
     await invalidateData()
   })
-  const { mutateAsync: submitDeleteComment } = useMutation(['create-comment', postId], async (commentId: number) => {
-    await deleteComment(Number(postId), commentId)
+  const { mutateAsync: submitDeleteComment } = useMutation(['delete-comment', postId], async (commentId: string) => {
+    await deleteComment(postDocumentId as string, commentId)
     await invalidateData()
   })
 
-  if (!isFetched || isLoading || isCommentsLoading) return <Loading />
+  if (!isFetched || isLoading || (!!postDocumentId && isCommentsLoading)) return <Loading />
 
-  if (!post) {
+  if (!post?.data) {
     throw new Error('Post was not fetched successfully')
   }
 
@@ -74,7 +79,7 @@ export const PostIdPage: NextPage = () => {
       <Divider sx={{ my: 2 }}></Divider>
       <Html html={ post.data.attributes.content } />
       {
-        post.data.attributes.files?.data?.length &&
+        !!post.data.attributes.files?.data?.length &&
           <Attachments files={post.data.attributes.files.data} />
       }
       {

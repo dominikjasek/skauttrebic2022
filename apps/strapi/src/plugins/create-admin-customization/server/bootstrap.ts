@@ -1,18 +1,28 @@
-'use strict';
+import { sendEmailToNewStrapiUser } from '../../../extensions/email/use-cases/sendEmailToNewStrapiUser';
 
-const { getAbsoluteAdminUrl } = require('@strapi/utils');
-const sendEmailToNewStrapiUser = require('./../../../extensions/email/use-cases/sendEmailToNewStrapiUser');
+const SUPER_ADMIN_ROLE_CODE = 'strapi-super-admin'
 
-const SUPER_ADMIN_ROLE_ID = 1
+/** Role ids from an admin user create payload (ids, strings, objects or { connect }). */
+const roleIds = (roles: any): number[] => {
+  const list = Array.isArray(roles) ? roles : [...(roles?.connect ?? []), ...(roles?.set ?? [])]
+  return list
+    .map((role: any) => (typeof role === 'object' && role !== null ? role.id : role))
+    .map(Number)
+    .filter((id: number) => !Number.isNaN(id))
+}
 
-module.exports = async ({ strapi }) => {
-  // bootstrap phase
+export default async ({ strapi }) => {
   strapi.db.lifecycles.subscribe({
     models: ['admin::user'],
 
     async beforeCreate(event) {
       // Do not allow to create super admin user
-      if (event.params.data.roles.includes(SUPER_ADMIN_ROLE_ID)) {
+      const superAdminRole = await strapi.db.query('admin::role').findOne({
+        where: { code: SUPER_ADMIN_ROLE_CODE },
+        select: ['id'],
+      })
+      const ids = roleIds(event.params.data.roles)
+      if (superAdminRole && ids.includes(superAdminRole.id)) {
         const isAllowedToCreateSuperAdmin = process.env.ALLOW_CREATE_SUPER_ADMIN_STRAPI_USER === '1' || process.env.ALLOW_CREATE_SUPER_ADMIN_STRAPI_USER === 'true'
         if (!isAllowedToCreateSuperAdmin) {
           throw new Error('Uživatele s rolí Super Admin může vytvořit jenom programátor webu - Šíša.')

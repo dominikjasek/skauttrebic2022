@@ -9,7 +9,7 @@ import { useUser } from '~/src/api/auth/context/AuthContext'
 
 interface CommentsProps {
     comments: GetCommentsQuery['findAllFlat']
-    onDeleteClick: (commentId: number) => void
+    onDeleteClick: (commentId: string) => void
 }
 
 export const Comments: React.FC<CommentsProps> = ({ comments, onDeleteClick }) => {
@@ -35,10 +35,10 @@ export const Comments: React.FC<CommentsProps> = ({ comments, onDeleteClick }) =
                     <PersonAvatar fullName={comment.author?.name ?? 'Anonym'} />
                   }
                   action={
-                    comment.author?.id === user?.id ?
+                    user && String(comment.author?.id) === String(user.id) ?
                       <IconButton onClick={() => {
                         confirmDialog('Opravdu chcete smazat tento kometář?', () => {
-                          onDeleteClick(comment.id)
+                          onDeleteClick(String(comment.id))
                         })
                       }
                       } aria-label="settings">

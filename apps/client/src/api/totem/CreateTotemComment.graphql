@@ -1,5 +1,5 @@
-mutation CreateTotemComment($relation: String!, $authorId: Id!, $authorName: String!, $content: String!) {
-    createComment(
+mutation CreateTotemComment($relation: String!, $authorId: ID!, $authorName: String!, $content: String!) {
+    getCreateComment(
         input: {
             relation: $relation
             content: $content

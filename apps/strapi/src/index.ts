@@ -1,18 +1,22 @@
-export default {
-  /**
-   * An asynchronous register function that runs before
-   * your application is initialized.
-   *
-   * This gives you an opportunity to extend code.
-   */
-  register(/*{ strapi }*/) {},
+import { registerPostPublishingMiddleware } from './bootstrap/post-publishing';
+import { runDataMigrations } from './bootstrap/data-migrations';
 
-  /**
-   * An asynchronous bootstrap function that runs before
-   * your application gets started.
-   *
-   * This gives you an opportunity to set up your data model,
-   * run jobs, or perform some special logic.
-   */
-  bootstrap(/*{ strapi }*/) {},
+export default {
+  register({ strapi }) {
+    registerPostPublishingMiddleware(strapi);
+
+    // These content types are post-processed by custom REST controllers (hiding
+    // confidential posts, phone numbers, galleries). GraphQL resolvers bypass those
+    // controllers, so don't expose them through GraphQL at all.
+    const extension = strapi.plugin('graphql')?.service('extension');
+    if (extension) {
+      for (const uid of ['api::post.post', 'api::troop-contact.troop-contact', 'api::photo-gallery.photo-gallery']) {
+        extension.shadowCRUD(uid).disableQueries();
+      }
+    }
+  },
+
+  async bootstrap({ strapi }) {
+    await runDataMigrations(strapi);
+  },
 };

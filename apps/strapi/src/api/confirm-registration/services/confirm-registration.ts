@@ -1,25 +1,34 @@
-import auth from '@strapi/admin/server/services/auth';
+import crypto from 'crypto';
+
+const USER_UID = 'plugin::users-permissions.user';
+
+const tokensMatch = (expected: string | null | undefined, given: string) => {
+  if (!expected) return false
+  const a = Buffer.from(expected)
+  const b = Buffer.from(given)
+  return a.length === b.length && crypto.timingSafeEqual(a, b)
+}
 
 export default {
   confirm: async (hash: string, id: string, newPassword: string) => {
-    const hashPassword = await auth.hashPassword(newPassword);
-
-    const user = await strapi.query('plugin::users-permissions.user').update({
-      where: { resetPasswordToken: hash, id },
-      data: { resetPasswordToken: null, password: hashPassword, confirmed: true },
-    });
-
-    if (user===null) {
+    const user = await strapi.db.query(USER_UID).findOne({ where: { id }, select: ['id', 'resetPasswordToken'] })
+    if (!user || !tokensMatch(user.resetPasswordToken, hash)) {
       throw new Error('Hash is not valid. It was probably already used.')
     }
 
-    // return strapi.service('plugin::users-permissions.jwt').issue({
-    //   id: user.id,
-    // })
+    const { password } = await strapi
+      .plugin('users-permissions')
+      .service('user')
+      .ensureHashedPasswords({ password: newPassword })
+
+    await strapi.db.query(USER_UID).update({
+      where: { id: user.id, resetPasswordToken: hash },
+      data: { resetPasswordToken: null, password, confirmed: true },
+    })
   },
 
   validate: async (id: string) => {
-    const user = await strapi.entityService.findOne('plugin::users-permissions.user', id);
-    return { isAllowedToSetPassword: user.resetPasswordToken !== null }
+    const user = await strapi.db.query(USER_UID).findOne({ where: { id }, select: ['resetPasswordToken'] })
+    return { isAllowedToSetPassword: !!user && user.resetPasswordToken !== null }
   }
 };

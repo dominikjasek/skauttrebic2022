@@ -1,5 +1,5 @@
 mutation CreateComment($relation: String!, $content: String!) {
-    createComment(
+    getCreateComment(
         input: {
             relation: $relation
             content: $content

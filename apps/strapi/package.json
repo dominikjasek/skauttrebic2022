@@ -4,18 +4,13 @@
   "version": "0.1.0",
   "description": "CMS pro rikitantrebic.cz",
   "scripts": {
-    "translate-admin": "cp -a ./src/admin/translations/admin/. ./node_modules/@strapi/admin/admin/src/translations/",
-    "translate-upload-plugin": "cp -a ./src/admin/translations/plugins/upload/. ./node_modules/@strapi/plugin-upload/admin/src/translations",
-    "translate-strapi-plugin-content-type-builder": "cp -a ./src/admin/translations/plugins/plugin-content-type-builder/. ./node_modules/@strapi/plugin-content-type-builder/admin/src/translations",
-    "translate": "yarn translate-admin && yarn translate-upload-plugin && yarn translate-strapi-plugin-content-type-builder",
     "cs": "config-sync",
     "cs-export": "yarn cs e -y",
     "dev": "strapi develop",
     "start": "strapi start",
     "build": "strapi build",
     "strapi": "strapi",
-    "lint": "eslint",
-    "postinstall": "yarn patch-package && yarn translate"
+    "lint": "eslint"
   },
   "imports": {
     "#config/*": "./config/*",
@@ -24,26 +19,30 @@
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^5.41.0",
     "@typescript-eslint/parser": "^5.41.0",
-    "eslint": "8.26.0"
+    "eslint": "8.26.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0"
   },
   "dependencies": {
-    "@_sh/strapi-plugin-ckeditor": "^1.1.2",
-    "@strapi/plugin-color-picker": "^4.4.6",
-    "@strapi/plugin-documentation": "^4.4.6",
-    "@strapi/plugin-graphql": "^4.4.6",
-    "@strapi/plugin-i18n": "^4.4.6",
-    "@strapi/plugin-users-permissions": "^4.4.6",
-    "@strapi/provider-email-amazon-ses": "^4.5.0",
-    "@strapi/provider-upload-aws-s3": "^4.4.6",
-    "@strapi/strapi": "^4.4.6",
-    "better-sqlite3": "7.6.2",
-    "patch-package": "^6.5.0",
+    "@_sh/strapi-plugin-ckeditor": "^8.0.0",
+    "@strapi/plugin-color-picker": "5.66.0",
+    "@strapi/plugin-documentation": "5.66.0",
+    "@strapi/plugin-graphql": "5.66.0",
+    "@strapi/plugin-users-permissions": "5.66.0",
+    "@strapi/provider-email-amazon-ses": "5.66.0",
+    "@strapi/provider-upload-aws-s3": "5.66.0",
+    "@strapi/strapi": "5.66.0",
+    "@types/node": "^22.0.0",
+    "koa-bodyparser": "4.4.1",
     "pg": "^8.13.0",
-    "postinstall-postinstall": "^2.1.0",
-    "strapi-plugin-comments": "^2.2.0",
-    "strapi-plugin-config-sync": "^1.0.4",
-    "strapi-plugin-email-designer": "^2.1.1",
-    "strapi-plugin-populate-deep": "^3.0.1"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.3",
+    "strapi-plugin-comments": "3.2.6",
+    "strapi-plugin-config-sync": "^3.3.0",
+    "strapi-v5-plugin-populate-deep": "^4.3.3",
+    "styled-components": "^6.1.19",
+    "typescript": "^5.6.3"
   },
   "author": {
     "name": "A Strapi developer"
@@ -52,7 +51,7 @@
     "uuid": "e2a087ca-04cc-46f3-a6bf-16984201564a"
   },
   "engines": {
-    "node": "16.16.0",
+    "node": ">=22.0.0 <=26.x.x",
     "npm": ">=6.0.0"
   },
   "license": "MIT"

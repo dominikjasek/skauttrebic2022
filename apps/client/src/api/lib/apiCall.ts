@@ -12,7 +12,10 @@ const defaultApiCallOptions: ApiCallOptions = {
 export const useApiCall = (options = defaultApiCallOptions) => {
   const apiCall = axios.create({
     baseURL: process.env.API_URL,
-    headers: {},
+    headers: {
+      // Strapi 5: keep the v4 response shape ({ data: { id, attributes } })
+      'Strapi-Response-Format': 'v4',
+    },
   })
 
   if (options.useJwt) {

@@ -19,8 +19,7 @@ export default [
   {
     name: 'strapi::cors',
     config: {
-      enabled: true,
-      headers: ['Content-Type', 'Authorization', 'Origin', 'Accept'],
+      headers: ['Content-Type', 'Authorization', 'Origin', 'Accept', 'Strapi-Response-Format'],
       origin: '*',
     }
   },
@@ -28,6 +27,7 @@ export default [
   'strapi::logger',
   'strapi::query',
   'strapi::body',
+  'global::block-sensitive-filters',
   'strapi::session',
   'strapi::favicon',
   'strapi::public',

@@ -11,9 +11,5 @@
   "dependencies": {},
   "author": {
     "name": "Dominik Jašek"
-  },
-  "engines": {
-    "node": "14.20.0",
-    "npm": ">=6.0.0"
   }
 }

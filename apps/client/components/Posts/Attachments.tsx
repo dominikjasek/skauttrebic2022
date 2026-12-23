@@ -1,10 +1,10 @@
 import React from 'react'
-import { UploadFileEntity } from '~/src/api/gql/graphql'
+import { FileItem } from '~/src/api/strapiTypes'
 import { Box, Divider, Stack, Typography } from '@mui/material'
 import { DownloadButton } from '~/components/Button/DownloadButton/DownloadButton'
 
 interface AttachmentsProps {
-    files: UploadFileEntity[]
+    files: FileItem[]
 }
 
 export const Attachments: React.FC<AttachmentsProps> = ({ files }) => {

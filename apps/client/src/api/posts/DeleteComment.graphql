@@ -1,5 +1,5 @@
-mutation DeleteComment($relation: String!, $id: Id!) {
-    removeComment(
+mutation DeleteComment($relation: String!, $id: ID!) {
+    getRemoveComment(
         input: {
             id: $id
             relation: $relation

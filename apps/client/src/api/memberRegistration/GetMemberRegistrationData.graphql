@@ -5,7 +5,7 @@ query GetMemberRegistrationData {
                 title
                 content
                 visible
-                files {
+                files: files_connection(pagination: {limit: -1}) {
                     data {
                         attributes {
                             name

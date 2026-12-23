@@ -38,7 +38,6 @@
   "button.model.create": "Vytvořit nový Typ obsahu",
   "button.single-types.create": "Vytvořit nový samostatný typ",
   "component.repeatable": "(opakující)",
-  "components.SelectComponents.displayed-value": "Vybráno {number, plural, =0 {0 komponent} one {# komponenta} other {# komponenty}}",
   "components.componentSelect.no-component-available": "Už jste přidali všechny komponenty",
   "components.componentSelect.no-component-available.with-search": "Nenašel se žádný komponent splňující výraz",
   "components.componentSelect.value-component": "Označené komponenty: {number} (zadejte hledaný text)",

@@ -14,12 +14,8 @@ export type Scalars = {
   Float: number;
   /** A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar. */
   DateTime: any;
-  /** Id as string or int */
-  Id: any;
   /** The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf). */
   JSON: any;
-  /** The `Upload` scalar type represents a file upload. */
-  Upload: any;
 };
 
 export type BooleanFilterInput = {
@@ -36,6 +32,7 @@ export type BooleanFilterInput = {
   lt?: InputMaybe<Scalars['Boolean']>;
   lte?: InputMaybe<Scalars['Boolean']>;
   ne?: InputMaybe<Scalars['Boolean']>;
+  nei?: InputMaybe<Scalars['Boolean']>;
   not?: InputMaybe<BooleanFilterInput>;
   notContains?: InputMaybe<Scalars['Boolean']>;
   notContainsi?: InputMaybe<Scalars['Boolean']>;
@@ -48,9 +45,18 @@ export type BooleanFilterInput = {
 
 export type Clubroom = {
   __typename?: 'Clubroom';
+  /** @deprecated Use root level fields instead */
+  attributes: Clubroom;
   content?: Maybe<Scalars['String']>;
   createdAt?: Maybe<Scalars['DateTime']>;
-  photos?: Maybe<UploadFileRelationResponseCollection>;
+  /** @deprecated Use root level fields instead */
+  data: Clubroom;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
+  photos: Array<Maybe<UploadFile>>;
+  photos_connection?: Maybe<UploadFileRelationResponseCollection>;
+  publishedAt?: Maybe<Scalars['DateTime']>;
   title?: Maybe<Scalars['String']>;
   updatedAt?: Maybe<Scalars['DateTime']>;
 };
@@ -62,50 +68,34 @@ export type ClubroomPhotosArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
-export type ClubroomEntity = {
-  __typename?: 'ClubroomEntity';
-  attributes?: Maybe<Clubroom>;
-  id?: Maybe<Scalars['Id']>;
-};
 
-export type ClubroomEntityResponse = {
-  __typename?: 'ClubroomEntityResponse';
-  data?: Maybe<ClubroomEntity>;
+export type ClubroomPhotos_ConnectionArgs = {
+  filters?: InputMaybe<UploadFileFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
 export type ClubroomInput = {
   content?: InputMaybe<Scalars['String']>;
-  photos?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
+  locale?: InputMaybe<Scalars['String']>;
+  photos?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
   title?: InputMaybe<Scalars['String']>;
 };
 
 export type CommentAuthor = {
   __typename?: 'CommentAuthor';
   avatar?: Maybe<Scalars['String']>;
-  email?: Maybe<Scalars['String']>;
-  id?: Maybe<Scalars['Id']>;
+  email: Scalars['String'];
+  id?: Maybe<Scalars['ID']>;
   name: Scalars['String'];
 };
 
-export type CommentFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<CommentFiltersInput>>>;
-  approvalStatus?: InputMaybe<StringFilterInput>;
-  authorAvatar?: InputMaybe<StringFilterInput>;
-  authorEmail?: InputMaybe<StringFilterInput>;
-  authorId?: InputMaybe<StringFilterInput>;
-  authorName?: InputMaybe<StringFilterInput>;
-  authorUser?: InputMaybe<UsersPermissionsUserFiltersInput>;
-  blockReason?: InputMaybe<StringFilterInput>;
-  blocked?: InputMaybe<BooleanFilterInput>;
-  blockedThread?: InputMaybe<BooleanFilterInput>;
-  content?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<CommentFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<CommentFiltersInput>>>;
-  related?: InputMaybe<StringFilterInput>;
-  removed?: InputMaybe<BooleanFilterInput>;
-  reports?: InputMaybe<CommentsCommentReportFiltersInput>;
-  threadOf?: InputMaybe<CommentsCommentFiltersInput>;
-};
+/** User type which was the author of comment - Strapi built-in or generic */
+export enum CommentAuthorType {
+  Generic = 'GENERIC',
+  Strapi = 'STRAPI'
+}
 
 export type CommentNested = {
   __typename?: 'CommentNested';
@@ -116,10 +106,24 @@ export type CommentNested = {
   children?: Maybe<Array<Maybe<CommentNested>>>;
   content: Scalars['String'];
   createdAt?: Maybe<Scalars['String']>;
-  id?: Maybe<Scalars['Id']>;
+  documentId?: Maybe<Scalars['String']>;
+  id?: Maybe<Scalars['ID']>;
+  reactions?: Maybe<Array<Maybe<CommentReactionCount>>>;
   removed?: Maybe<Scalars['Boolean']>;
   threadOf?: Maybe<CommentSingle>;
   updatedAt?: Maybe<Scalars['String']>;
+};
+
+export type CommentReactionCount = {
+  __typename?: 'CommentReactionCount';
+  count: Scalars['Int'];
+  slug: Scalars['String'];
+};
+
+export type CommentReactionsMetaEntry = {
+  __typename?: 'CommentReactionsMetaEntry';
+  counts: Array<Maybe<CommentReactionCount>>;
+  documentId: Scalars['String'];
 };
 
 export type CommentSingle = {
@@ -130,48 +134,12 @@ export type CommentSingle = {
   blockedThread?: Maybe<Scalars['Boolean']>;
   content: Scalars['String'];
   createdAt?: Maybe<Scalars['String']>;
-  id?: Maybe<Scalars['Id']>;
+  documentId?: Maybe<Scalars['String']>;
+  id?: Maybe<Scalars['ID']>;
+  reactions?: Maybe<Array<Maybe<CommentReactionCount>>>;
   removed?: Maybe<Scalars['Boolean']>;
   threadOf?: Maybe<CommentSingle>;
   updatedAt?: Maybe<Scalars['String']>;
-};
-
-export type CommentsComment = {
-  __typename?: 'CommentsComment';
-  approvalStatus?: Maybe<Scalars['String']>;
-  authorAvatar?: Maybe<Scalars['String']>;
-  authorEmail?: Maybe<Scalars['String']>;
-  authorId?: Maybe<Scalars['String']>;
-  authorName?: Maybe<Scalars['String']>;
-  authorUser?: Maybe<UsersPermissionsUserEntityResponse>;
-  blockReason?: Maybe<Scalars['String']>;
-  blocked?: Maybe<Scalars['Boolean']>;
-  blockedThread?: Maybe<Scalars['Boolean']>;
-  content: Scalars['String'];
-  createdAt?: Maybe<Scalars['DateTime']>;
-  related?: Maybe<Scalars['String']>;
-  removed?: Maybe<Scalars['Boolean']>;
-  reports?: Maybe<CommentsCommentReportRelationResponseCollection>;
-  threadOf?: Maybe<CommentsCommentEntityResponse>;
-  updatedAt?: Maybe<Scalars['DateTime']>;
-};
-
-
-export type CommentsCommentReportsArgs = {
-  filters?: InputMaybe<CommentsCommentReportFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
-};
-
-export type CommentsCommentEntity = {
-  __typename?: 'CommentsCommentEntity';
-  attributes?: Maybe<CommentsComment>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type CommentsCommentEntityResponse = {
-  __typename?: 'CommentsCommentEntityResponse';
-  data?: Maybe<CommentsCommentEntity>;
 };
 
 export type CommentsCommentFiltersInput = {
@@ -188,54 +156,25 @@ export type CommentsCommentFiltersInput = {
   content?: InputMaybe<StringFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
   id?: InputMaybe<IdFilterInput>;
+  isAdminComment?: InputMaybe<BooleanFilterInput>;
+  locale?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<CommentsCommentFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<CommentsCommentFiltersInput>>>;
+  publishedAt?: InputMaybe<DateTimeFilterInput>;
   related?: InputMaybe<StringFilterInput>;
   removed?: InputMaybe<BooleanFilterInput>;
-  reports?: InputMaybe<CommentsCommentReportFiltersInput>;
-  threadOf?: InputMaybe<CommentsCommentFiltersInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
-};
-
-export type CommentsCommentReport = {
-  __typename?: 'CommentsCommentReport';
-  content?: Maybe<Scalars['String']>;
-  createdAt?: Maybe<Scalars['DateTime']>;
-  reason: Enum_Commentscommentreport_Reason;
-  related?: Maybe<CommentsCommentEntityResponse>;
-  resolved?: Maybe<Scalars['Boolean']>;
-  updatedAt?: Maybe<Scalars['DateTime']>;
-};
-
-export type CommentsCommentReportEntity = {
-  __typename?: 'CommentsCommentReportEntity';
-  attributes?: Maybe<CommentsCommentReport>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type CommentsCommentReportFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<CommentsCommentReportFiltersInput>>>;
-  content?: InputMaybe<StringFilterInput>;
-  createdAt?: InputMaybe<DateTimeFilterInput>;
-  id?: InputMaybe<IdFilterInput>;
-  not?: InputMaybe<CommentsCommentReportFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<CommentsCommentReportFiltersInput>>>;
-  reason?: InputMaybe<StringFilterInput>;
-  related?: InputMaybe<CommentsCommentFiltersInput>;
-  resolved?: InputMaybe<BooleanFilterInput>;
-  updatedAt?: InputMaybe<DateTimeFilterInput>;
-};
-
-export type CommentsCommentReportRelationResponseCollection = {
-  __typename?: 'CommentsCommentReportRelationResponseCollection';
-  data: Array<CommentsCommentReportEntity>;
 };
 
 export type ComponentHomepageHomeImage = {
   __typename?: 'ComponentHomepageHomeImage';
+  /** @deprecated Use root level fields instead */
+  attributes: ComponentHomepageHomeImage;
   background_color?: Maybe<Scalars['String']>;
-  id: Scalars['Id'];
-  photo: UploadFileEntityResponse;
+  /** @deprecated Use root level fields instead */
+  data: ComponentHomepageHomeImage;
+  id: Scalars['ID'];
+  photo: UploadFile;
   text?: Maybe<Scalars['String']>;
   text_color?: Maybe<Scalars['String']>;
 };
@@ -251,8 +190,8 @@ export type ComponentHomepageHomeImageFiltersInput = {
 
 export type ComponentHomepageHomeImageInput = {
   background_color?: InputMaybe<Scalars['String']>;
-  id?: InputMaybe<Scalars['Id']>;
-  photo?: InputMaybe<Scalars['Id']>;
+  id?: InputMaybe<Scalars['ID']>;
+  photo?: InputMaybe<Scalars['ID']>;
   text?: InputMaybe<Scalars['String']>;
   text_color?: InputMaybe<Scalars['String']>;
 };
@@ -260,9 +199,13 @@ export type ComponentHomepageHomeImageInput = {
 export type ComponentHomepageTroop = {
   __typename?: 'ComponentHomepageTroop';
   age_gender_information: Scalars['String'];
+  /** @deprecated Use root level fields instead */
+  attributes: ComponentHomepageTroop;
+  /** @deprecated Use root level fields instead */
+  data: ComponentHomepageTroop;
   description: Scalars['String'];
-  id: Scalars['Id'];
-  logo: UploadFileEntityResponse;
+  id: Scalars['ID'];
+  logo: UploadFile;
   title: Scalars['String'];
 };
 
@@ -278,14 +221,18 @@ export type ComponentHomepageTroopFiltersInput = {
 export type ComponentHomepageTroopInput = {
   age_gender_information?: InputMaybe<Scalars['String']>;
   description?: InputMaybe<Scalars['String']>;
-  id?: InputMaybe<Scalars['Id']>;
-  logo?: InputMaybe<Scalars['Id']>;
+  id?: InputMaybe<Scalars['ID']>;
+  logo?: InputMaybe<Scalars['ID']>;
   title?: InputMaybe<Scalars['String']>;
 };
 
 export type ComponentMenuItem = {
   __typename?: 'ComponentMenuItem';
-  id: Scalars['Id'];
+  /** @deprecated Use root level fields instead */
+  attributes: ComponentMenuItem;
+  /** @deprecated Use root level fields instead */
+  data: ComponentMenuItem;
+  id: Scalars['ID'];
   items?: Maybe<Array<Maybe<ComponentMenuItem2>>>;
   label: Scalars['String'];
   link?: Maybe<Scalars['String']>;
@@ -301,7 +248,11 @@ export type ComponentMenuItemItemsArgs = {
 
 export type ComponentMenuItem2 = {
   __typename?: 'ComponentMenuItem2';
-  id: Scalars['Id'];
+  /** @deprecated Use root level fields instead */
+  attributes: ComponentMenuItem2;
+  /** @deprecated Use root level fields instead */
+  data: ComponentMenuItem2;
+  id: Scalars['ID'];
   label: Scalars['String'];
   link?: Maybe<Scalars['String']>;
   newTab?: Maybe<Scalars['Boolean']>;
@@ -317,7 +268,7 @@ export type ComponentMenuItem2FiltersInput = {
 };
 
 export type ComponentMenuItem2Input = {
-  id?: InputMaybe<Scalars['Id']>;
+  id?: InputMaybe<Scalars['ID']>;
   label?: InputMaybe<Scalars['String']>;
   link?: InputMaybe<Scalars['String']>;
   newTab?: InputMaybe<Scalars['Boolean']>;
@@ -334,7 +285,7 @@ export type ComponentMenuItemFiltersInput = {
 };
 
 export type ComponentMenuItemInput = {
-  id?: InputMaybe<Scalars['Id']>;
+  id?: InputMaybe<Scalars['ID']>;
   items?: InputMaybe<Array<InputMaybe<ComponentMenuItem2Input>>>;
   label?: InputMaybe<Scalars['String']>;
   link?: InputMaybe<Scalars['String']>;
@@ -344,12 +295,16 @@ export type ComponentMenuItemInput = {
 export type ComponentPersonCardKontakt = {
   __typename?: 'ComponentPersonCardKontakt';
   about?: Maybe<Scalars['String']>;
+  /** @deprecated Use root level fields instead */
+  attributes: ComponentPersonCardKontakt;
+  /** @deprecated Use root level fields instead */
+  data: ComponentPersonCardKontakt;
   email?: Maybe<Scalars['String']>;
-  id: Scalars['Id'];
+  id: Scalars['ID'];
   name: Scalars['String'];
   nickname?: Maybe<Scalars['String']>;
   phone?: Maybe<Scalars['String']>;
-  photo?: Maybe<UploadFileEntityResponse>;
+  photo?: Maybe<UploadFile>;
   role?: Maybe<Scalars['String']>;
 };
 
@@ -368,18 +323,22 @@ export type ComponentPersonCardKontaktFiltersInput = {
 export type ComponentPersonCardKontaktInput = {
   about?: InputMaybe<Scalars['String']>;
   email?: InputMaybe<Scalars['String']>;
-  id?: InputMaybe<Scalars['Id']>;
+  id?: InputMaybe<Scalars['ID']>;
   name?: InputMaybe<Scalars['String']>;
   nickname?: InputMaybe<Scalars['String']>;
   phone?: InputMaybe<Scalars['String']>;
-  photo?: InputMaybe<Scalars['Id']>;
+  photo?: InputMaybe<Scalars['ID']>;
   role?: InputMaybe<Scalars['String']>;
 };
 
 export type ComponentPersonCardTroop = {
   __typename?: 'ComponentPersonCardTroop';
+  /** @deprecated Use root level fields instead */
+  attributes: ComponentPersonCardTroop;
   contactCards?: Maybe<Array<Maybe<ComponentPersonCardKontakt>>>;
-  id: Scalars['Id'];
+  /** @deprecated Use root level fields instead */
+  data: ComponentPersonCardTroop;
+  id: Scalars['ID'];
   name: Scalars['String'];
 };
 
@@ -400,15 +359,19 @@ export type ComponentPersonCardTroopFiltersInput = {
 
 export type ComponentPersonCardTroopInput = {
   contactCards?: InputMaybe<Array<InputMaybe<ComponentPersonCardKontaktInput>>>;
-  id?: InputMaybe<Scalars['Id']>;
+  id?: InputMaybe<Scalars['ID']>;
   name?: InputMaybe<Scalars['String']>;
 };
 
 export type ComponentTotemLegend = {
   __typename?: 'ComponentTotemLegend';
-  audio: UploadFileEntityResponse;
-  id: Scalars['Id'];
-  photo: UploadFileEntityResponse;
+  /** @deprecated Use root level fields instead */
+  attributes: ComponentTotemLegend;
+  audio: UploadFile;
+  /** @deprecated Use root level fields instead */
+  data: ComponentTotemLegend;
+  id: Scalars['ID'];
+  photo: UploadFile;
   title: Scalars['String'];
 };
 
@@ -420,23 +383,35 @@ export type ComponentTotemLegendFiltersInput = {
 };
 
 export type ComponentTotemLegendInput = {
-  audio?: InputMaybe<Scalars['Id']>;
-  id?: InputMaybe<Scalars['Id']>;
-  photo?: InputMaybe<Scalars['Id']>;
+  audio?: InputMaybe<Scalars['ID']>;
+  id?: InputMaybe<Scalars['ID']>;
+  photo?: InputMaybe<Scalars['ID']>;
   title?: InputMaybe<Scalars['String']>;
 };
 
 export type ComponentTotemTotemComment = {
   __typename?: 'ComponentTotemTotemComment';
-  id: Scalars['Id'];
+  /** @deprecated Use root level fields instead */
+  attributes: ComponentTotemTotemComment;
+  /** @deprecated Use root level fields instead */
+  data: ComponentTotemTotemComment;
+  id: Scalars['ID'];
   name: Scalars['String'];
   text: Scalars['String'];
 };
 
 export type Contact = {
   __typename?: 'Contact';
+  /** @deprecated Use root level fields instead */
+  attributes: Contact;
   contactCards?: Maybe<Array<Maybe<ComponentPersonCardKontakt>>>;
   createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: Contact;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
+  publishedAt?: Maybe<Scalars['DateTime']>;
   updatedAt?: Maybe<Scalars['DateTime']>;
 };
 
@@ -447,37 +422,28 @@ export type ContactContactCardsArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
-export type ContactEntity = {
-  __typename?: 'ContactEntity';
-  attributes?: Maybe<Contact>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type ContactEntityResponse = {
-  __typename?: 'ContactEntityResponse';
-  data?: Maybe<ContactEntity>;
-};
-
 export type ContactInput = {
   contactCards?: InputMaybe<Array<InputMaybe<ComponentPersonCardKontaktInput>>>;
+  locale?: InputMaybe<Scalars['String']>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
 };
 
 export type CreateComment = {
   author?: InputMaybe<CreateCommentAuthor>;
   content: Scalars['String'];
   relation: Scalars['String'];
-  threadOf?: InputMaybe<Scalars['Id']>;
+  threadOf?: InputMaybe<Scalars['ID']>;
 };
 
 export type CreateCommentAuthor = {
   avatar?: InputMaybe<Scalars['String']>;
   email?: InputMaybe<Scalars['String']>;
-  id: Scalars['Id'];
+  id: Scalars['ID'];
   name: Scalars['String'];
 };
 
 export type CreateReport = {
-  commentId?: InputMaybe<Scalars['Id']>;
+  commentId?: InputMaybe<Scalars['ID']>;
   content: Scalars['String'];
   reason?: InputMaybe<ReportReason>;
   relation: Scalars['String'];
@@ -497,6 +463,7 @@ export type DateTimeFilterInput = {
   lt?: InputMaybe<Scalars['DateTime']>;
   lte?: InputMaybe<Scalars['DateTime']>;
   ne?: InputMaybe<Scalars['DateTime']>;
+  nei?: InputMaybe<Scalars['DateTime']>;
   not?: InputMaybe<DateTimeFilterInput>;
   notContains?: InputMaybe<Scalars['DateTime']>;
   notContainsi?: InputMaybe<Scalars['DateTime']>;
@@ -507,75 +474,15 @@ export type DateTimeFilterInput = {
   startsWith?: InputMaybe<Scalars['DateTime']>;
 };
 
-export enum Enum_Commentscommentreport_Reason {
-  BadLanguage = 'BAD_LANGUAGE',
-  Discrimination = 'DISCRIMINATION',
-  Other = 'OTHER'
-}
+export type DeleteMutationResponse = {
+  __typename?: 'DeleteMutationResponse';
+  documentId: Scalars['ID'];
+};
 
 export enum Enum_Topbar_Type {
   Info = 'info',
   Upozorneni = 'upozorneni'
 }
-
-export type EmailDesignerEmailTemplate = {
-  __typename?: 'EmailDesignerEmailTemplate';
-  bodyHtml?: Maybe<Scalars['String']>;
-  bodyText?: Maybe<Scalars['String']>;
-  createdAt?: Maybe<Scalars['DateTime']>;
-  design?: Maybe<Scalars['JSON']>;
-  enabled?: Maybe<Scalars['Boolean']>;
-  name?: Maybe<Scalars['String']>;
-  subject?: Maybe<Scalars['String']>;
-  tags?: Maybe<Scalars['JSON']>;
-  templateReferenceId?: Maybe<Scalars['Int']>;
-  updatedAt?: Maybe<Scalars['DateTime']>;
-};
-
-export type EmailDesignerEmailTemplateEntity = {
-  __typename?: 'EmailDesignerEmailTemplateEntity';
-  attributes?: Maybe<EmailDesignerEmailTemplate>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type EmailDesignerEmailTemplateEntityResponse = {
-  __typename?: 'EmailDesignerEmailTemplateEntityResponse';
-  data?: Maybe<EmailDesignerEmailTemplateEntity>;
-};
-
-export type EmailDesignerEmailTemplateEntityResponseCollection = {
-  __typename?: 'EmailDesignerEmailTemplateEntityResponseCollection';
-  data: Array<EmailDesignerEmailTemplateEntity>;
-  meta: ResponseCollectionMeta;
-};
-
-export type EmailDesignerEmailTemplateFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<EmailDesignerEmailTemplateFiltersInput>>>;
-  bodyHtml?: InputMaybe<StringFilterInput>;
-  bodyText?: InputMaybe<StringFilterInput>;
-  createdAt?: InputMaybe<DateTimeFilterInput>;
-  design?: InputMaybe<JsonFilterInput>;
-  enabled?: InputMaybe<BooleanFilterInput>;
-  id?: InputMaybe<IdFilterInput>;
-  name?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<EmailDesignerEmailTemplateFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<EmailDesignerEmailTemplateFiltersInput>>>;
-  subject?: InputMaybe<StringFilterInput>;
-  tags?: InputMaybe<JsonFilterInput>;
-  templateReferenceId?: InputMaybe<IntFilterInput>;
-  updatedAt?: InputMaybe<DateTimeFilterInput>;
-};
-
-export type EmailDesignerEmailTemplateInput = {
-  bodyHtml?: InputMaybe<Scalars['String']>;
-  bodyText?: InputMaybe<Scalars['String']>;
-  design?: InputMaybe<Scalars['JSON']>;
-  enabled?: InputMaybe<Scalars['Boolean']>;
-  name?: InputMaybe<Scalars['String']>;
-  subject?: InputMaybe<Scalars['String']>;
-  tags?: InputMaybe<Scalars['JSON']>;
-  templateReferenceId?: InputMaybe<Scalars['Int']>;
-};
 
 export type FileInfoInput = {
   alternativeText?: InputMaybe<Scalars['String']>;
@@ -597,6 +504,7 @@ export type FloatFilterInput = {
   lt?: InputMaybe<Scalars['Float']>;
   lte?: InputMaybe<Scalars['Float']>;
   ne?: InputMaybe<Scalars['Float']>;
+  nei?: InputMaybe<Scalars['Float']>;
   not?: InputMaybe<FloatFilterInput>;
   notContains?: InputMaybe<Scalars['Float']>;
   notContainsi?: InputMaybe<Scalars['Float']>;
@@ -607,13 +515,21 @@ export type FloatFilterInput = {
   startsWith?: InputMaybe<Scalars['Float']>;
 };
 
-export type GenericMorph = Clubroom | CommentsComment | CommentsCommentReport | ComponentHomepageHomeImage | ComponentHomepageTroop | ComponentMenuItem | ComponentMenuItem2 | ComponentPersonCardKontakt | ComponentPersonCardTroop | ComponentTotemLegend | ComponentTotemTotemComment | Contact | EmailDesignerEmailTemplate | Homepage | I18NLocale | Leader | LeaderMenu | MemberRegistration | PhotoGallery | Post | TopBar | Totem | Troop | TroopContact | UploadFile | UploadFolder | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser;
+export type GenericMorph = Clubroom | ComponentHomepageHomeImage | ComponentHomepageTroop | ComponentMenuItem | ComponentMenuItem2 | ComponentPersonCardKontakt | ComponentPersonCardTroop | ComponentTotemLegend | ComponentTotemTotemComment | Contact | Homepage | I18NLocale | Leader | LeaderMenu | MemberRegistration | PhotoGallery | Post | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | TopBar | Totem | Troop | TroopContact | UploadFile | UploadFolder | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser;
 
 export type Homepage = {
   __typename?: 'Homepage';
   about: Scalars['String'];
+  /** @deprecated Use root level fields instead */
+  attributes: Homepage;
   createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: Homepage;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
   images?: Maybe<Array<Maybe<ComponentHomepageHomeImage>>>;
+  publishedAt?: Maybe<Scalars['DateTime']>;
   troops?: Maybe<Array<Maybe<ComponentHomepageTroop>>>;
   updatedAt?: Maybe<Scalars['DateTime']>;
 };
@@ -632,56 +548,49 @@ export type HomepageTroopsArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
-export type HomepageEntity = {
-  __typename?: 'HomepageEntity';
-  attributes?: Maybe<Homepage>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type HomepageEntityResponse = {
-  __typename?: 'HomepageEntityResponse';
-  data?: Maybe<HomepageEntity>;
-};
-
 export type HomepageInput = {
   about?: InputMaybe<Scalars['String']>;
   images?: InputMaybe<Array<InputMaybe<ComponentHomepageHomeImageInput>>>;
+  locale?: InputMaybe<Scalars['String']>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
   troops?: InputMaybe<Array<InputMaybe<ComponentHomepageTroopInput>>>;
 };
 
 export type I18NLocale = {
   __typename?: 'I18NLocale';
+  /** @deprecated Use root level fields instead */
+  attributes: I18NLocale;
   code?: Maybe<Scalars['String']>;
   createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: I18NLocale;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
   name?: Maybe<Scalars['String']>;
+  publishedAt?: Maybe<Scalars['DateTime']>;
   updatedAt?: Maybe<Scalars['DateTime']>;
-};
-
-export type I18NLocaleEntity = {
-  __typename?: 'I18NLocaleEntity';
-  attributes?: Maybe<I18NLocale>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type I18NLocaleEntityResponse = {
-  __typename?: 'I18NLocaleEntityResponse';
-  data?: Maybe<I18NLocaleEntity>;
 };
 
 export type I18NLocaleEntityResponseCollection = {
   __typename?: 'I18NLocaleEntityResponseCollection';
-  data: Array<I18NLocaleEntity>;
+  /** @deprecated Use `nodes` field instead */
+  data: Array<I18NLocale>;
+  /** @deprecated Use the `pageInfo` field instead */
   meta: ResponseCollectionMeta;
+  nodes: Array<I18NLocale>;
+  pageInfo: Pagination;
 };
 
 export type I18NLocaleFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<I18NLocaleFiltersInput>>>;
   code?: InputMaybe<StringFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
-  id?: InputMaybe<IdFilterInput>;
+  documentId?: InputMaybe<IdFilterInput>;
   name?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<I18NLocaleFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<I18NLocaleFiltersInput>>>;
+  publishedAt?: InputMaybe<DateTimeFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
 };
 
@@ -699,6 +608,7 @@ export type IdFilterInput = {
   lt?: InputMaybe<Scalars['ID']>;
   lte?: InputMaybe<Scalars['ID']>;
   ne?: InputMaybe<Scalars['ID']>;
+  nei?: InputMaybe<Scalars['ID']>;
   not?: InputMaybe<IdFilterInput>;
   notContains?: InputMaybe<Scalars['ID']>;
   notContainsi?: InputMaybe<Scalars['ID']>;
@@ -710,7 +620,7 @@ export type IdFilterInput = {
 };
 
 export type IdentifyCommentAuthor = {
-  id: Scalars['Id'];
+  id: Scalars['ID'];
 };
 
 export type IntFilterInput = {
@@ -727,6 +637,7 @@ export type IntFilterInput = {
   lt?: InputMaybe<Scalars['Int']>;
   lte?: InputMaybe<Scalars['Int']>;
   ne?: InputMaybe<Scalars['Int']>;
+  nei?: InputMaybe<Scalars['Int']>;
   not?: InputMaybe<IntFilterInput>;
   notContains?: InputMaybe<Scalars['Int']>;
   notContainsi?: InputMaybe<Scalars['Int']>;
@@ -751,6 +662,7 @@ export type JsonFilterInput = {
   lt?: InputMaybe<Scalars['JSON']>;
   lte?: InputMaybe<Scalars['JSON']>;
   ne?: InputMaybe<Scalars['JSON']>;
+  nei?: InputMaybe<Scalars['JSON']>;
   not?: InputMaybe<JsonFilterInput>;
   notContains?: InputMaybe<Scalars['JSON']>;
   notContainsi?: InputMaybe<Scalars['JSON']>;
@@ -763,9 +675,18 @@ export type JsonFilterInput = {
 
 export type Leader = {
   __typename?: 'Leader';
+  /** @deprecated Use root level fields instead */
+  attributes: Leader;
   content?: Maybe<Scalars['String']>;
   createdAt?: Maybe<Scalars['DateTime']>;
-  files?: Maybe<UploadFileRelationResponseCollection>;
+  /** @deprecated Use root level fields instead */
+  data: Leader;
+  documentId: Scalars['ID'];
+  files: Array<Maybe<UploadFile>>;
+  files_connection?: Maybe<UploadFileRelationResponseCollection>;
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
+  publishedAt?: Maybe<Scalars['DateTime']>;
   title?: Maybe<Scalars['String']>;
   updatedAt?: Maybe<Scalars['DateTime']>;
 };
@@ -777,27 +698,33 @@ export type LeaderFilesArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
-export type LeaderEntity = {
-  __typename?: 'LeaderEntity';
-  attributes?: Maybe<Leader>;
-  id?: Maybe<Scalars['Id']>;
-};
 
-export type LeaderEntityResponse = {
-  __typename?: 'LeaderEntityResponse';
-  data?: Maybe<LeaderEntity>;
+export type LeaderFiles_ConnectionArgs = {
+  filters?: InputMaybe<UploadFileFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
 export type LeaderInput = {
   content?: InputMaybe<Scalars['String']>;
-  files?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
+  files?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
+  locale?: InputMaybe<Scalars['String']>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
   title?: InputMaybe<Scalars['String']>;
 };
 
 export type LeaderMenu = {
   __typename?: 'LeaderMenu';
+  /** @deprecated Use root level fields instead */
+  attributes: LeaderMenu;
   createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: LeaderMenu;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
   items?: Maybe<Array<Maybe<ComponentMenuItem>>>;
+  publishedAt?: Maybe<Scalars['DateTime']>;
   updatedAt?: Maybe<Scalars['DateTime']>;
 };
 
@@ -808,26 +735,26 @@ export type LeaderMenuItemsArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
-export type LeaderMenuEntity = {
-  __typename?: 'LeaderMenuEntity';
-  attributes?: Maybe<LeaderMenu>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type LeaderMenuEntityResponse = {
-  __typename?: 'LeaderMenuEntityResponse';
-  data?: Maybe<LeaderMenuEntity>;
-};
-
 export type LeaderMenuInput = {
   items?: InputMaybe<Array<InputMaybe<ComponentMenuItemInput>>>;
+  locale?: InputMaybe<Scalars['String']>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
 };
 
 export type MemberRegistration = {
   __typename?: 'MemberRegistration';
+  /** @deprecated Use root level fields instead */
+  attributes: MemberRegistration;
   content?: Maybe<Scalars['String']>;
   createdAt?: Maybe<Scalars['DateTime']>;
-  files?: Maybe<UploadFileRelationResponseCollection>;
+  /** @deprecated Use root level fields instead */
+  data: MemberRegistration;
+  documentId: Scalars['ID'];
+  files: Array<Maybe<UploadFile>>;
+  files_connection?: Maybe<UploadFileRelationResponseCollection>;
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
+  publishedAt?: Maybe<Scalars['DateTime']>;
   title?: Maybe<Scalars['String']>;
   updatedAt?: Maybe<Scalars['DateTime']>;
   visible?: Maybe<Scalars['Boolean']>;
@@ -840,54 +767,57 @@ export type MemberRegistrationFilesArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
-export type MemberRegistrationEntity = {
-  __typename?: 'MemberRegistrationEntity';
-  attributes?: Maybe<MemberRegistration>;
-  id?: Maybe<Scalars['Id']>;
-};
 
-export type MemberRegistrationEntityResponse = {
-  __typename?: 'MemberRegistrationEntityResponse';
-  data?: Maybe<MemberRegistrationEntity>;
+export type MemberRegistrationFiles_ConnectionArgs = {
+  filters?: InputMaybe<UploadFileFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
 export type MemberRegistrationInput = {
   content?: InputMaybe<Scalars['String']>;
-  files?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
+  files?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
+  locale?: InputMaybe<Scalars['String']>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
   title?: InputMaybe<Scalars['String']>;
   visible?: InputMaybe<Scalars['Boolean']>;
 };
 
+export type ModerateCommentInput = {
+  id: Scalars['ID'];
+  relation: Scalars['String'];
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
+  approveComment: CommentSingle;
+  blockComment: CommentSingle;
+  blockCommentThread: CommentSingle;
   /** Change user password. Confirm with the current password. */
   changePassword?: Maybe<UsersPermissionsLoginPayload>;
-  createAbuseReport: Report;
-  createComment: CommentSingle;
-  createEmailDesignerEmailTemplate?: Maybe<EmailDesignerEmailTemplateEntityResponse>;
-  createPost?: Maybe<PostEntityResponse>;
-  createTroop?: Maybe<TroopEntityResponse>;
-  createUploadFile?: Maybe<UploadFileEntityResponse>;
-  createUploadFolder?: Maybe<UploadFolderEntityResponse>;
+  createPost?: Maybe<Post>;
+  createReviewWorkflowsWorkflow?: Maybe<ReviewWorkflowsWorkflow>;
+  createReviewWorkflowsWorkflowStage?: Maybe<ReviewWorkflowsWorkflowStage>;
+  createTroop?: Maybe<Troop>;
   /** Create a new role */
   createUsersPermissionsRole?: Maybe<UsersPermissionsCreateRolePayload>;
   /** Create a new user */
   createUsersPermissionsUser: UsersPermissionsUserEntityResponse;
-  deleteClubroom?: Maybe<ClubroomEntityResponse>;
-  deleteContact?: Maybe<ContactEntityResponse>;
-  deleteEmailDesignerEmailTemplate?: Maybe<EmailDesignerEmailTemplateEntityResponse>;
-  deleteHomepage?: Maybe<HomepageEntityResponse>;
-  deleteLeader?: Maybe<LeaderEntityResponse>;
-  deleteLeaderMenu?: Maybe<LeaderMenuEntityResponse>;
-  deleteMemberRegistration?: Maybe<MemberRegistrationEntityResponse>;
-  deletePhotoGallery?: Maybe<PhotoGalleryEntityResponse>;
-  deletePost?: Maybe<PostEntityResponse>;
-  deleteTopBar?: Maybe<TopBarEntityResponse>;
-  deleteTotem?: Maybe<TotemEntityResponse>;
-  deleteTroop?: Maybe<TroopEntityResponse>;
-  deleteTroopContact?: Maybe<TroopContactEntityResponse>;
-  deleteUploadFile?: Maybe<UploadFileEntityResponse>;
-  deleteUploadFolder?: Maybe<UploadFolderEntityResponse>;
+  deleteClubroom?: Maybe<DeleteMutationResponse>;
+  deleteContact?: Maybe<DeleteMutationResponse>;
+  deleteHomepage?: Maybe<DeleteMutationResponse>;
+  deleteLeader?: Maybe<DeleteMutationResponse>;
+  deleteLeaderMenu?: Maybe<DeleteMutationResponse>;
+  deleteMemberRegistration?: Maybe<DeleteMutationResponse>;
+  deletePhotoGallery?: Maybe<DeleteMutationResponse>;
+  deletePost?: Maybe<DeleteMutationResponse>;
+  deleteReviewWorkflowsWorkflow?: Maybe<DeleteMutationResponse>;
+  deleteReviewWorkflowsWorkflowStage?: Maybe<DeleteMutationResponse>;
+  deleteTopBar?: Maybe<DeleteMutationResponse>;
+  deleteTotem?: Maybe<DeleteMutationResponse>;
+  deleteTroop?: Maybe<DeleteMutationResponse>;
+  deleteTroopContact?: Maybe<DeleteMutationResponse>;
+  deleteUploadFile?: Maybe<UploadFile>;
   /** Delete an existing role */
   deleteUsersPermissionsRole?: Maybe<UsersPermissionsDeleteRolePayload>;
   /** Delete an existing user */
@@ -896,36 +826,57 @@ export type Mutation = {
   emailConfirmation?: Maybe<UsersPermissionsLoginPayload>;
   /** Request a reset password token */
   forgotPassword?: Maybe<UsersPermissionsPasswordPayload>;
+  getCreateAbuseReport: Report;
+  getCreateComment: CommentSingle;
+  getRemoveComment: CommentSingle;
+  getUpdateComment: CommentSingle;
   login: UsersPermissionsLoginPayload;
-  multipleUpload: Array<Maybe<UploadFileEntityResponse>>;
   /** Register a user */
   register: UsersPermissionsLoginPayload;
-  removeComment: CommentSingle;
-  removeFile?: Maybe<UploadFileEntityResponse>;
+  rejectComment: CommentSingle;
   /** Reset user password. Confirm with a code (resetToken from forgotPassword) */
   resetPassword?: Maybe<UsersPermissionsLoginPayload>;
-  updateClubroom?: Maybe<ClubroomEntityResponse>;
-  updateComment: CommentSingle;
-  updateContact?: Maybe<ContactEntityResponse>;
-  updateEmailDesignerEmailTemplate?: Maybe<EmailDesignerEmailTemplateEntityResponse>;
-  updateFileInfo: UploadFileEntityResponse;
-  updateHomepage?: Maybe<HomepageEntityResponse>;
-  updateLeader?: Maybe<LeaderEntityResponse>;
-  updateLeaderMenu?: Maybe<LeaderMenuEntityResponse>;
-  updateMemberRegistration?: Maybe<MemberRegistrationEntityResponse>;
-  updatePhotoGallery?: Maybe<PhotoGalleryEntityResponse>;
-  updatePost?: Maybe<PostEntityResponse>;
-  updateTopBar?: Maybe<TopBarEntityResponse>;
-  updateTotem?: Maybe<TotemEntityResponse>;
-  updateTroop?: Maybe<TroopEntityResponse>;
-  updateTroopContact?: Maybe<TroopContactEntityResponse>;
-  updateUploadFile?: Maybe<UploadFileEntityResponse>;
-  updateUploadFolder?: Maybe<UploadFolderEntityResponse>;
+  resolveAbuseReport: Report;
+  resolveAllAbuseReportsForComment: ReportsResolveBatch;
+  resolveAllAbuseReportsForThread: ReportsResolveBatch;
+  resolveCommentMultipleAbuseReports: ReportsResolveBatch;
+  resolveMultipleAbuseReports: ReportsResolveBatch;
+  unblockComment: CommentSingle;
+  unblockCommentThread: CommentSingle;
+  updateClubroom?: Maybe<Clubroom>;
+  updateContact?: Maybe<Contact>;
+  updateHomepage?: Maybe<Homepage>;
+  updateLeader?: Maybe<Leader>;
+  updateLeaderMenu?: Maybe<LeaderMenu>;
+  updateMemberRegistration?: Maybe<MemberRegistration>;
+  updatePhotoGallery?: Maybe<PhotoGallery>;
+  updatePost?: Maybe<Post>;
+  updateReviewWorkflowsWorkflow?: Maybe<ReviewWorkflowsWorkflow>;
+  updateReviewWorkflowsWorkflowStage?: Maybe<ReviewWorkflowsWorkflowStage>;
+  updateTopBar?: Maybe<TopBar>;
+  updateTotem?: Maybe<Totem>;
+  updateTroop?: Maybe<Troop>;
+  updateTroopContact?: Maybe<TroopContact>;
+  updateUploadFile: UploadFile;
   /** Update an existing role */
   updateUsersPermissionsRole?: Maybe<UsersPermissionsUpdateRolePayload>;
   /** Update an existing user */
   updateUsersPermissionsUser: UsersPermissionsUserEntityResponse;
-  upload: UploadFileEntityResponse;
+};
+
+
+export type MutationApproveCommentArgs = {
+  input: ModerateCommentInput;
+};
+
+
+export type MutationBlockCommentArgs = {
+  input: ModerateCommentInput;
+};
+
+
+export type MutationBlockCommentThreadArgs = {
+  input: ModerateCommentInput;
 };
 
 
@@ -936,38 +887,27 @@ export type MutationChangePasswordArgs = {
 };
 
 
-export type MutationCreateAbuseReportArgs = {
-  input: CreateReport;
-};
-
-
-export type MutationCreateCommentArgs = {
-  input: CreateComment;
-};
-
-
-export type MutationCreateEmailDesignerEmailTemplateArgs = {
-  data: EmailDesignerEmailTemplateInput;
-};
-
-
 export type MutationCreatePostArgs = {
   data: PostInput;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type MutationCreateReviewWorkflowsWorkflowArgs = {
+  data: ReviewWorkflowsWorkflowInput;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type MutationCreateReviewWorkflowsWorkflowStageArgs = {
+  data: ReviewWorkflowsWorkflowStageInput;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationCreateTroopArgs = {
   data: TroopInput;
-};
-
-
-export type MutationCreateUploadFileArgs = {
-  data: UploadFileInput;
-};
-
-
-export type MutationCreateUploadFolderArgs = {
-  data: UploadFolderInput;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
@@ -981,27 +921,27 @@ export type MutationCreateUsersPermissionsUserArgs = {
 };
 
 
-export type MutationDeleteEmailDesignerEmailTemplateArgs = {
-  id: Scalars['ID'];
+export type MutationDeletePostArgs = {
+  documentId: Scalars['ID'];
 };
 
 
-export type MutationDeletePostArgs = {
-  id: Scalars['ID'];
+export type MutationDeleteReviewWorkflowsWorkflowArgs = {
+  documentId: Scalars['ID'];
+};
+
+
+export type MutationDeleteReviewWorkflowsWorkflowStageArgs = {
+  documentId: Scalars['ID'];
 };
 
 
 export type MutationDeleteTroopArgs = {
-  id: Scalars['ID'];
+  documentId: Scalars['ID'];
 };
 
 
 export type MutationDeleteUploadFileArgs = {
-  id: Scalars['ID'];
-};
-
-
-export type MutationDeleteUploadFolderArgs = {
   id: Scalars['ID'];
 };
 
@@ -1026,16 +966,28 @@ export type MutationForgotPasswordArgs = {
 };
 
 
-export type MutationLoginArgs = {
-  input: UsersPermissionsLoginInput;
+export type MutationGetCreateAbuseReportArgs = {
+  input: CreateReport;
 };
 
 
-export type MutationMultipleUploadArgs = {
-  field?: InputMaybe<Scalars['String']>;
-  files: Array<InputMaybe<Scalars['Upload']>>;
-  ref?: InputMaybe<Scalars['String']>;
-  refId?: InputMaybe<Scalars['ID']>;
+export type MutationGetCreateCommentArgs = {
+  input: CreateComment;
+};
+
+
+export type MutationGetRemoveCommentArgs = {
+  input: RemoveComment;
+};
+
+
+export type MutationGetUpdateCommentArgs = {
+  input: UpdateComment;
+};
+
+
+export type MutationLoginArgs = {
+  input: UsersPermissionsLoginInput;
 };
 
 
@@ -1044,13 +996,8 @@ export type MutationRegisterArgs = {
 };
 
 
-export type MutationRemoveCommentArgs = {
-  input: RemoveComment;
-};
-
-
-export type MutationRemoveFileArgs = {
-  id: Scalars['ID'];
+export type MutationRejectCommentArgs = {
+  input: ModerateCommentInput;
 };
 
 
@@ -1061,94 +1008,132 @@ export type MutationResetPasswordArgs = {
 };
 
 
-export type MutationUpdateClubroomArgs = {
-  data: ClubroomInput;
+export type MutationResolveAbuseReportArgs = {
+  input: ResolveAbuseReportInput;
 };
 
 
-export type MutationUpdateCommentArgs = {
-  input: UpdateComment;
+export type MutationResolveAllAbuseReportsForCommentArgs = {
+  input: ModerateCommentInput;
+};
+
+
+export type MutationResolveAllAbuseReportsForThreadArgs = {
+  input: ModerateCommentInput;
+};
+
+
+export type MutationResolveCommentMultipleAbuseReportsArgs = {
+  input: ResolveCommentMultipleAbuseReportsInput;
+};
+
+
+export type MutationResolveMultipleAbuseReportsArgs = {
+  input: ResolveMultipleAbuseReportsInput;
+};
+
+
+export type MutationUnblockCommentArgs = {
+  input: ModerateCommentInput;
+};
+
+
+export type MutationUnblockCommentThreadArgs = {
+  input: ModerateCommentInput;
+};
+
+
+export type MutationUpdateClubroomArgs = {
+  data: ClubroomInput;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationUpdateContactArgs = {
   data: ContactInput;
-};
-
-
-export type MutationUpdateEmailDesignerEmailTemplateArgs = {
-  data: EmailDesignerEmailTemplateInput;
-  id: Scalars['ID'];
-};
-
-
-export type MutationUpdateFileInfoArgs = {
-  id: Scalars['ID'];
-  info?: InputMaybe<FileInfoInput>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationUpdateHomepageArgs = {
   data: HomepageInput;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationUpdateLeaderArgs = {
   data: LeaderInput;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationUpdateLeaderMenuArgs = {
   data: LeaderMenuInput;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationUpdateMemberRegistrationArgs = {
   data: MemberRegistrationInput;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationUpdatePhotoGalleryArgs = {
   data: PhotoGalleryInput;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationUpdatePostArgs = {
   data: PostInput;
-  id: Scalars['ID'];
+  documentId: Scalars['ID'];
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type MutationUpdateReviewWorkflowsWorkflowArgs = {
+  data: ReviewWorkflowsWorkflowInput;
+  documentId: Scalars['ID'];
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type MutationUpdateReviewWorkflowsWorkflowStageArgs = {
+  data: ReviewWorkflowsWorkflowStageInput;
+  documentId: Scalars['ID'];
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationUpdateTopBarArgs = {
   data: TopBarInput;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationUpdateTotemArgs = {
   data: TotemInput;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationUpdateTroopArgs = {
   data: TroopInput;
-  id: Scalars['ID'];
+  documentId: Scalars['ID'];
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationUpdateTroopContactArgs = {
   data: TroopContactInput;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type MutationUpdateUploadFileArgs = {
-  data: UploadFileInput;
   id: Scalars['ID'];
-};
-
-
-export type MutationUpdateUploadFolderArgs = {
-  data: UploadFolderInput;
-  id: Scalars['ID'];
+  info?: InputMaybe<FileInfoInput>;
 };
 
 
@@ -1161,15 +1146,6 @@ export type MutationUpdateUsersPermissionsRoleArgs = {
 export type MutationUpdateUsersPermissionsUserArgs = {
   data: UsersPermissionsUserInput;
   id: Scalars['ID'];
-};
-
-
-export type MutationUploadArgs = {
-  field?: InputMaybe<Scalars['String']>;
-  file: Scalars['Upload'];
-  info?: InputMaybe<FileInfoInput>;
-  ref?: InputMaybe<Scalars['String']>;
-  refId?: InputMaybe<Scalars['ID']>;
 };
 
 export type Pagination = {
@@ -1189,7 +1165,15 @@ export type PaginationArg = {
 
 export type PhotoGallery = {
   __typename?: 'PhotoGallery';
+  /** @deprecated Use root level fields instead */
+  attributes: PhotoGallery;
   createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: PhotoGallery;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
+  publishedAt?: Maybe<Scalars['DateTime']>;
   troops?: Maybe<Array<Maybe<ComponentMenuItem>>>;
   updatedAt?: Maybe<Scalars['DateTime']>;
 };
@@ -1201,37 +1185,45 @@ export type PhotoGalleryTroopsArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
-export type PhotoGalleryEntity = {
-  __typename?: 'PhotoGalleryEntity';
-  attributes?: Maybe<PhotoGallery>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type PhotoGalleryEntityResponse = {
-  __typename?: 'PhotoGalleryEntityResponse';
-  data?: Maybe<PhotoGalleryEntity>;
-};
-
 export type PhotoGalleryInput = {
+  locale?: InputMaybe<Scalars['String']>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
   troops?: InputMaybe<Array<InputMaybe<ComponentMenuItemInput>>>;
 };
 
 export type Post = {
   __typename?: 'Post';
+  /** @deprecated Use root level fields instead */
+  attributes: Post;
   content: Scalars['String'];
   createdAt?: Maybe<Scalars['DateTime']>;
-  files?: Maybe<UploadFileRelationResponseCollection>;
+  /** @deprecated Use root level fields instead */
+  data: Post;
+  documentId: Scalars['ID'];
+  files: Array<Maybe<UploadFile>>;
+  files_connection?: Maybe<UploadFileRelationResponseCollection>;
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
   public?: Maybe<Scalars['Boolean']>;
   publishedAt?: Maybe<Scalars['DateTime']>;
   schedule_publish_at?: Maybe<Scalars['DateTime']>;
   title: Scalars['String'];
-  troops?: Maybe<TroopRelationResponseCollection>;
+  troops: Array<Maybe<Troop>>;
+  troops_connection?: Maybe<TroopRelationResponseCollection>;
   updatedAt?: Maybe<Scalars['DateTime']>;
-  user_likes?: Maybe<UsersPermissionsUserRelationResponseCollection>;
+  user_likes: Array<Maybe<UsersPermissionsUser>>;
+  user_likes_connection?: Maybe<UsersPermissionsUserRelationResponseCollection>;
 };
 
 
 export type PostFilesArgs = {
+  filters?: InputMaybe<UploadFileFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+};
+
+
+export type PostFiles_ConnectionArgs = {
   filters?: InputMaybe<UploadFileFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
@@ -1245,34 +1237,31 @@ export type PostTroopsArgs = {
 };
 
 
+export type PostTroops_ConnectionArgs = {
+  filters?: InputMaybe<TroopFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+};
+
+
 export type PostUser_LikesArgs = {
   filters?: InputMaybe<UsersPermissionsUserFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
-export type PostEntity = {
-  __typename?: 'PostEntity';
-  attributes?: Maybe<Post>;
-  id?: Maybe<Scalars['Id']>;
-};
 
-export type PostEntityResponse = {
-  __typename?: 'PostEntityResponse';
-  data?: Maybe<PostEntity>;
-};
-
-export type PostEntityResponseCollection = {
-  __typename?: 'PostEntityResponseCollection';
-  data: Array<PostEntity>;
-  meta: ResponseCollectionMeta;
+export type PostUser_Likes_ConnectionArgs = {
+  filters?: InputMaybe<UsersPermissionsUserFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
 export type PostFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<PostFiltersInput>>>;
   content?: InputMaybe<StringFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
-  id?: InputMaybe<IdFilterInput>;
+  documentId?: InputMaybe<IdFilterInput>;
   not?: InputMaybe<PostFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<PostFiltersInput>>>;
   public?: InputMaybe<BooleanFilterInput>;
@@ -1286,73 +1275,96 @@ export type PostFiltersInput = {
 
 export type PostInput = {
   content?: InputMaybe<Scalars['String']>;
-  files?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
+  files?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
+  locale?: InputMaybe<Scalars['String']>;
   public?: InputMaybe<Scalars['Boolean']>;
   publishedAt?: InputMaybe<Scalars['DateTime']>;
   schedule_publish_at?: InputMaybe<Scalars['DateTime']>;
   title?: InputMaybe<Scalars['String']>;
-  troops?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
-  user_likes?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
+  troops?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
+  user_likes?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
 };
 
 export type PostRelationResponseCollection = {
   __typename?: 'PostRelationResponseCollection';
-  data: Array<PostEntity>;
+  /** @deprecated Use `nodes` field instead */
+  data: Array<Post>;
+  nodes: Array<Post>;
 };
 
-export enum PublicationState {
-  Live = 'LIVE',
-  Preview = 'PREVIEW'
+export enum PublicationFilter {
+  HasPublishedVersion = 'HAS_PUBLISHED_VERSION',
+  HasPublishedVersionDocument = 'HAS_PUBLISHED_VERSION_DOCUMENT',
+  Modified = 'MODIFIED',
+  NeverPublished = 'NEVER_PUBLISHED',
+  NeverPublishedDocument = 'NEVER_PUBLISHED_DOCUMENT',
+  PublishedWithoutDraft = 'PUBLISHED_WITHOUT_DRAFT',
+  PublishedWithDraft = 'PUBLISHED_WITH_DRAFT',
+  Unmodified = 'UNMODIFIED'
+}
+
+export enum PublicationStatus {
+  Draft = 'DRAFT',
+  Published = 'PUBLISHED'
 }
 
 export type Query = {
   __typename?: 'Query';
-  clubroom?: Maybe<ClubroomEntityResponse>;
-  contact?: Maybe<ContactEntityResponse>;
-  emailDesignerEmailTemplate?: Maybe<EmailDesignerEmailTemplateEntityResponse>;
-  emailDesignerEmailTemplates?: Maybe<EmailDesignerEmailTemplateEntityResponseCollection>;
+  clubroom?: Maybe<Clubroom>;
+  contact?: Maybe<Contact>;
   findAllFlat?: Maybe<ResponseFindAll>;
   findAllInHierarchy: Array<Maybe<CommentNested>>;
-  homepage?: Maybe<HomepageEntityResponse>;
-  i18NLocale?: Maybe<I18NLocaleEntityResponse>;
-  i18NLocales?: Maybe<I18NLocaleEntityResponseCollection>;
-  leader?: Maybe<LeaderEntityResponse>;
-  leaderMenu?: Maybe<LeaderMenuEntityResponse>;
+  findAllPerAuthor?: Maybe<ResponseFindAllPerAuthor>;
+  homepage?: Maybe<Homepage>;
+  i18NLocale?: Maybe<I18NLocale>;
+  i18NLocales: Array<Maybe<I18NLocale>>;
+  i18NLocales_connection?: Maybe<I18NLocaleEntityResponseCollection>;
+  leader?: Maybe<Leader>;
+  leaderMenu?: Maybe<LeaderMenu>;
   me?: Maybe<UsersPermissionsMe>;
-  memberRegistration?: Maybe<MemberRegistrationEntityResponse>;
-  photoGallery?: Maybe<PhotoGalleryEntityResponse>;
-  post?: Maybe<PostEntityResponse>;
-  posts?: Maybe<PostEntityResponseCollection>;
-  topBar?: Maybe<TopBarEntityResponse>;
-  totem?: Maybe<TotemEntityResponse>;
-  troop?: Maybe<TroopEntityResponse>;
-  troopContact?: Maybe<TroopContactEntityResponse>;
-  troops?: Maybe<TroopEntityResponseCollection>;
-  uploadFile?: Maybe<UploadFileEntityResponse>;
-  uploadFiles?: Maybe<UploadFileEntityResponseCollection>;
-  uploadFolder?: Maybe<UploadFolderEntityResponse>;
-  uploadFolders?: Maybe<UploadFolderEntityResponseCollection>;
-  usersPermissionsRole?: Maybe<UsersPermissionsRoleEntityResponse>;
-  usersPermissionsRoles?: Maybe<UsersPermissionsRoleEntityResponseCollection>;
-  usersPermissionsUser?: Maybe<UsersPermissionsUserEntityResponse>;
-  usersPermissionsUsers?: Maybe<UsersPermissionsUserEntityResponseCollection>;
+  memberRegistration?: Maybe<MemberRegistration>;
+  reviewWorkflowsWorkflow?: Maybe<ReviewWorkflowsWorkflow>;
+  reviewWorkflowsWorkflowStage?: Maybe<ReviewWorkflowsWorkflowStage>;
+  reviewWorkflowsWorkflowStages: Array<Maybe<ReviewWorkflowsWorkflowStage>>;
+  reviewWorkflowsWorkflowStages_connection?: Maybe<ReviewWorkflowsWorkflowStageEntityResponseCollection>;
+  reviewWorkflowsWorkflows: Array<Maybe<ReviewWorkflowsWorkflow>>;
+  reviewWorkflowsWorkflows_connection?: Maybe<ReviewWorkflowsWorkflowEntityResponseCollection>;
+  topBar?: Maybe<TopBar>;
+  totem?: Maybe<Totem>;
+  troop?: Maybe<Troop>;
+  troops: Array<Maybe<Troop>>;
+  troops_connection?: Maybe<TroopEntityResponseCollection>;
+  uploadFile?: Maybe<UploadFile>;
+  uploadFiles: Array<Maybe<UploadFile>>;
+  uploadFiles_connection?: Maybe<UploadFileEntityResponseCollection>;
+  uploadFolder?: Maybe<UploadFolder>;
+  uploadFolders: Array<Maybe<UploadFolder>>;
+  uploadFolders_connection?: Maybe<UploadFolderEntityResponseCollection>;
+  usersPermissionsRole?: Maybe<UsersPermissionsRole>;
+  usersPermissionsRoles: Array<Maybe<UsersPermissionsRole>>;
+  usersPermissionsRoles_connection?: Maybe<UsersPermissionsRoleEntityResponseCollection>;
+  usersPermissionsUser?: Maybe<UsersPermissionsUser>;
+  usersPermissionsUsers: Array<Maybe<UsersPermissionsUser>>;
+  usersPermissionsUsers_connection?: Maybe<UsersPermissionsUserEntityResponseCollection>;
 };
 
 
-export type QueryEmailDesignerEmailTemplateArgs = {
-  id?: InputMaybe<Scalars['ID']>;
+export type QueryClubroomArgs = {
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
-export type QueryEmailDesignerEmailTemplatesArgs = {
-  filters?: InputMaybe<EmailDesignerEmailTemplateFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+export type QueryContactArgs = {
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryFindAllFlatArgs = {
-  filters?: InputMaybe<CommentFiltersInput>;
+  filters?: InputMaybe<CommentsCommentFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   relation: Scalars['String'];
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
@@ -1360,103 +1372,289 @@ export type QueryFindAllFlatArgs = {
 
 
 export type QueryFindAllInHierarchyArgs = {
+  filters?: InputMaybe<CommentsCommentFiltersInput>;
   relation: Scalars['String'];
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
 
+export type QueryFindAllPerAuthorArgs = {
+  authorId: Scalars['Int'];
+  authorType?: InputMaybe<CommentAuthorType>;
+  filters?: InputMaybe<CommentsCommentFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+};
+
+
+export type QueryHomepageArgs = {
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
 export type QueryI18NLocaleArgs = {
-  id?: InputMaybe<Scalars['ID']>;
+  documentId: Scalars['ID'];
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryI18NLocalesArgs = {
   filters?: InputMaybe<I18NLocaleFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
   pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
-export type QueryPostArgs = {
-  id?: InputMaybe<Scalars['ID']>;
+export type QueryI18NLocales_ConnectionArgs = {
+  filters?: InputMaybe<I18NLocaleFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
-export type QueryPostsArgs = {
-  filters?: InputMaybe<PostFiltersInput>;
+export type QueryLeaderArgs = {
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryLeaderMenuArgs = {
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryMemberRegistrationArgs = {
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryReviewWorkflowsWorkflowArgs = {
+  documentId: Scalars['ID'];
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryReviewWorkflowsWorkflowStageArgs = {
+  documentId: Scalars['ID'];
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryReviewWorkflowsWorkflowStagesArgs = {
+  filters?: InputMaybe<ReviewWorkflowsWorkflowStageFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
   pagination?: InputMaybe<PaginationArg>;
-  publicationState?: InputMaybe<PublicationState>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryReviewWorkflowsWorkflowStages_ConnectionArgs = {
+  filters?: InputMaybe<ReviewWorkflowsWorkflowStageFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryReviewWorkflowsWorkflowsArgs = {
+  filters?: InputMaybe<ReviewWorkflowsWorkflowFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryReviewWorkflowsWorkflows_ConnectionArgs = {
+  filters?: InputMaybe<ReviewWorkflowsWorkflowFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryTopBarArgs = {
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryTotemArgs = {
-  publicationState?: InputMaybe<PublicationState>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryTroopArgs = {
-  id?: InputMaybe<Scalars['ID']>;
+  documentId: Scalars['ID'];
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryTroopsArgs = {
   filters?: InputMaybe<TroopFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
   pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryTroops_ConnectionArgs = {
+  filters?: InputMaybe<TroopFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryUploadFileArgs = {
-  id?: InputMaybe<Scalars['ID']>;
+  documentId: Scalars['ID'];
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryUploadFilesArgs = {
   filters?: InputMaybe<UploadFileFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
   pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryUploadFiles_ConnectionArgs = {
+  filters?: InputMaybe<UploadFileFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryUploadFolderArgs = {
-  id?: InputMaybe<Scalars['ID']>;
+  documentId: Scalars['ID'];
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryUploadFoldersArgs = {
   filters?: InputMaybe<UploadFolderFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
   pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryUploadFolders_ConnectionArgs = {
+  filters?: InputMaybe<UploadFolderFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryUsersPermissionsRoleArgs = {
-  id?: InputMaybe<Scalars['ID']>;
+  documentId: Scalars['ID'];
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryUsersPermissionsRolesArgs = {
   filters?: InputMaybe<UsersPermissionsRoleFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
   pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryUsersPermissionsRoles_ConnectionArgs = {
+  filters?: InputMaybe<UsersPermissionsRoleFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryUsersPermissionsUserArgs = {
-  id?: InputMaybe<Scalars['ID']>;
+  documentId: Scalars['ID'];
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 
 export type QueryUsersPermissionsUsersArgs = {
   filters?: InputMaybe<UsersPermissionsUserFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
   pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryUsersPermissionsUsers_ConnectionArgs = {
+  filters?: InputMaybe<UsersPermissionsUserFiltersInput>;
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']>;
+  pagination?: InputMaybe<PaginationArg>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+  status?: InputMaybe<PublicationStatus>;
 };
 
 export type RemoveComment = {
   author?: InputMaybe<IdentifyCommentAuthor>;
-  id?: InputMaybe<Scalars['Id']>;
+  id?: InputMaybe<Scalars['ID']>;
   relation: Scalars['String'];
 };
 
@@ -1464,7 +1662,7 @@ export type Report = {
   __typename?: 'Report';
   content: Scalars['String'];
   createdAt?: Maybe<Scalars['String']>;
-  id?: Maybe<Scalars['Id']>;
+  id?: Maybe<Scalars['ID']>;
   reason?: Maybe<ReportReason>;
   related?: Maybe<CommentSingle>;
   updatedAt?: Maybe<Scalars['String']>;
@@ -1477,6 +1675,28 @@ export enum ReportReason {
   Other = 'OTHER'
 }
 
+export type ReportsResolveBatch = {
+  __typename?: 'ReportsResolveBatch';
+  count: Scalars['Int'];
+};
+
+export type ResolveAbuseReportInput = {
+  id: Scalars['ID'];
+  relation: Scalars['String'];
+  reportId: Scalars['Int'];
+};
+
+export type ResolveCommentMultipleAbuseReportsInput = {
+  id: Scalars['ID'];
+  relation: Scalars['String'];
+  reportIds: Array<Scalars['Int']>;
+};
+
+export type ResolveMultipleAbuseReportsInput = {
+  relation: Scalars['String'];
+  reportIds: Array<Scalars['Int']>;
+};
+
 export type ResponseCollectionMeta = {
   __typename?: 'ResponseCollectionMeta';
   pagination: Pagination;
@@ -1484,13 +1704,20 @@ export type ResponseCollectionMeta = {
 
 export type ResponseFindAll = {
   __typename?: 'ResponseFindAll';
-  data?: Maybe<Array<Maybe<CommentSingle>>>;
+  data: Array<Maybe<CommentSingle>>;
+  meta?: Maybe<ResponseMeta>;
+};
+
+export type ResponseFindAllPerAuthor = {
+  __typename?: 'ResponseFindAllPerAuthor';
+  data: Array<Maybe<CommentSingle>>;
   meta?: Maybe<ResponseMeta>;
 };
 
 export type ResponseMeta = {
   __typename?: 'ResponseMeta';
   pagination?: Maybe<ResponsePagination>;
+  reactions?: Maybe<Array<Maybe<CommentReactionsMetaEntry>>>;
 };
 
 export type ResponsePagination = {
@@ -1501,6 +1728,127 @@ export type ResponsePagination = {
   pageSize?: Maybe<Scalars['Int']>;
   start?: Maybe<Scalars['Int']>;
   total?: Maybe<Scalars['Int']>;
+};
+
+export type ReviewWorkflowsWorkflow = {
+  __typename?: 'ReviewWorkflowsWorkflow';
+  /** @deprecated Use root level fields instead */
+  attributes: ReviewWorkflowsWorkflow;
+  contentTypes: Scalars['JSON'];
+  createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: ReviewWorkflowsWorkflow;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
+  name: Scalars['String'];
+  publishedAt?: Maybe<Scalars['DateTime']>;
+  stageRequiredToPublish?: Maybe<ReviewWorkflowsWorkflowStage>;
+  stages: Array<Maybe<ReviewWorkflowsWorkflowStage>>;
+  stages_connection?: Maybe<ReviewWorkflowsWorkflowStageRelationResponseCollection>;
+  updatedAt?: Maybe<Scalars['DateTime']>;
+};
+
+
+export type ReviewWorkflowsWorkflowStagesArgs = {
+  filters?: InputMaybe<ReviewWorkflowsWorkflowStageFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+};
+
+
+export type ReviewWorkflowsWorkflowStages_ConnectionArgs = {
+  filters?: InputMaybe<ReviewWorkflowsWorkflowStageFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+};
+
+export type ReviewWorkflowsWorkflowEntityResponseCollection = {
+  __typename?: 'ReviewWorkflowsWorkflowEntityResponseCollection';
+  /** @deprecated Use `nodes` field instead */
+  data: Array<ReviewWorkflowsWorkflow>;
+  /** @deprecated Use the `pageInfo` field instead */
+  meta: ResponseCollectionMeta;
+  nodes: Array<ReviewWorkflowsWorkflow>;
+  pageInfo: Pagination;
+};
+
+export type ReviewWorkflowsWorkflowFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ReviewWorkflowsWorkflowFiltersInput>>>;
+  contentTypes?: InputMaybe<JsonFilterInput>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  documentId?: InputMaybe<IdFilterInput>;
+  name?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ReviewWorkflowsWorkflowFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ReviewWorkflowsWorkflowFiltersInput>>>;
+  publishedAt?: InputMaybe<DateTimeFilterInput>;
+  stageRequiredToPublish?: InputMaybe<ReviewWorkflowsWorkflowStageFiltersInput>;
+  stages?: InputMaybe<ReviewWorkflowsWorkflowStageFiltersInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+};
+
+export type ReviewWorkflowsWorkflowInput = {
+  contentTypes?: InputMaybe<Scalars['JSON']>;
+  locale?: InputMaybe<Scalars['String']>;
+  name?: InputMaybe<Scalars['String']>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
+  stageRequiredToPublish?: InputMaybe<Scalars['ID']>;
+  stages?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
+};
+
+export type ReviewWorkflowsWorkflowStage = {
+  __typename?: 'ReviewWorkflowsWorkflowStage';
+  /** @deprecated Use root level fields instead */
+  attributes: ReviewWorkflowsWorkflowStage;
+  color?: Maybe<Scalars['String']>;
+  createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: ReviewWorkflowsWorkflowStage;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
+  name?: Maybe<Scalars['String']>;
+  publishedAt?: Maybe<Scalars['DateTime']>;
+  updatedAt?: Maybe<Scalars['DateTime']>;
+  workflow?: Maybe<ReviewWorkflowsWorkflow>;
+};
+
+export type ReviewWorkflowsWorkflowStageEntityResponseCollection = {
+  __typename?: 'ReviewWorkflowsWorkflowStageEntityResponseCollection';
+  /** @deprecated Use `nodes` field instead */
+  data: Array<ReviewWorkflowsWorkflowStage>;
+  /** @deprecated Use the `pageInfo` field instead */
+  meta: ResponseCollectionMeta;
+  nodes: Array<ReviewWorkflowsWorkflowStage>;
+  pageInfo: Pagination;
+};
+
+export type ReviewWorkflowsWorkflowStageFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ReviewWorkflowsWorkflowStageFiltersInput>>>;
+  color?: InputMaybe<StringFilterInput>;
+  createdAt?: InputMaybe<DateTimeFilterInput>;
+  documentId?: InputMaybe<IdFilterInput>;
+  name?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ReviewWorkflowsWorkflowStageFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ReviewWorkflowsWorkflowStageFiltersInput>>>;
+  publishedAt?: InputMaybe<DateTimeFilterInput>;
+  updatedAt?: InputMaybe<DateTimeFilterInput>;
+  workflow?: InputMaybe<ReviewWorkflowsWorkflowFiltersInput>;
+};
+
+export type ReviewWorkflowsWorkflowStageInput = {
+  color?: InputMaybe<Scalars['String']>;
+  locale?: InputMaybe<Scalars['String']>;
+  name?: InputMaybe<Scalars['String']>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
+  workflow?: InputMaybe<Scalars['ID']>;
+};
+
+export type ReviewWorkflowsWorkflowStageRelationResponseCollection = {
+  __typename?: 'ReviewWorkflowsWorkflowStageRelationResponseCollection';
+  /** @deprecated Use `nodes` field instead */
+  data: Array<ReviewWorkflowsWorkflowStage>;
+  nodes: Array<ReviewWorkflowsWorkflowStage>;
 };
 
 export type StringFilterInput = {
@@ -1517,6 +1865,7 @@ export type StringFilterInput = {
   lt?: InputMaybe<Scalars['String']>;
   lte?: InputMaybe<Scalars['String']>;
   ne?: InputMaybe<Scalars['String']>;
+  nei?: InputMaybe<Scalars['String']>;
   not?: InputMaybe<StringFilterInput>;
   notContains?: InputMaybe<Scalars['String']>;
   notContainsi?: InputMaybe<Scalars['String']>;
@@ -1529,31 +1878,37 @@ export type StringFilterInput = {
 
 export type TopBar = {
   __typename?: 'TopBar';
+  /** @deprecated Use root level fields instead */
+  attributes: TopBar;
   content?: Maybe<Scalars['String']>;
   createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: TopBar;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
+  publishedAt?: Maybe<Scalars['DateTime']>;
   type?: Maybe<Enum_Topbar_Type>;
   updatedAt?: Maybe<Scalars['DateTime']>;
 };
 
-export type TopBarEntity = {
-  __typename?: 'TopBarEntity';
-  attributes?: Maybe<TopBar>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type TopBarEntityResponse = {
-  __typename?: 'TopBarEntityResponse';
-  data?: Maybe<TopBarEntity>;
-};
-
 export type TopBarInput = {
   content?: InputMaybe<Scalars['String']>;
+  locale?: InputMaybe<Scalars['String']>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
   type?: InputMaybe<Enum_Topbar_Type>;
 };
 
 export type Totem = {
   __typename?: 'Totem';
+  /** @deprecated Use root level fields instead */
+  attributes: Totem;
   createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: Totem;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
   legend?: Maybe<Array<Maybe<ComponentTotemLegend>>>;
   publishedAt?: Maybe<Scalars['DateTime']>;
   updatedAt?: Maybe<Scalars['DateTime']>;
@@ -1566,30 +1921,30 @@ export type TotemLegendArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
-export type TotemEntity = {
-  __typename?: 'TotemEntity';
-  attributes?: Maybe<Totem>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type TotemEntityResponse = {
-  __typename?: 'TotemEntityResponse';
-  data?: Maybe<TotemEntity>;
-};
-
 export type TotemInput = {
   legend?: InputMaybe<Array<InputMaybe<ComponentTotemLegendInput>>>;
+  locale?: InputMaybe<Scalars['String']>;
   publishedAt?: InputMaybe<Scalars['DateTime']>;
 };
 
 export type Troop = {
   __typename?: 'Troop';
+  /** @deprecated Use root level fields instead */
+  attributes: Troop;
   color?: Maybe<Scalars['String']>;
   confidential?: Maybe<Scalars['Boolean']>;
   createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: Troop;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
   name: Scalars['String'];
-  posts?: Maybe<PostRelationResponseCollection>;
-  subscribed_users?: Maybe<UsersPermissionsUserRelationResponseCollection>;
+  posts: Array<Maybe<Post>>;
+  posts_connection?: Maybe<PostRelationResponseCollection>;
+  publishedAt?: Maybe<Scalars['DateTime']>;
+  subscribed_users: Array<Maybe<UsersPermissionsUser>>;
+  subscribed_users_connection?: Maybe<UsersPermissionsUserRelationResponseCollection>;
   updatedAt?: Maybe<Scalars['DateTime']>;
 };
 
@@ -1597,7 +1952,13 @@ export type Troop = {
 export type TroopPostsArgs = {
   filters?: InputMaybe<PostFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
-  publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+};
+
+
+export type TroopPosts_ConnectionArgs = {
+  filters?: InputMaybe<PostFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
@@ -1608,9 +1969,24 @@ export type TroopSubscribed_UsersArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
+
+export type TroopSubscribed_Users_ConnectionArgs = {
+  filters?: InputMaybe<UsersPermissionsUserFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+};
+
 export type TroopContact = {
   __typename?: 'TroopContact';
+  /** @deprecated Use root level fields instead */
+  attributes: TroopContact;
   createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: TroopContact;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
+  publishedAt?: Maybe<Scalars['DateTime']>;
   troop?: Maybe<Array<Maybe<ComponentPersonCardTroop>>>;
   updatedAt?: Maybe<Scalars['DateTime']>;
 };
@@ -1622,36 +1998,20 @@ export type TroopContactTroopArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
-export type TroopContactEntity = {
-  __typename?: 'TroopContactEntity';
-  attributes?: Maybe<TroopContact>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type TroopContactEntityResponse = {
-  __typename?: 'TroopContactEntityResponse';
-  data?: Maybe<TroopContactEntity>;
-};
-
 export type TroopContactInput = {
+  locale?: InputMaybe<Scalars['String']>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
   troop?: InputMaybe<Array<InputMaybe<ComponentPersonCardTroopInput>>>;
-};
-
-export type TroopEntity = {
-  __typename?: 'TroopEntity';
-  attributes?: Maybe<Troop>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type TroopEntityResponse = {
-  __typename?: 'TroopEntityResponse';
-  data?: Maybe<TroopEntity>;
 };
 
 export type TroopEntityResponseCollection = {
   __typename?: 'TroopEntityResponseCollection';
-  data: Array<TroopEntity>;
+  /** @deprecated Use `nodes` field instead */
+  data: Array<Troop>;
+  /** @deprecated Use the `pageInfo` field instead */
   meta: ResponseCollectionMeta;
+  nodes: Array<Troop>;
+  pageInfo: Pagination;
 };
 
 export type TroopFiltersInput = {
@@ -1659,11 +2019,12 @@ export type TroopFiltersInput = {
   color?: InputMaybe<StringFilterInput>;
   confidential?: InputMaybe<BooleanFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
-  id?: InputMaybe<IdFilterInput>;
+  documentId?: InputMaybe<IdFilterInput>;
   name?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<TroopFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<TroopFiltersInput>>>;
   posts?: InputMaybe<PostFiltersInput>;
+  publishedAt?: InputMaybe<DateTimeFilterInput>;
   subscribed_users?: InputMaybe<UsersPermissionsUserFiltersInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
 };
@@ -1671,37 +2032,50 @@ export type TroopFiltersInput = {
 export type TroopInput = {
   color?: InputMaybe<Scalars['String']>;
   confidential?: InputMaybe<Scalars['Boolean']>;
+  locale?: InputMaybe<Scalars['String']>;
   name?: InputMaybe<Scalars['String']>;
-  posts?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
-  subscribed_users?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
+  posts?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
+  subscribed_users?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
 };
 
 export type TroopRelationResponseCollection = {
   __typename?: 'TroopRelationResponseCollection';
-  data: Array<TroopEntity>;
+  /** @deprecated Use `nodes` field instead */
+  data: Array<Troop>;
+  nodes: Array<Troop>;
 };
 
 export type UpdateComment = {
   author?: InputMaybe<IdentifyCommentAuthor>;
   content: Scalars['String'];
-  id?: InputMaybe<Scalars['Id']>;
+  id?: InputMaybe<Scalars['ID']>;
   relation: Scalars['String'];
 };
 
 export type UploadFile = {
   __typename?: 'UploadFile';
   alternativeText?: Maybe<Scalars['String']>;
+  /** @deprecated Use root level fields instead */
+  attributes: UploadFile;
   caption?: Maybe<Scalars['String']>;
   createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: UploadFile;
+  documentId: Scalars['ID'];
   ext?: Maybe<Scalars['String']>;
+  focalPoint?: Maybe<Scalars['JSON']>;
   formats?: Maybe<Scalars['JSON']>;
   hash: Scalars['String'];
   height?: Maybe<Scalars['Int']>;
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
   mime: Scalars['String'];
   name: Scalars['String'];
   previewUrl?: Maybe<Scalars['String']>;
   provider: Scalars['String'];
   provider_metadata?: Maybe<Scalars['JSON']>;
+  publishedAt?: Maybe<Scalars['DateTime']>;
   related?: Maybe<Array<Maybe<GenericMorph>>>;
   size: Scalars['Float'];
   updatedAt?: Maybe<Scalars['DateTime']>;
@@ -1709,21 +2083,14 @@ export type UploadFile = {
   width?: Maybe<Scalars['Int']>;
 };
 
-export type UploadFileEntity = {
-  __typename?: 'UploadFileEntity';
-  attributes?: Maybe<UploadFile>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type UploadFileEntityResponse = {
-  __typename?: 'UploadFileEntityResponse';
-  data?: Maybe<UploadFileEntity>;
-};
-
 export type UploadFileEntityResponseCollection = {
   __typename?: 'UploadFileEntityResponseCollection';
-  data: Array<UploadFileEntity>;
+  /** @deprecated Use `nodes` field instead */
+  data: Array<UploadFile>;
+  /** @deprecated Use the `pageInfo` field instead */
   meta: ResponseCollectionMeta;
+  nodes: Array<UploadFile>;
+  pageInfo: Pagination;
 };
 
 export type UploadFileFiltersInput = {
@@ -1731,13 +2098,12 @@ export type UploadFileFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<UploadFileFiltersInput>>>;
   caption?: InputMaybe<StringFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
+  documentId?: InputMaybe<IdFilterInput>;
   ext?: InputMaybe<StringFilterInput>;
-  folder?: InputMaybe<UploadFolderFiltersInput>;
-  folderPath?: InputMaybe<StringFilterInput>;
+  focalPoint?: InputMaybe<JsonFilterInput>;
   formats?: InputMaybe<JsonFilterInput>;
   hash?: InputMaybe<StringFilterInput>;
   height?: InputMaybe<IntFilterInput>;
-  id?: InputMaybe<IdFilterInput>;
   mime?: InputMaybe<StringFilterInput>;
   name?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<UploadFileFiltersInput>;
@@ -1745,85 +2111,52 @@ export type UploadFileFiltersInput = {
   previewUrl?: InputMaybe<StringFilterInput>;
   provider?: InputMaybe<StringFilterInput>;
   provider_metadata?: InputMaybe<JsonFilterInput>;
+  publishedAt?: InputMaybe<DateTimeFilterInput>;
   size?: InputMaybe<FloatFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
   url?: InputMaybe<StringFilterInput>;
   width?: InputMaybe<IntFilterInput>;
 };
 
-export type UploadFileInput = {
-  alternativeText?: InputMaybe<Scalars['String']>;
-  caption?: InputMaybe<Scalars['String']>;
-  ext?: InputMaybe<Scalars['String']>;
-  folder?: InputMaybe<Scalars['Id']>;
-  folderPath?: InputMaybe<Scalars['String']>;
-  formats?: InputMaybe<Scalars['JSON']>;
-  hash?: InputMaybe<Scalars['String']>;
-  height?: InputMaybe<Scalars['Int']>;
-  mime?: InputMaybe<Scalars['String']>;
-  name?: InputMaybe<Scalars['String']>;
-  previewUrl?: InputMaybe<Scalars['String']>;
-  provider?: InputMaybe<Scalars['String']>;
-  provider_metadata?: InputMaybe<Scalars['JSON']>;
-  size?: InputMaybe<Scalars['Float']>;
-  url?: InputMaybe<Scalars['String']>;
-  width?: InputMaybe<Scalars['Int']>;
-};
-
 export type UploadFileRelationResponseCollection = {
   __typename?: 'UploadFileRelationResponseCollection';
-  data: Array<UploadFileEntity>;
+  /** @deprecated Use `nodes` field instead */
+  data: Array<UploadFile>;
+  nodes: Array<UploadFile>;
 };
 
 export type UploadFolder = {
   __typename?: 'UploadFolder';
-  children?: Maybe<UploadFolderRelationResponseCollection>;
+  /** @deprecated Use root level fields instead */
+  attributes: UploadFolder;
   createdAt?: Maybe<Scalars['DateTime']>;
-  files?: Maybe<UploadFileRelationResponseCollection>;
+  /** @deprecated Use root level fields instead */
+  data: UploadFolder;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
   name: Scalars['String'];
-  parent?: Maybe<UploadFolderEntityResponse>;
+  namePath?: Maybe<Scalars['String']>;
+  parent?: Maybe<UploadFolder>;
   path: Scalars['String'];
-  pathId: Scalars['Int'];
   updatedAt?: Maybe<Scalars['DateTime']>;
-};
-
-
-export type UploadFolderChildrenArgs = {
-  filters?: InputMaybe<UploadFolderFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
-};
-
-
-export type UploadFolderFilesArgs = {
-  filters?: InputMaybe<UploadFileFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
-};
-
-export type UploadFolderEntity = {
-  __typename?: 'UploadFolderEntity';
-  attributes?: Maybe<UploadFolder>;
-  id?: Maybe<Scalars['Id']>;
-};
-
-export type UploadFolderEntityResponse = {
-  __typename?: 'UploadFolderEntityResponse';
-  data?: Maybe<UploadFolderEntity>;
 };
 
 export type UploadFolderEntityResponseCollection = {
   __typename?: 'UploadFolderEntityResponseCollection';
-  data: Array<UploadFolderEntity>;
+  /** @deprecated Use `nodes` field instead */
+  data: Array<UploadFolder>;
+  /** @deprecated Use the `pageInfo` field instead */
   meta: ResponseCollectionMeta;
+  nodes: Array<UploadFolder>;
+  pageInfo: Pagination;
 };
 
 export type UploadFolderFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<UploadFolderFiltersInput>>>;
   children?: InputMaybe<UploadFolderFiltersInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
-  files?: InputMaybe<UploadFileFiltersInput>;
-  id?: InputMaybe<IdFilterInput>;
+  documentId?: InputMaybe<IdFilterInput>;
   name?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<UploadFolderFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<UploadFolderFiltersInput>>>;
@@ -1831,20 +2164,6 @@ export type UploadFolderFiltersInput = {
   path?: InputMaybe<StringFilterInput>;
   pathId?: InputMaybe<IntFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
-};
-
-export type UploadFolderInput = {
-  children?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
-  files?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
-  name?: InputMaybe<Scalars['String']>;
-  parent?: InputMaybe<Scalars['Id']>;
-  path?: InputMaybe<Scalars['String']>;
-  pathId?: InputMaybe<Scalars['Int']>;
-};
-
-export type UploadFolderRelationResponseCollection = {
-  __typename?: 'UploadFolderRelationResponseCollection';
-  data: Array<UploadFolderEntity>;
 };
 
 export type UsersPermissionsCreateRolePayload = {
@@ -1873,8 +2192,9 @@ export type UsersPermissionsMe = {
   __typename?: 'UsersPermissionsMe';
   blocked?: Maybe<Scalars['Boolean']>;
   confirmed?: Maybe<Scalars['Boolean']>;
+  documentId: Scalars['ID'];
   email?: Maybe<Scalars['String']>;
-  id: Scalars['Id'];
+  id: Scalars['ID'];
   role?: Maybe<UsersPermissionsMeRole>;
   username: Scalars['String'];
 };
@@ -1882,7 +2202,7 @@ export type UsersPermissionsMe = {
 export type UsersPermissionsMeRole = {
   __typename?: 'UsersPermissionsMeRole';
   description?: Maybe<Scalars['String']>;
-  id: Scalars['Id'];
+  id: Scalars['ID'];
   name: Scalars['String'];
   type?: Maybe<Scalars['String']>;
 };
@@ -1895,31 +2215,36 @@ export type UsersPermissionsPasswordPayload = {
 export type UsersPermissionsPermission = {
   __typename?: 'UsersPermissionsPermission';
   action: Scalars['String'];
+  /** @deprecated Use root level fields instead */
+  attributes: UsersPermissionsPermission;
   createdAt?: Maybe<Scalars['DateTime']>;
-  role?: Maybe<UsersPermissionsRoleEntityResponse>;
+  /** @deprecated Use root level fields instead */
+  data: UsersPermissionsPermission;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
+  publishedAt?: Maybe<Scalars['DateTime']>;
+  role?: Maybe<UsersPermissionsRole>;
   updatedAt?: Maybe<Scalars['DateTime']>;
-};
-
-export type UsersPermissionsPermissionEntity = {
-  __typename?: 'UsersPermissionsPermissionEntity';
-  attributes?: Maybe<UsersPermissionsPermission>;
-  id?: Maybe<Scalars['Id']>;
 };
 
 export type UsersPermissionsPermissionFiltersInput = {
   action?: InputMaybe<StringFilterInput>;
   and?: InputMaybe<Array<InputMaybe<UsersPermissionsPermissionFiltersInput>>>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
-  id?: InputMaybe<IdFilterInput>;
+  documentId?: InputMaybe<IdFilterInput>;
   not?: InputMaybe<UsersPermissionsPermissionFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<UsersPermissionsPermissionFiltersInput>>>;
+  publishedAt?: InputMaybe<DateTimeFilterInput>;
   role?: InputMaybe<UsersPermissionsRoleFiltersInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
 };
 
 export type UsersPermissionsPermissionRelationResponseCollection = {
   __typename?: 'UsersPermissionsPermissionRelationResponseCollection';
-  data: Array<UsersPermissionsPermissionEntity>;
+  /** @deprecated Use `nodes` field instead */
+  data: Array<UsersPermissionsPermission>;
+  nodes: Array<UsersPermissionsPermission>;
 };
 
 export type UsersPermissionsRegisterInput = {
@@ -1930,17 +2255,34 @@ export type UsersPermissionsRegisterInput = {
 
 export type UsersPermissionsRole = {
   __typename?: 'UsersPermissionsRole';
+  /** @deprecated Use root level fields instead */
+  attributes: UsersPermissionsRole;
   createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: UsersPermissionsRole;
   description?: Maybe<Scalars['String']>;
+  documentId: Scalars['ID'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
   name: Scalars['String'];
-  permissions?: Maybe<UsersPermissionsPermissionRelationResponseCollection>;
+  permissions: Array<Maybe<UsersPermissionsPermission>>;
+  permissions_connection?: Maybe<UsersPermissionsPermissionRelationResponseCollection>;
+  publishedAt?: Maybe<Scalars['DateTime']>;
   type?: Maybe<Scalars['String']>;
   updatedAt?: Maybe<Scalars['DateTime']>;
-  users?: Maybe<UsersPermissionsUserRelationResponseCollection>;
+  users: Array<Maybe<UsersPermissionsUser>>;
+  users_connection?: Maybe<UsersPermissionsUserRelationResponseCollection>;
 };
 
 
 export type UsersPermissionsRolePermissionsArgs = {
+  filters?: InputMaybe<UsersPermissionsPermissionFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+};
+
+
+export type UsersPermissionsRolePermissions_ConnectionArgs = {
   filters?: InputMaybe<UsersPermissionsPermissionFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
@@ -1953,32 +2295,33 @@ export type UsersPermissionsRoleUsersArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
-export type UsersPermissionsRoleEntity = {
-  __typename?: 'UsersPermissionsRoleEntity';
-  attributes?: Maybe<UsersPermissionsRole>;
-  id?: Maybe<Scalars['Id']>;
-};
 
-export type UsersPermissionsRoleEntityResponse = {
-  __typename?: 'UsersPermissionsRoleEntityResponse';
-  data?: Maybe<UsersPermissionsRoleEntity>;
+export type UsersPermissionsRoleUsers_ConnectionArgs = {
+  filters?: InputMaybe<UsersPermissionsUserFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
 export type UsersPermissionsRoleEntityResponseCollection = {
   __typename?: 'UsersPermissionsRoleEntityResponseCollection';
-  data: Array<UsersPermissionsRoleEntity>;
+  /** @deprecated Use `nodes` field instead */
+  data: Array<UsersPermissionsRole>;
+  /** @deprecated Use the `pageInfo` field instead */
   meta: ResponseCollectionMeta;
+  nodes: Array<UsersPermissionsRole>;
+  pageInfo: Pagination;
 };
 
 export type UsersPermissionsRoleFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<UsersPermissionsRoleFiltersInput>>>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
   description?: InputMaybe<StringFilterInput>;
-  id?: InputMaybe<IdFilterInput>;
+  documentId?: InputMaybe<IdFilterInput>;
   name?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<UsersPermissionsRoleFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<UsersPermissionsRoleFiltersInput>>>;
   permissions?: InputMaybe<UsersPermissionsPermissionFiltersInput>;
+  publishedAt?: InputMaybe<DateTimeFilterInput>;
   type?: InputMaybe<StringFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
   users?: InputMaybe<UsersPermissionsUserFiltersInput>;
@@ -1986,10 +2329,12 @@ export type UsersPermissionsRoleFiltersInput = {
 
 export type UsersPermissionsRoleInput = {
   description?: InputMaybe<Scalars['String']>;
+  locale?: InputMaybe<Scalars['String']>;
   name?: InputMaybe<Scalars['String']>;
-  permissions?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
+  permissions?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
   type?: InputMaybe<Scalars['String']>;
-  users?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
+  users?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
 };
 
 export type UsersPermissionsUpdateRolePayload = {
@@ -1999,18 +2344,27 @@ export type UsersPermissionsUpdateRolePayload = {
 
 export type UsersPermissionsUser = {
   __typename?: 'UsersPermissionsUser';
+  /** @deprecated Use root level fields instead */
+  attributes: UsersPermissionsUser;
   blocked?: Maybe<Scalars['Boolean']>;
   confirmed?: Maybe<Scalars['Boolean']>;
   createdAt?: Maybe<Scalars['DateTime']>;
+  /** @deprecated Use root level fields instead */
+  data: UsersPermissionsUser;
+  documentId: Scalars['ID'];
   email: Scalars['String'];
   firstName: Scalars['String'];
+  /** @deprecated Use `documentId` instead */
+  id: Scalars['ID'];
   lastName?: Maybe<Scalars['String']>;
   nickName?: Maybe<Scalars['String']>;
-  post_likes?: Maybe<PostRelationResponseCollection>;
+  post_likes: Array<Maybe<Post>>;
+  post_likes_connection?: Maybe<PostRelationResponseCollection>;
   provider?: Maybe<Scalars['String']>;
-  role?: Maybe<UsersPermissionsRoleEntityResponse>;
-  subscribing_troops?: Maybe<TroopRelationResponseCollection>;
-  unsubscribeToken?: Maybe<Scalars['String']>;
+  publishedAt?: Maybe<Scalars['DateTime']>;
+  role?: Maybe<UsersPermissionsRole>;
+  subscribing_troops: Array<Maybe<Troop>>;
+  subscribing_troops_connection?: Maybe<TroopRelationResponseCollection>;
   updatedAt?: Maybe<Scalars['DateTime']>;
 };
 
@@ -2018,7 +2372,13 @@ export type UsersPermissionsUser = {
 export type UsersPermissionsUserPost_LikesArgs = {
   filters?: InputMaybe<PostFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
-  publicationState?: InputMaybe<PublicationState>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
+};
+
+
+export type UsersPermissionsUserPost_Likes_ConnectionArgs = {
+  filters?: InputMaybe<PostFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
@@ -2029,45 +2389,46 @@ export type UsersPermissionsUserSubscribing_TroopsArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
-export type UsersPermissionsUserEntity = {
-  __typename?: 'UsersPermissionsUserEntity';
-  attributes?: Maybe<UsersPermissionsUser>;
-  id?: Maybe<Scalars['Id']>;
+
+export type UsersPermissionsUserSubscribing_Troops_ConnectionArgs = {
+  filters?: InputMaybe<TroopFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']>>>;
 };
 
 export type UsersPermissionsUserEntityResponse = {
   __typename?: 'UsersPermissionsUserEntityResponse';
-  data?: Maybe<UsersPermissionsUserEntity>;
+  data?: Maybe<UsersPermissionsUser>;
 };
 
 export type UsersPermissionsUserEntityResponseCollection = {
   __typename?: 'UsersPermissionsUserEntityResponseCollection';
-  data: Array<UsersPermissionsUserEntity>;
+  /** @deprecated Use `nodes` field instead */
+  data: Array<UsersPermissionsUser>;
+  /** @deprecated Use the `pageInfo` field instead */
   meta: ResponseCollectionMeta;
+  nodes: Array<UsersPermissionsUser>;
+  pageInfo: Pagination;
 };
 
 export type UsersPermissionsUserFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<UsersPermissionsUserFiltersInput>>>;
   blocked?: InputMaybe<BooleanFilterInput>;
-  confirmationToken?: InputMaybe<StringFilterInput>;
   confirmed?: InputMaybe<BooleanFilterInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
+  documentId?: InputMaybe<IdFilterInput>;
   email?: InputMaybe<StringFilterInput>;
   firstName?: InputMaybe<StringFilterInput>;
-  id?: InputMaybe<IdFilterInput>;
   lastName?: InputMaybe<StringFilterInput>;
   nickName?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<UsersPermissionsUserFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<UsersPermissionsUserFiltersInput>>>;
-  password?: InputMaybe<StringFilterInput>;
   post_likes?: InputMaybe<PostFiltersInput>;
   provider?: InputMaybe<StringFilterInput>;
-  resetPasswordToken?: InputMaybe<StringFilterInput>;
+  publishedAt?: InputMaybe<DateTimeFilterInput>;
   role?: InputMaybe<UsersPermissionsRoleFiltersInput>;
   subscribing_troops?: InputMaybe<TroopFiltersInput>;
-  unsubscribeToken?: InputMaybe<StringFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
-  username?: InputMaybe<StringFilterInput>;
 };
 
 export type UsersPermissionsUserInput = {
@@ -2077,51 +2438,50 @@ export type UsersPermissionsUserInput = {
   email?: InputMaybe<Scalars['String']>;
   firstName?: InputMaybe<Scalars['String']>;
   lastName?: InputMaybe<Scalars['String']>;
+  locale?: InputMaybe<Scalars['String']>;
   nickName?: InputMaybe<Scalars['String']>;
   password?: InputMaybe<Scalars['String']>;
-  post_likes?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
+  post_likes?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
   provider?: InputMaybe<Scalars['String']>;
+  publishedAt?: InputMaybe<Scalars['DateTime']>;
   resetPasswordToken?: InputMaybe<Scalars['String']>;
-  role?: InputMaybe<Scalars['Id']>;
-  subscribing_troops?: InputMaybe<Array<InputMaybe<Scalars['Id']>>>;
+  role?: InputMaybe<Scalars['ID']>;
+  subscribing_troops?: InputMaybe<Array<InputMaybe<Scalars['ID']>>>;
   unsubscribeToken?: InputMaybe<Scalars['String']>;
   username?: InputMaybe<Scalars['String']>;
 };
 
 export type UsersPermissionsUserRelationResponseCollection = {
   __typename?: 'UsersPermissionsUserRelationResponseCollection';
-  data: Array<UsersPermissionsUserEntity>;
+  /** @deprecated Use `nodes` field instead */
+  data: Array<UsersPermissionsUser>;
+  nodes: Array<UsersPermissionsUser>;
 };
 
 export type GetClubroomDataQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetClubroomDataQuery = { __typename?: 'Query', clubroom?: { __typename?: 'ClubroomEntityResponse', data?: { __typename?: 'ClubroomEntity', attributes?: { __typename?: 'Clubroom', title?: string | null, content?: string | null, photos?: { __typename?: 'UploadFileRelationResponseCollection', data: Array<{ __typename?: 'UploadFileEntity', id?: any | null, attributes?: { __typename?: 'UploadFile', name: string, previewUrl?: string | null, url: string, formats?: any | null, caption?: string | null, width?: number | null, height?: number | null } | null }> } | null } | null } | null } | null };
+export type GetClubroomDataQuery = { __typename?: 'Query', clubroom?: { __typename?: 'Clubroom', data: { __typename?: 'Clubroom', attributes: { __typename?: 'Clubroom', title?: string | null, content?: string | null, photos?: { __typename?: 'UploadFileRelationResponseCollection', data: Array<{ __typename?: 'UploadFile', id: string, attributes: { __typename?: 'UploadFile', name: string, previewUrl?: string | null, url: string, formats?: any | null, caption?: string | null, width?: number | null, height?: number | null } }> } | null } } } | null };
 
 export type GetContactCardsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetContactCardsQuery = { __typename?: 'Query', contact?: { __typename?: 'ContactEntityResponse', data?: { __typename?: 'ContactEntity', id?: any | null, attributes?: { __typename?: 'Contact', contactCards?: Array<{ __typename?: 'ComponentPersonCardKontakt', id: any, name: string, email?: string | null, about?: string | null, nickname?: string | null, phone?: string | null, role?: string | null, photo?: { __typename?: 'UploadFileEntityResponse', data?: { __typename?: 'UploadFileEntity', attributes?: { __typename?: 'UploadFile', url: string } | null } | null } | null } | null> | null } | null } | null } | null };
-
-export type GetTroopContactCardsQueryVariables = Exact<{ [key: string]: never; }>;
-
-
-export type GetTroopContactCardsQuery = { __typename?: 'Query', troopContact?: { __typename?: 'TroopContactEntityResponse', data?: { __typename?: 'TroopContactEntity', attributes?: { __typename?: 'TroopContact', troop?: Array<{ __typename?: 'ComponentPersonCardTroop', id: any, name: string, contactCards?: Array<{ __typename?: 'ComponentPersonCardKontakt', id: any, name: string, email?: string | null, about?: string | null, nickname?: string | null, phone?: string | null, role?: string | null, photo?: { __typename?: 'UploadFileEntityResponse', data?: { __typename?: 'UploadFileEntity', attributes?: { __typename?: 'UploadFile', url: string } | null } | null } | null } | null> | null } | null> | null } | null } | null } | null };
+export type GetContactCardsQuery = { __typename?: 'Query', contact?: { __typename?: 'Contact', data: { __typename?: 'Contact', id: string, attributes: { __typename?: 'Contact', contactCards?: Array<{ __typename?: 'ComponentPersonCardKontakt', id: string, name: string, email?: string | null, about?: string | null, nickname?: string | null, phone?: string | null, role?: string | null, photo?: { __typename?: 'UploadFile', data: { __typename?: 'UploadFile', attributes: { __typename?: 'UploadFile', url: string } } } | null } | null> | null } } } | null };
 
 export type HomepageQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type HomepageQuery = { __typename?: 'Query', homepage?: { __typename?: 'HomepageEntityResponse', data?: { __typename?: 'HomepageEntity', attributes?: { __typename?: 'Homepage', about: string, images?: Array<{ __typename?: 'ComponentHomepageHomeImage', id: any, text?: string | null, background_color?: string | null, text_color?: string | null, photo: { __typename?: 'UploadFileEntityResponse', data?: { __typename?: 'UploadFileEntity', attributes?: { __typename?: 'UploadFile', url: string, formats?: any | null } | null } | null } } | null> | null, troops?: Array<{ __typename?: 'ComponentHomepageTroop', title: string, age_gender_information: string, description: string, id: any, logo: { __typename?: 'UploadFileEntityResponse', data?: { __typename?: 'UploadFileEntity', attributes?: { __typename?: 'UploadFile', url: string, formats?: any | null } | null } | null } } | null> | null } | null } | null } | null };
+export type HomepageQuery = { __typename?: 'Query', homepage?: { __typename?: 'Homepage', data: { __typename?: 'Homepage', attributes: { __typename?: 'Homepage', about: string, images?: Array<{ __typename?: 'ComponentHomepageHomeImage', id: string, text?: string | null, background_color?: string | null, text_color?: string | null, photo: { __typename?: 'UploadFile', data: { __typename?: 'UploadFile', attributes: { __typename?: 'UploadFile', url: string, formats?: any | null } } } } | null> | null, troops?: Array<{ __typename?: 'ComponentHomepageTroop', title: string, age_gender_information: string, description: string, id: string, logo: { __typename?: 'UploadFile', data: { __typename?: 'UploadFile', attributes: { __typename?: 'UploadFile', url: string, formats?: any | null } } } } | null> | null } } } | null };
 
 export type GetLeaderDataQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetLeaderDataQuery = { __typename?: 'Query', leader?: { __typename?: 'LeaderEntityResponse', data?: { __typename?: 'LeaderEntity', attributes?: { __typename?: 'Leader', title?: string | null, content?: string | null, files?: { __typename?: 'UploadFileRelationResponseCollection', data: Array<{ __typename?: 'UploadFileEntity', id?: any | null, attributes?: { __typename?: 'UploadFile', name: string, previewUrl?: string | null, url: string, formats?: any | null, caption?: string | null } | null }> } | null } | null } | null } | null };
+export type GetLeaderDataQuery = { __typename?: 'Query', leader?: { __typename?: 'Leader', data: { __typename?: 'Leader', attributes: { __typename?: 'Leader', title?: string | null, content?: string | null, files?: { __typename?: 'UploadFileRelationResponseCollection', data: Array<{ __typename?: 'UploadFile', id: string, attributes: { __typename?: 'UploadFile', name: string, previewUrl?: string | null, url: string, formats?: any | null, caption?: string | null } }> } | null } } } | null };
 
 export type GetMemberRegistrationDataQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetMemberRegistrationDataQuery = { __typename?: 'Query', memberRegistration?: { __typename?: 'MemberRegistrationEntityResponse', data?: { __typename?: 'MemberRegistrationEntity', attributes?: { __typename?: 'MemberRegistration', title?: string | null, content?: string | null, visible?: boolean | null, files?: { __typename?: 'UploadFileRelationResponseCollection', data: Array<{ __typename?: 'UploadFileEntity', id?: any | null, attributes?: { __typename?: 'UploadFile', name: string, previewUrl?: string | null, url: string, formats?: any | null, caption?: string | null } | null }> } | null } | null } | null } | null };
+export type GetMemberRegistrationDataQuery = { __typename?: 'Query', memberRegistration?: { __typename?: 'MemberRegistration', data: { __typename?: 'MemberRegistration', attributes: { __typename?: 'MemberRegistration', title?: string | null, content?: string | null, visible?: boolean | null, files?: { __typename?: 'UploadFileRelationResponseCollection', data: Array<{ __typename?: 'UploadFile', id: string, attributes: { __typename?: 'UploadFile', name: string, previewUrl?: string | null, url: string, formats?: any | null, caption?: string | null } }> } | null } } } | null };
 
 export type CreateCommentMutationVariables = Exact<{
   relation: Scalars['String'];
@@ -2129,53 +2489,58 @@ export type CreateCommentMutationVariables = Exact<{
 }>;
 
 
-export type CreateCommentMutation = { __typename?: 'Mutation', createComment: { __typename?: 'CommentSingle', id?: any | null } };
+export type CreateCommentMutation = { __typename?: 'Mutation', getCreateComment: { __typename?: 'CommentSingle', id?: string | null } };
 
 export type DeleteCommentMutationVariables = Exact<{
   relation: Scalars['String'];
-  id: Scalars['Id'];
+  id: Scalars['ID'];
 }>;
 
 
-export type DeleteCommentMutation = { __typename?: 'Mutation', removeComment: { __typename?: 'CommentSingle', id?: any | null, removed?: boolean | null } };
+export type DeleteCommentMutation = { __typename?: 'Mutation', getRemoveComment: { __typename?: 'CommentSingle', id?: string | null, removed?: boolean | null } };
 
 export type GetCommentsQueryVariables = Exact<{
   relation: Scalars['String'];
 }>;
 
 
-export type GetCommentsQuery = { __typename?: 'Query', findAllFlat?: { __typename?: 'ResponseFindAll', data?: Array<{ __typename?: 'CommentSingle', id?: any | null, content: string, blocked?: boolean | null, createdAt?: string | null, author?: { __typename?: 'CommentAuthor', id?: any | null, name: string, email?: string | null, avatar?: string | null } | null } | null> | null } | null };
+export type GetCommentsQuery = { __typename?: 'Query', findAllFlat?: { __typename?: 'ResponseFindAll', data: Array<{ __typename?: 'CommentSingle', id?: string | null, content: string, blocked?: boolean | null, createdAt?: string | null, author?: { __typename?: 'CommentAuthor', id?: string | null, name: string, email: string, avatar?: string | null } | null } | null> } | null };
 
 export type CreateTotemCommentMutationVariables = Exact<{
   relation: Scalars['String'];
-  authorId: Scalars['Id'];
+  authorId: Scalars['ID'];
   authorName: Scalars['String'];
   content: Scalars['String'];
 }>;
 
 
-export type CreateTotemCommentMutation = { __typename?: 'Mutation', createComment: { __typename?: 'CommentSingle', id?: any | null } };
+export type CreateTotemCommentMutation = { __typename?: 'Mutation', getCreateComment: { __typename?: 'CommentSingle', id?: string | null } };
 
 export type GetTotemDataQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type GetTotemDataQuery = { __typename?: 'Query', totem?: { __typename?: 'TotemEntityResponse', data?: { __typename?: 'TotemEntity', attributes?: { __typename?: 'Totem', legend?: Array<{ __typename?: 'ComponentTotemLegend', id: any, title: string, audio: { __typename?: 'UploadFileEntityResponse', data?: { __typename?: 'UploadFileEntity', attributes?: { __typename?: 'UploadFile', url: string } | null } | null }, photo: { __typename?: 'UploadFileEntityResponse', data?: { __typename?: 'UploadFileEntity', id?: any | null, attributes?: { __typename?: 'UploadFile', caption?: string | null, formats?: any | null, url: string } | null } | null } } | null> | null } | null } | null } | null };
+export type GetTotemDataQuery = { __typename?: 'Query', totem?: { __typename?: 'Totem', data: { __typename?: 'Totem', attributes: { __typename?: 'Totem', legend?: Array<{ __typename?: 'ComponentTotemLegend', id: string, title: string, audio: { __typename?: 'UploadFile', data: { __typename?: 'UploadFile', attributes: { __typename?: 'UploadFile', url: string } } }, photo: { __typename?: 'UploadFile', data: { __typename?: 'UploadFile', id: string, attributes: { __typename?: 'UploadFile', caption?: string | null, formats?: any | null, url: string } } } } | null> | null } } } | null };
+
+export type GetTotemDocumentIdQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type GetTotemDocumentIdQuery = { __typename?: 'Query', totem?: { __typename?: 'Totem', data: { __typename?: 'Totem', documentId: string } } | null };
 
 export type ListTroopsQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type ListTroopsQuery = { __typename?: 'Query', troops?: { __typename?: 'TroopEntityResponseCollection', data: Array<{ __typename?: 'TroopEntity', id?: any | null, attributes?: { __typename?: 'Troop', name: string, color?: string | null } | null }> } | null };
+export type ListTroopsQuery = { __typename?: 'Query', troops?: { __typename?: 'TroopEntityResponseCollection', data: Array<{ __typename?: 'Troop', id: string, attributes: { __typename?: 'Troop', name: string, color?: string | null } }> } | null };
 
 
-export const GetClubroomDataDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetClubroomData"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"clubroom"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"content"}},{"kind":"Field","name":{"kind":"Name","value":"photos"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"previewUrl"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"formats"}},{"kind":"Field","name":{"kind":"Name","value":"caption"}},{"kind":"Field","name":{"kind":"Name","value":"width"}},{"kind":"Field","name":{"kind":"Name","value":"height"}}]}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetClubroomDataQuery, GetClubroomDataQueryVariables>;
+export const GetClubroomDataDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetClubroomData"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"clubroom"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"content"}},{"kind":"Field","alias":{"kind":"Name","value":"photos"},"name":{"kind":"Name","value":"photos_connection"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"-1"}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"previewUrl"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"formats"}},{"kind":"Field","name":{"kind":"Name","value":"caption"}},{"kind":"Field","name":{"kind":"Name","value":"width"}},{"kind":"Field","name":{"kind":"Name","value":"height"}}]}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetClubroomDataQuery, GetClubroomDataQueryVariables>;
 export const GetContactCardsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetContactCards"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"contact"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"contactCards"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"-1"}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"about"}},{"kind":"Field","name":{"kind":"Name","value":"nickname"}},{"kind":"Field","name":{"kind":"Name","value":"phone"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"photo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetContactCardsQuery, GetContactCardsQueryVariables>;
-export const GetTroopContactCardsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetTroopContactCards"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"troopContact"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"troop"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"contactCards"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"-1"}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"about"}},{"kind":"Field","name":{"kind":"Name","value":"nickname"}},{"kind":"Field","name":{"kind":"Name","value":"phone"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"photo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}}]}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetTroopContactCardsQuery, GetTroopContactCardsQueryVariables>;
 export const HomepageDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Homepage"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"homepage"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"images"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"-1"}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"photo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"formats"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"background_color"}},{"kind":"Field","name":{"kind":"Name","value":"text_color"}}]}},{"kind":"Field","name":{"kind":"Name","value":"about"}},{"kind":"Field","name":{"kind":"Name","value":"troops"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"age_gender_information"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"logo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"formats"}}]}}]}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<HomepageQuery, HomepageQueryVariables>;
-export const GetLeaderDataDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetLeaderData"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"leader"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"content"}},{"kind":"Field","name":{"kind":"Name","value":"files"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"previewUrl"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"formats"}},{"kind":"Field","name":{"kind":"Name","value":"caption"}}]}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetLeaderDataQuery, GetLeaderDataQueryVariables>;
-export const GetMemberRegistrationDataDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetMemberRegistrationData"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"memberRegistration"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"content"}},{"kind":"Field","name":{"kind":"Name","value":"visible"}},{"kind":"Field","name":{"kind":"Name","value":"files"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"previewUrl"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"formats"}},{"kind":"Field","name":{"kind":"Name","value":"caption"}}]}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetMemberRegistrationDataQuery, GetMemberRegistrationDataQueryVariables>;
-export const CreateCommentDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateComment"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"relation"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"content"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createComment"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"input"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"relation"},"value":{"kind":"Variable","name":{"kind":"Name","value":"relation"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"content"},"value":{"kind":"Variable","name":{"kind":"Name","value":"content"}}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]} as unknown as DocumentNode<CreateCommentMutation, CreateCommentMutationVariables>;
-export const DeleteCommentDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"DeleteComment"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"relation"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Id"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"removeComment"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"input"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"relation"},"value":{"kind":"Variable","name":{"kind":"Name","value":"relation"}}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"removed"}}]}}]}}]} as unknown as DocumentNode<DeleteCommentMutation, DeleteCommentMutationVariables>;
+export const GetLeaderDataDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetLeaderData"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"leader"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"content"}},{"kind":"Field","alias":{"kind":"Name","value":"files"},"name":{"kind":"Name","value":"files_connection"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"-1"}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"previewUrl"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"formats"}},{"kind":"Field","name":{"kind":"Name","value":"caption"}}]}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetLeaderDataQuery, GetLeaderDataQueryVariables>;
+export const GetMemberRegistrationDataDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetMemberRegistrationData"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"memberRegistration"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"content"}},{"kind":"Field","name":{"kind":"Name","value":"visible"}},{"kind":"Field","alias":{"kind":"Name","value":"files"},"name":{"kind":"Name","value":"files_connection"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"-1"}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"previewUrl"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"formats"}},{"kind":"Field","name":{"kind":"Name","value":"caption"}}]}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetMemberRegistrationDataQuery, GetMemberRegistrationDataQueryVariables>;
+export const CreateCommentDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateComment"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"relation"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"content"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"getCreateComment"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"input"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"relation"},"value":{"kind":"Variable","name":{"kind":"Name","value":"relation"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"content"},"value":{"kind":"Variable","name":{"kind":"Name","value":"content"}}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]} as unknown as DocumentNode<CreateCommentMutation, CreateCommentMutationVariables>;
+export const DeleteCommentDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"DeleteComment"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"relation"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"id"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"getRemoveComment"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"input"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"id"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"relation"},"value":{"kind":"Variable","name":{"kind":"Name","value":"relation"}}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"removed"}}]}}]}}]} as unknown as DocumentNode<DeleteCommentMutation, DeleteCommentMutationVariables>;
 export const GetCommentsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetComments"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"relation"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"findAllFlat"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"relation"},"value":{"kind":"Variable","name":{"kind":"Name","value":"relation"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"pageSize"},"value":{"kind":"IntValue","value":"1000"}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"content"}},{"kind":"Field","name":{"kind":"Name","value":"blocked"}},{"kind":"Field","name":{"kind":"Name","value":"author"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"avatar"}}]}},{"kind":"Field","name":{"kind":"Name","value":"createdAt"}}]}}]}}]}}]} as unknown as DocumentNode<GetCommentsQuery, GetCommentsQueryVariables>;
-export const CreateTotemCommentDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateTotemComment"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"relation"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"authorId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"Id"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"authorName"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"content"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createComment"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"input"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"relation"},"value":{"kind":"Variable","name":{"kind":"Name","value":"relation"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"content"},"value":{"kind":"Variable","name":{"kind":"Name","value":"content"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"author"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"authorId"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"name"},"value":{"kind":"Variable","name":{"kind":"Name","value":"authorName"}}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]} as unknown as DocumentNode<CreateTotemCommentMutation, CreateTotemCommentMutationVariables>;
+export const CreateTotemCommentDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"CreateTotemComment"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"relation"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"authorId"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ID"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"authorName"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"content"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"getCreateComment"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"input"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"relation"},"value":{"kind":"Variable","name":{"kind":"Name","value":"relation"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"content"},"value":{"kind":"Variable","name":{"kind":"Name","value":"content"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"author"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"id"},"value":{"kind":"Variable","name":{"kind":"Name","value":"authorId"}}},{"kind":"ObjectField","name":{"kind":"Name","value":"name"},"value":{"kind":"Variable","name":{"kind":"Name","value":"authorName"}}}]}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]} as unknown as DocumentNode<CreateTotemCommentMutation, CreateTotemCommentMutationVariables>;
 export const GetTotemDataDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetTotemData"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totem"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"legend"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"audio"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"photo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"caption"}},{"kind":"Field","name":{"kind":"Name","value":"formats"}},{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"title"}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GetTotemDataQuery, GetTotemDataQueryVariables>;
-export const ListTroopsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ListTroops"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"troops"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"color"}}]}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]}}]} as unknown as DocumentNode<ListTroopsQuery, ListTroopsQueryVariables>;
+export const GetTotemDocumentIdDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"GetTotemDocumentId"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"totem"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"documentId"}}]}}]}}]}}]} as unknown as DocumentNode<GetTotemDocumentIdQuery, GetTotemDocumentIdQueryVariables>;
+export const ListTroopsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ListTroops"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","alias":{"kind":"Name","value":"troops"},"name":{"kind":"Name","value":"troops_connection"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"ObjectValue","fields":[{"kind":"ObjectField","name":{"kind":"Name","value":"limit"},"value":{"kind":"IntValue","value":"-1"}}]}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"data"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"attributes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"color"}}]}},{"kind":"Field","name":{"kind":"Name","value":"id"}}]}}]}}]}}]} as unknown as DocumentNode<ListTroopsQuery, ListTroopsQueryVariables>;

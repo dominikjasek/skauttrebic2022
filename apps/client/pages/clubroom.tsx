@@ -21,7 +21,7 @@ export const Clubroom: NextPage = () => {
         <Html html={ data?.clubroom?.data?.attributes?.content ?? '' } />
       </Box>
       {
-        data?.clubroom?.data?.attributes?.photos?.data &&
+        !!data?.clubroom?.data?.attributes?.photos?.data?.length &&
         <PhotoGallery photos={data.clubroom.data.attributes.photos.data.map(d => d.attributes as PhotoProp)} galleryId={'clubroom-photo-gallery'} />
       }
     </Container>

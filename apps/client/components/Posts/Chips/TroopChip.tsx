@@ -1,9 +1,9 @@
 import React from 'react'
-import { TroopEntity } from '~/src/api/gql/graphql'
+import { TroopItem } from '~/src/api/strapiTypes'
 import { Chip } from '@mui/material'
 
 interface TroopChipProps {
-    troop: TroopEntity
+    troop: TroopItem
 }
 
 export const TroopChip: React.FC<TroopChipProps> = ({ troop }) => {

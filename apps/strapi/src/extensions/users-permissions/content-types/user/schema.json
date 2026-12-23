@@ -85,7 +85,8 @@
     },
     "unsubscribeToken": {
       "type": "string",
-      "required": false
+      "required": false,
+      "private": true
     }
   }
 }

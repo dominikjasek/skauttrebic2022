@@ -6,7 +6,7 @@ import {
 import { IApiCall, useApiCall } from '~/src/api/lib/apiCall'
 
 export interface ContactCard {
-  id: number
+  id: string
   name: string
   nickname: string
   role: string
@@ -47,7 +47,7 @@ class ContactsRepository {
   }
 
   fetchTroopContactCards = async () => {
-    return (await this.fetch('/troop-contact/?populate=deep')).data as TroopContactCards
+    return (await this.fetch('/troop-contact?pLevel')).data as TroopContactCards
   }
 }
 

@@ -1,1457 +1,1470 @@
-# This file was generated. Do not edit manually.
+"""
+Indicates exactly one field must be supplied and this field must not be `null`.
+"""
+directive @oneOf on INPUT_OBJECT
 
-schema {
-    query: Query
-    mutation: Mutation
-}
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
 
-union GenericMorph = Clubroom | CommentsComment | CommentsCommentReport | ComponentHomepageHomeImage | ComponentHomepageTroop | ComponentMenuItem | ComponentMenuItem2 | ComponentPersonCardKontakt | ComponentPersonCardTroop | ComponentTotemLegend | ComponentTotemTotemComment | Contact | EmailDesignerEmailTemplate | Homepage | I18NLocale | Leader | LeaderMenu | MemberRegistration | PhotoGallery | Post | TopBar | Totem | Troop | TroopContact | UploadFile | UploadFolder | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser
-
-type Clubroom {
-    content: String
-    createdAt: DateTime
-    photos(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFileRelationResponseCollection
-    title: String
-    updatedAt: DateTime
-}
-
-type ClubroomEntity {
-    attributes: Clubroom
-    id: Id
-}
-
-type ClubroomEntityResponse {
-    data: ClubroomEntity
-}
-
-type CommentAuthor {
-    avatar: String
-    email: String
-    id: Id
-    name: String!
-}
-
-type CommentNested {
-    approvalStatus: String
-    author: CommentAuthor
-    blocked: Boolean
-    blockedThread: Boolean
-    children: [CommentNested]
-    content: String!
-    createdAt: String
-    id: Id
-    removed: Boolean
-    threadOf: CommentSingle
-    updatedAt: String
-}
-
-type CommentSingle {
-    approvalStatus: String
-    author: CommentAuthor
-    blocked: Boolean
-    blockedThread: Boolean
-    content: String!
-    createdAt: String
-    id: Id
-    removed: Boolean
-    threadOf: CommentSingle
-    updatedAt: String
-}
-
-type CommentsComment {
-    approvalStatus: String
-    authorAvatar: String
-    authorEmail: String
-    authorId: String
-    authorName: String
-    authorUser: UsersPermissionsUserEntityResponse
-    blockReason: String
-    blocked: Boolean
-    blockedThread: Boolean
-    content: String!
-    createdAt: DateTime
-    related: String
-    removed: Boolean
-    reports(filters: CommentsCommentReportFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): CommentsCommentReportRelationResponseCollection
-    threadOf: CommentsCommentEntityResponse
-    updatedAt: DateTime
-}
-
-type CommentsCommentEntity {
-    attributes: CommentsComment
-    id: Id
-}
-
-type CommentsCommentEntityResponse {
-    data: CommentsCommentEntity
-}
-
-type CommentsCommentReport {
-    content: String
-    createdAt: DateTime
-    reason: ENUM_COMMENTSCOMMENTREPORT_REASON!
-    related: CommentsCommentEntityResponse
-    resolved: Boolean
-    updatedAt: DateTime
-}
-
-type CommentsCommentReportEntity {
-    attributes: CommentsCommentReport
-    id: Id
-}
-
-type CommentsCommentReportRelationResponseCollection {
-    data: [CommentsCommentReportEntity!]!
-}
-
-type ComponentHomepageHomeImage {
-    background_color: String
-    id: Id!
-    photo: UploadFileEntityResponse!
-    text: String
-    text_color: String
-}
-
-type ComponentHomepageTroop {
-    age_gender_information: String!
-    description: String!
-    id: Id!
-    logo: UploadFileEntityResponse!
-    title: String!
-}
-
-type ComponentMenuItem {
-    id: Id!
-    items(filters: ComponentMenuItem2FiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentMenuItem2]
-    label: String!
-    link: String
-    newTab: Boolean
-}
-
-type ComponentMenuItem2 {
-    id: Id!
-    label: String!
-    link: String
-    newTab: Boolean
-}
-
-type ComponentPersonCardKontakt {
-    about: String
-    email: String
-    id: Id!
-    name: String!
-    nickname: String
-    phone: String
-    photo: UploadFileEntityResponse
-    role: String
-}
-
-type ComponentPersonCardTroop {
-    contactCards(filters: ComponentPersonCardKontaktFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentPersonCardKontakt]
-    id: Id!
-    name: String!
-}
-
-type ComponentTotemLegend {
-    audio: UploadFileEntityResponse!
-    id: Id!
-    photo: UploadFileEntityResponse!
-    title: String!
-}
-
-type ComponentTotemTotemComment {
-    id: Id!
-    name: String!
-    text: String!
-}
-
-type Contact {
-    contactCards(filters: ComponentPersonCardKontaktFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentPersonCardKontakt]
-    createdAt: DateTime
-    updatedAt: DateTime
-}
-
-type ContactEntity {
-    attributes: Contact
-    id: Id
-}
-
-type ContactEntityResponse {
-    data: ContactEntity
-}
-
-type EmailDesignerEmailTemplate {
-    bodyHtml: String
-    bodyText: String
-    createdAt: DateTime
-    design: JSON
-    enabled: Boolean
-    name: String
-    subject: String
-    tags: JSON
-    templateReferenceId: Int
-    updatedAt: DateTime
-}
-
-type EmailDesignerEmailTemplateEntity {
-    attributes: EmailDesignerEmailTemplate
-    id: Id
-}
-
-type EmailDesignerEmailTemplateEntityResponse {
-    data: EmailDesignerEmailTemplateEntity
-}
-
-type EmailDesignerEmailTemplateEntityResponseCollection {
-    data: [EmailDesignerEmailTemplateEntity!]!
-    meta: ResponseCollectionMeta!
-}
-
-type Homepage {
-    about: String!
-    createdAt: DateTime
-    images(filters: ComponentHomepageHomeImageFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentHomepageHomeImage]
-    troops(filters: ComponentHomepageTroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentHomepageTroop]
-    updatedAt: DateTime
-}
-
-type HomepageEntity {
-    attributes: Homepage
-    id: Id
-}
-
-type HomepageEntityResponse {
-    data: HomepageEntity
-}
-
-type I18NLocale {
-    code: String
-    createdAt: DateTime
-    name: String
-    updatedAt: DateTime
-}
-
-type I18NLocaleEntity {
-    attributes: I18NLocale
-    id: Id
-}
-
-type I18NLocaleEntityResponse {
-    data: I18NLocaleEntity
-}
-
-type I18NLocaleEntityResponseCollection {
-    data: [I18NLocaleEntity!]!
-    meta: ResponseCollectionMeta!
-}
-
-type Leader {
-    content: String
-    createdAt: DateTime
-    files(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFileRelationResponseCollection
-    title: String
-    updatedAt: DateTime
-}
-
-type LeaderEntity {
-    attributes: Leader
-    id: Id
-}
-
-type LeaderEntityResponse {
-    data: LeaderEntity
-}
-
-type LeaderMenu {
-    createdAt: DateTime
-    items(filters: ComponentMenuItemFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentMenuItem]
-    updatedAt: DateTime
-}
-
-type LeaderMenuEntity {
-    attributes: LeaderMenu
-    id: Id
-}
-
-type LeaderMenuEntityResponse {
-    data: LeaderMenuEntity
-}
-
-type MemberRegistration {
-    content: String
-    createdAt: DateTime
-    files(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFileRelationResponseCollection
-    title: String
-    updatedAt: DateTime
-    visible: Boolean
-}
-
-type MemberRegistrationEntity {
-    attributes: MemberRegistration
-    id: Id
-}
-
-type MemberRegistrationEntityResponse {
-    data: MemberRegistrationEntity
-}
-
-type Mutation {
-    "Change user password. Confirm with the current password."
-    changePassword(currentPassword: String!, password: String!, passwordConfirmation: String!): UsersPermissionsLoginPayload
-    createAbuseReport(input: CreateReport!): Report!
-    createComment(input: CreateComment!): CommentSingle!
-    createEmailDesignerEmailTemplate(data: EmailDesignerEmailTemplateInput!): EmailDesignerEmailTemplateEntityResponse
-    createPost(data: PostInput!): PostEntityResponse
-    createTroop(data: TroopInput!): TroopEntityResponse
-    createUploadFile(data: UploadFileInput!): UploadFileEntityResponse
-    createUploadFolder(data: UploadFolderInput!): UploadFolderEntityResponse
-    "Create a new role"
-    createUsersPermissionsRole(data: UsersPermissionsRoleInput!): UsersPermissionsCreateRolePayload
-    "Create a new user"
-    createUsersPermissionsUser(data: UsersPermissionsUserInput!): UsersPermissionsUserEntityResponse!
-    deleteClubroom: ClubroomEntityResponse
-    deleteContact: ContactEntityResponse
-    deleteEmailDesignerEmailTemplate(id: ID!): EmailDesignerEmailTemplateEntityResponse
-    deleteHomepage: HomepageEntityResponse
-    deleteLeader: LeaderEntityResponse
-    deleteLeaderMenu: LeaderMenuEntityResponse
-    deleteMemberRegistration: MemberRegistrationEntityResponse
-    deletePhotoGallery: PhotoGalleryEntityResponse
-    deletePost(id: ID!): PostEntityResponse
-    deleteTopBar: TopBarEntityResponse
-    deleteTotem: TotemEntityResponse
-    deleteTroop(id: ID!): TroopEntityResponse
-    deleteTroopContact: TroopContactEntityResponse
-    deleteUploadFile(id: ID!): UploadFileEntityResponse
-    deleteUploadFolder(id: ID!): UploadFolderEntityResponse
-    "Delete an existing role"
-    deleteUsersPermissionsRole(id: ID!): UsersPermissionsDeleteRolePayload
-    "Delete an existing user"
-    deleteUsersPermissionsUser(id: ID!): UsersPermissionsUserEntityResponse!
-    "Confirm an email users email address"
-    emailConfirmation(confirmation: String!): UsersPermissionsLoginPayload
-    "Request a reset password token"
-    forgotPassword(email: String!): UsersPermissionsPasswordPayload
-    login(input: UsersPermissionsLoginInput!): UsersPermissionsLoginPayload!
-    multipleUpload(field: String, files: [Upload]!, ref: String, refId: ID): [UploadFileEntityResponse]!
-    "Register a user"
-    register(input: UsersPermissionsRegisterInput!): UsersPermissionsLoginPayload!
-    removeComment(input: RemoveComment!): CommentSingle!
-    removeFile(id: ID!): UploadFileEntityResponse
-    "Reset user password. Confirm with a code (resetToken from forgotPassword)"
-    resetPassword(code: String!, password: String!, passwordConfirmation: String!): UsersPermissionsLoginPayload
-    updateClubroom(data: ClubroomInput!): ClubroomEntityResponse
-    updateComment(input: UpdateComment!): CommentSingle!
-    updateContact(data: ContactInput!): ContactEntityResponse
-    updateEmailDesignerEmailTemplate(data: EmailDesignerEmailTemplateInput!, id: ID!): EmailDesignerEmailTemplateEntityResponse
-    updateFileInfo(id: ID!, info: FileInfoInput): UploadFileEntityResponse!
-    updateHomepage(data: HomepageInput!): HomepageEntityResponse
-    updateLeader(data: LeaderInput!): LeaderEntityResponse
-    updateLeaderMenu(data: LeaderMenuInput!): LeaderMenuEntityResponse
-    updateMemberRegistration(data: MemberRegistrationInput!): MemberRegistrationEntityResponse
-    updatePhotoGallery(data: PhotoGalleryInput!): PhotoGalleryEntityResponse
-    updatePost(data: PostInput!, id: ID!): PostEntityResponse
-    updateTopBar(data: TopBarInput!): TopBarEntityResponse
-    updateTotem(data: TotemInput!): TotemEntityResponse
-    updateTroop(data: TroopInput!, id: ID!): TroopEntityResponse
-    updateTroopContact(data: TroopContactInput!): TroopContactEntityResponse
-    updateUploadFile(data: UploadFileInput!, id: ID!): UploadFileEntityResponse
-    updateUploadFolder(data: UploadFolderInput!, id: ID!): UploadFolderEntityResponse
-    "Update an existing role"
-    updateUsersPermissionsRole(data: UsersPermissionsRoleInput!, id: ID!): UsersPermissionsUpdateRolePayload
-    "Update an existing user"
-    updateUsersPermissionsUser(data: UsersPermissionsUserInput!, id: ID!): UsersPermissionsUserEntityResponse!
-    upload(field: String, file: Upload!, info: FileInfoInput, ref: String, refId: ID): UploadFileEntityResponse!
-}
+"""
+A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar DateTime
 
 type Pagination {
-    page: Int!
-    pageCount: Int!
-    pageSize: Int!
-    total: Int!
-}
-
-type PhotoGallery {
-    createdAt: DateTime
-    troops(filters: ComponentMenuItemFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentMenuItem]
-    updatedAt: DateTime
-}
-
-type PhotoGalleryEntity {
-    attributes: PhotoGallery
-    id: Id
-}
-
-type PhotoGalleryEntityResponse {
-    data: PhotoGalleryEntity
-}
-
-type Post {
-    content: String!
-    createdAt: DateTime
-    files(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFileRelationResponseCollection
-    public: Boolean
-    publishedAt: DateTime
-    schedule_publish_at: DateTime
-    title: String!
-    troops(filters: TroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): TroopRelationResponseCollection
-    updatedAt: DateTime
-    user_likes(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsUserRelationResponseCollection
-}
-
-type PostEntity {
-    attributes: Post
-    id: Id
-}
-
-type PostEntityResponse {
-    data: PostEntity
-}
-
-type PostEntityResponseCollection {
-    data: [PostEntity!]!
-    meta: ResponseCollectionMeta!
-}
-
-type PostRelationResponseCollection {
-    data: [PostEntity!]!
-}
-
-type Query {
-    clubroom: ClubroomEntityResponse
-    contact: ContactEntityResponse
-    emailDesignerEmailTemplate(id: ID): EmailDesignerEmailTemplateEntityResponse
-    emailDesignerEmailTemplates(filters: EmailDesignerEmailTemplateFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): EmailDesignerEmailTemplateEntityResponseCollection
-    findAllFlat(filters: CommentFiltersInput, pagination: PaginationArg = {}, relation: String!, sort: [String] = []): ResponseFindAll
-    findAllInHierarchy(relation: String!, sort: [String] = []): [CommentNested]!
-    homepage: HomepageEntityResponse
-    i18NLocale(id: ID): I18NLocaleEntityResponse
-    i18NLocales(filters: I18NLocaleFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): I18NLocaleEntityResponseCollection
-    leader: LeaderEntityResponse
-    leaderMenu: LeaderMenuEntityResponse
-    me: UsersPermissionsMe
-    memberRegistration: MemberRegistrationEntityResponse
-    photoGallery: PhotoGalleryEntityResponse
-    post(id: ID): PostEntityResponse
-    posts(filters: PostFiltersInput, pagination: PaginationArg = {}, publicationState: PublicationState = LIVE, sort: [String] = []): PostEntityResponseCollection
-    topBar: TopBarEntityResponse
-    totem(publicationState: PublicationState = LIVE): TotemEntityResponse
-    troop(id: ID): TroopEntityResponse
-    troopContact: TroopContactEntityResponse
-    troops(filters: TroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): TroopEntityResponseCollection
-    uploadFile(id: ID): UploadFileEntityResponse
-    uploadFiles(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFileEntityResponseCollection
-    uploadFolder(id: ID): UploadFolderEntityResponse
-    uploadFolders(filters: UploadFolderFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFolderEntityResponseCollection
-    usersPermissionsRole(id: ID): UsersPermissionsRoleEntityResponse
-    usersPermissionsRoles(filters: UsersPermissionsRoleFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsRoleEntityResponseCollection
-    usersPermissionsUser(id: ID): UsersPermissionsUserEntityResponse
-    usersPermissionsUsers(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsUserEntityResponseCollection
-}
-
-type Report {
-    content: String!
-    createdAt: String
-    id: Id
-    reason: ReportReason
-    related: CommentSingle
-    updatedAt: String
+  total: Int!
+  page: Int!
+  pageSize: Int!
+  pageCount: Int!
 }
 
 type ResponseCollectionMeta {
-    pagination: Pagination!
+  pagination: Pagination!
 }
 
-type ResponseFindAll {
-    data: [CommentSingle]
-    meta: ResponseMeta
+type DeleteMutationResponse {
+  documentId: ID!
 }
 
-type ResponseMeta {
-    pagination: ResponsePagination
+enum PublicationStatus {
+  DRAFT
+  PUBLISHED
 }
 
-type ResponsePagination {
-    limit: Int
-    page: Int
-    pageCount: Int
-    pageSize: Int
-    start: Int
-    total: Int
-}
-
-type TopBar {
-    content: String
-    createdAt: DateTime
-    type: ENUM_TOPBAR_TYPE
-    updatedAt: DateTime
-}
-
-type TopBarEntity {
-    attributes: TopBar
-    id: Id
-}
-
-type TopBarEntityResponse {
-    data: TopBarEntity
-}
-
-type Totem {
-    createdAt: DateTime
-    legend(filters: ComponentTotemLegendFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentTotemLegend]
-    publishedAt: DateTime
-    updatedAt: DateTime
-}
-
-type TotemEntity {
-    attributes: Totem
-    id: Id
-}
-
-type TotemEntityResponse {
-    data: TotemEntity
-}
-
-type Troop {
-    color: String
-    confidential: Boolean
-    createdAt: DateTime
-    name: String!
-    posts(filters: PostFiltersInput, pagination: PaginationArg = {}, publicationState: PublicationState = LIVE, sort: [String] = []): PostRelationResponseCollection
-    subscribed_users(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsUserRelationResponseCollection
-    updatedAt: DateTime
-}
-
-type TroopContact {
-    createdAt: DateTime
-    troop(filters: ComponentPersonCardTroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentPersonCardTroop]
-    updatedAt: DateTime
-}
-
-type TroopContactEntity {
-    attributes: TroopContact
-    id: Id
-}
-
-type TroopContactEntityResponse {
-    data: TroopContactEntity
-}
-
-type TroopEntity {
-    attributes: Troop
-    id: Id
-}
-
-type TroopEntityResponse {
-    data: TroopEntity
-}
-
-type TroopEntityResponseCollection {
-    data: [TroopEntity!]!
-    meta: ResponseCollectionMeta!
-}
-
-type TroopRelationResponseCollection {
-    data: [TroopEntity!]!
-}
-
-type UploadFile {
-    alternativeText: String
-    caption: String
-    createdAt: DateTime
-    ext: String
-    formats: JSON
-    hash: String!
-    height: Int
-    mime: String!
-    name: String!
-    previewUrl: String
-    provider: String!
-    provider_metadata: JSON
-    related: [GenericMorph]
-    size: Float!
-    updatedAt: DateTime
-    url: String!
-    width: Int
-}
-
-type UploadFileEntity {
-    attributes: UploadFile
-    id: Id
-}
-
-type UploadFileEntityResponse {
-    data: UploadFileEntity
-}
-
-type UploadFileEntityResponseCollection {
-    data: [UploadFileEntity!]!
-    meta: ResponseCollectionMeta!
-}
-
-type UploadFileRelationResponseCollection {
-    data: [UploadFileEntity!]!
-}
-
-type UploadFolder {
-    children(filters: UploadFolderFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFolderRelationResponseCollection
-    createdAt: DateTime
-    files(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFileRelationResponseCollection
-    name: String!
-    parent: UploadFolderEntityResponse
-    path: String!
-    pathId: Int!
-    updatedAt: DateTime
-}
-
-type UploadFolderEntity {
-    attributes: UploadFolder
-    id: Id
-}
-
-type UploadFolderEntityResponse {
-    data: UploadFolderEntity
-}
-
-type UploadFolderEntityResponseCollection {
-    data: [UploadFolderEntity!]!
-    meta: ResponseCollectionMeta!
-}
-
-type UploadFolderRelationResponseCollection {
-    data: [UploadFolderEntity!]!
-}
-
-type UsersPermissionsCreateRolePayload {
-    ok: Boolean!
-}
-
-type UsersPermissionsDeleteRolePayload {
-    ok: Boolean!
-}
-
-type UsersPermissionsLoginPayload {
-    jwt: String
-    user: UsersPermissionsMe!
-}
-
-type UsersPermissionsMe {
-    blocked: Boolean
-    confirmed: Boolean
-    email: String
-    id: Id!
-    role: UsersPermissionsMeRole
-    username: String!
-}
-
-type UsersPermissionsMeRole {
-    description: String
-    id: Id!
-    name: String!
-    type: String
-}
-
-type UsersPermissionsPasswordPayload {
-    ok: Boolean!
-}
-
-type UsersPermissionsPermission {
-    action: String!
-    createdAt: DateTime
-    role: UsersPermissionsRoleEntityResponse
-    updatedAt: DateTime
-}
-
-type UsersPermissionsPermissionEntity {
-    attributes: UsersPermissionsPermission
-    id: Id
-}
-
-type UsersPermissionsPermissionRelationResponseCollection {
-    data: [UsersPermissionsPermissionEntity!]!
-}
-
-type UsersPermissionsRole {
-    createdAt: DateTime
-    description: String
-    name: String!
-    permissions(filters: UsersPermissionsPermissionFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsPermissionRelationResponseCollection
-    type: String
-    updatedAt: DateTime
-    users(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsUserRelationResponseCollection
-}
-
-type UsersPermissionsRoleEntity {
-    attributes: UsersPermissionsRole
-    id: Id
-}
-
-type UsersPermissionsRoleEntityResponse {
-    data: UsersPermissionsRoleEntity
-}
-
-type UsersPermissionsRoleEntityResponseCollection {
-    data: [UsersPermissionsRoleEntity!]!
-    meta: ResponseCollectionMeta!
-}
-
-type UsersPermissionsUpdateRolePayload {
-    ok: Boolean!
-}
-
-type UsersPermissionsUser {
-    blocked: Boolean
-    confirmed: Boolean
-    createdAt: DateTime
-    email: String!
-    firstName: String!
-    lastName: String
-    nickName: String
-    post_likes(filters: PostFiltersInput, pagination: PaginationArg = {}, publicationState: PublicationState = LIVE, sort: [String] = []): PostRelationResponseCollection
-    provider: String
-    role: UsersPermissionsRoleEntityResponse
-    subscribing_troops(filters: TroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): TroopRelationResponseCollection
-    unsubscribeToken: String
-    updatedAt: DateTime
-}
-
-type UsersPermissionsUserEntity {
-    attributes: UsersPermissionsUser
-    id: Id
-}
-
-type UsersPermissionsUserEntityResponse {
-    data: UsersPermissionsUserEntity
-}
-
-type UsersPermissionsUserEntityResponseCollection {
-    data: [UsersPermissionsUserEntity!]!
-    meta: ResponseCollectionMeta!
-}
-
-type UsersPermissionsUserRelationResponseCollection {
-    data: [UsersPermissionsUserEntity!]!
-}
-
-enum ENUM_COMMENTSCOMMENTREPORT_REASON {
-    BAD_LANGUAGE
-    DISCRIMINATION
-    OTHER
-}
-
-enum ENUM_TOPBAR_TYPE {
-    info
-    upozorneni
-}
-
-enum PublicationState {
-    LIVE
-    PREVIEW
-}
-
-"Reason of abuse report"
-enum ReportReason {
-    BAD_LANGUAGE
-    DISCRIMINATION
-    OTHER
-}
-
-"A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar."
-scalar DateTime
-
-"Id as string or int"
-scalar Id
-
-"The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf)."
-scalar JSON
-
-"The `Upload` scalar type represents a file upload."
-scalar Upload
-
-input BooleanFilterInput {
-    and: [Boolean]
-    between: [Boolean]
-    contains: Boolean
-    containsi: Boolean
-    endsWith: Boolean
-    eq: Boolean
-    eqi: Boolean
-    gt: Boolean
-    gte: Boolean
-    in: [Boolean]
-    lt: Boolean
-    lte: Boolean
-    ne: Boolean
-    not: BooleanFilterInput
-    notContains: Boolean
-    notContainsi: Boolean
-    notIn: [Boolean]
-    notNull: Boolean
-    null: Boolean
-    or: [Boolean]
-    startsWith: Boolean
-}
-
-input ClubroomInput {
-    content: String
-    photos: [Id]
-    title: String
-}
-
-input CommentFiltersInput {
-    and: [CommentFiltersInput]
-    approvalStatus: StringFilterInput
-    authorAvatar: StringFilterInput
-    authorEmail: StringFilterInput
-    authorId: StringFilterInput
-    authorName: StringFilterInput
-    authorUser: UsersPermissionsUserFiltersInput
-    blockReason: StringFilterInput
-    blocked: BooleanFilterInput
-    blockedThread: BooleanFilterInput
-    content: StringFilterInput
-    not: CommentFiltersInput
-    or: [CommentFiltersInput]
-    related: StringFilterInput
-    removed: BooleanFilterInput
-    reports: CommentsCommentReportFiltersInput
-    threadOf: CommentsCommentFiltersInput
-}
-
-input CommentsCommentFiltersInput {
-    and: [CommentsCommentFiltersInput]
-    approvalStatus: StringFilterInput
-    authorAvatar: StringFilterInput
-    authorEmail: StringFilterInput
-    authorId: StringFilterInput
-    authorName: StringFilterInput
-    authorUser: UsersPermissionsUserFiltersInput
-    blockReason: StringFilterInput
-    blocked: BooleanFilterInput
-    blockedThread: BooleanFilterInput
-    content: StringFilterInput
-    createdAt: DateTimeFilterInput
-    id: IDFilterInput
-    not: CommentsCommentFiltersInput
-    or: [CommentsCommentFiltersInput]
-    related: StringFilterInput
-    removed: BooleanFilterInput
-    reports: CommentsCommentReportFiltersInput
-    threadOf: CommentsCommentFiltersInput
-    updatedAt: DateTimeFilterInput
-}
-
-input CommentsCommentReportFiltersInput {
-    and: [CommentsCommentReportFiltersInput]
-    content: StringFilterInput
-    createdAt: DateTimeFilterInput
-    id: IDFilterInput
-    not: CommentsCommentReportFiltersInput
-    or: [CommentsCommentReportFiltersInput]
-    reason: StringFilterInput
-    related: CommentsCommentFiltersInput
-    resolved: BooleanFilterInput
-    updatedAt: DateTimeFilterInput
-}
-
-input ComponentHomepageHomeImageFiltersInput {
-    and: [ComponentHomepageHomeImageFiltersInput]
-    background_color: StringFilterInput
-    not: ComponentHomepageHomeImageFiltersInput
-    or: [ComponentHomepageHomeImageFiltersInput]
-    text: StringFilterInput
-    text_color: StringFilterInput
-}
-
-input ComponentHomepageHomeImageInput {
-    background_color: String
-    id: Id
-    photo: Id
-    text: String
-    text_color: String
-}
-
-input ComponentHomepageTroopFiltersInput {
-    age_gender_information: StringFilterInput
-    and: [ComponentHomepageTroopFiltersInput]
-    description: StringFilterInput
-    not: ComponentHomepageTroopFiltersInput
-    or: [ComponentHomepageTroopFiltersInput]
-    title: StringFilterInput
-}
-
-input ComponentHomepageTroopInput {
-    age_gender_information: String
-    description: String
-    id: Id
-    logo: Id
-    title: String
-}
-
-input ComponentMenuItem2FiltersInput {
-    and: [ComponentMenuItem2FiltersInput]
-    label: StringFilterInput
-    link: StringFilterInput
-    newTab: BooleanFilterInput
-    not: ComponentMenuItem2FiltersInput
-    or: [ComponentMenuItem2FiltersInput]
-}
-
-input ComponentMenuItem2Input {
-    id: Id
-    label: String
-    link: String
-    newTab: Boolean
-}
-
-input ComponentMenuItemFiltersInput {
-    and: [ComponentMenuItemFiltersInput]
-    items: ComponentMenuItem2FiltersInput
-    label: StringFilterInput
-    link: StringFilterInput
-    newTab: BooleanFilterInput
-    not: ComponentMenuItemFiltersInput
-    or: [ComponentMenuItemFiltersInput]
-}
-
-input ComponentMenuItemInput {
-    id: Id
-    items: [ComponentMenuItem2Input]
-    label: String
-    link: String
-    newTab: Boolean
-}
-
-input ComponentPersonCardKontaktFiltersInput {
-    about: StringFilterInput
-    and: [ComponentPersonCardKontaktFiltersInput]
-    email: StringFilterInput
-    name: StringFilterInput
-    nickname: StringFilterInput
-    not: ComponentPersonCardKontaktFiltersInput
-    or: [ComponentPersonCardKontaktFiltersInput]
-    phone: StringFilterInput
-    role: StringFilterInput
-}
-
-input ComponentPersonCardKontaktInput {
-    about: String
-    email: String
-    id: Id
-    name: String
-    nickname: String
-    phone: String
-    photo: Id
-    role: String
-}
-
-input ComponentPersonCardTroopFiltersInput {
-    and: [ComponentPersonCardTroopFiltersInput]
-    contactCards: ComponentPersonCardKontaktFiltersInput
-    name: StringFilterInput
-    not: ComponentPersonCardTroopFiltersInput
-    or: [ComponentPersonCardTroopFiltersInput]
-}
-
-input ComponentPersonCardTroopInput {
-    contactCards: [ComponentPersonCardKontaktInput]
-    id: Id
-    name: String
-}
-
-input ComponentTotemLegendFiltersInput {
-    and: [ComponentTotemLegendFiltersInput]
-    not: ComponentTotemLegendFiltersInput
-    or: [ComponentTotemLegendFiltersInput]
-    title: StringFilterInput
-}
-
-input ComponentTotemLegendInput {
-    audio: Id
-    id: Id
-    photo: Id
-    title: String
-}
-
-input ContactInput {
-    contactCards: [ComponentPersonCardKontaktInput]
-}
-
-input CreateComment {
-    author: CreateCommentAuthor
-    content: String!
-    relation: String!
-    threadOf: Id
-}
-
-input CreateCommentAuthor {
-    avatar: String
-    email: String
-    id: Id!
-    name: String!
-}
-
-input CreateReport {
-    commentId: Id
-    content: String!
-    reason: ReportReason
-    relation: String!
-}
-
-input DateTimeFilterInput {
-    and: [DateTime]
-    between: [DateTime]
-    contains: DateTime
-    containsi: DateTime
-    endsWith: DateTime
-    eq: DateTime
-    eqi: DateTime
-    gt: DateTime
-    gte: DateTime
-    in: [DateTime]
-    lt: DateTime
-    lte: DateTime
-    ne: DateTime
-    not: DateTimeFilterInput
-    notContains: DateTime
-    notContainsi: DateTime
-    notIn: [DateTime]
-    notNull: Boolean
-    null: Boolean
-    or: [DateTime]
-    startsWith: DateTime
-}
-
-input EmailDesignerEmailTemplateFiltersInput {
-    and: [EmailDesignerEmailTemplateFiltersInput]
-    bodyHtml: StringFilterInput
-    bodyText: StringFilterInput
-    createdAt: DateTimeFilterInput
-    design: JSONFilterInput
-    enabled: BooleanFilterInput
-    id: IDFilterInput
-    name: StringFilterInput
-    not: EmailDesignerEmailTemplateFiltersInput
-    or: [EmailDesignerEmailTemplateFiltersInput]
-    subject: StringFilterInput
-    tags: JSONFilterInput
-    templateReferenceId: IntFilterInput
-    updatedAt: DateTimeFilterInput
-}
-
-input EmailDesignerEmailTemplateInput {
-    bodyHtml: String
-    bodyText: String
-    design: JSON
-    enabled: Boolean
-    name: String
-    subject: String
-    tags: JSON
-    templateReferenceId: Int
-}
-
-input FileInfoInput {
-    alternativeText: String
-    caption: String
-    name: String
-}
-
-input FloatFilterInput {
-    and: [Float]
-    between: [Float]
-    contains: Float
-    containsi: Float
-    endsWith: Float
-    eq: Float
-    eqi: Float
-    gt: Float
-    gte: Float
-    in: [Float]
-    lt: Float
-    lte: Float
-    ne: Float
-    not: FloatFilterInput
-    notContains: Float
-    notContainsi: Float
-    notIn: [Float]
-    notNull: Boolean
-    null: Boolean
-    or: [Float]
-    startsWith: Float
-}
-
-input HomepageInput {
-    about: String
-    images: [ComponentHomepageHomeImageInput]
-    troops: [ComponentHomepageTroopInput]
-}
-
-input I18NLocaleFiltersInput {
-    and: [I18NLocaleFiltersInput]
-    code: StringFilterInput
-    createdAt: DateTimeFilterInput
-    id: IDFilterInput
-    name: StringFilterInput
-    not: I18NLocaleFiltersInput
-    or: [I18NLocaleFiltersInput]
-    updatedAt: DateTimeFilterInput
+enum PublicationFilter {
+  NEVER_PUBLISHED
+  HAS_PUBLISHED_VERSION
+  MODIFIED
+  UNMODIFIED
+  NEVER_PUBLISHED_DOCUMENT
+  HAS_PUBLISHED_VERSION_DOCUMENT
+  PUBLISHED_WITHOUT_DRAFT
+  PUBLISHED_WITH_DRAFT
 }
 
 input IDFilterInput {
-    and: [ID]
-    between: [ID]
-    contains: ID
-    containsi: ID
-    endsWith: ID
-    eq: ID
-    eqi: ID
-    gt: ID
-    gte: ID
-    in: [ID]
-    lt: ID
-    lte: ID
-    ne: ID
-    not: IDFilterInput
-    notContains: ID
-    notContainsi: ID
-    notIn: [ID]
-    notNull: Boolean
-    null: Boolean
-    or: [ID]
-    startsWith: ID
+  and: [ID]
+  or: [ID]
+  not: IDFilterInput
+  eq: ID
+  eqi: ID
+  ne: ID
+  nei: ID
+  startsWith: ID
+  endsWith: ID
+  contains: ID
+  notContains: ID
+  containsi: ID
+  notContainsi: ID
+  gt: ID
+  gte: ID
+  lt: ID
+  lte: ID
+  null: Boolean
+  notNull: Boolean
+  in: [ID]
+  notIn: [ID]
+  between: [ID]
 }
 
-input IdentifyCommentAuthor {
-    id: Id!
-}
-
-input IntFilterInput {
-    and: [Int]
-    between: [Int]
-    contains: Int
-    containsi: Int
-    endsWith: Int
-    eq: Int
-    eqi: Int
-    gt: Int
-    gte: Int
-    in: [Int]
-    lt: Int
-    lte: Int
-    ne: Int
-    not: IntFilterInput
-    notContains: Int
-    notContainsi: Int
-    notIn: [Int]
-    notNull: Boolean
-    null: Boolean
-    or: [Int]
-    startsWith: Int
-}
-
-input JSONFilterInput {
-    and: [JSON]
-    between: [JSON]
-    contains: JSON
-    containsi: JSON
-    endsWith: JSON
-    eq: JSON
-    eqi: JSON
-    gt: JSON
-    gte: JSON
-    in: [JSON]
-    lt: JSON
-    lte: JSON
-    ne: JSON
-    not: JSONFilterInput
-    notContains: JSON
-    notContainsi: JSON
-    notIn: [JSON]
-    notNull: Boolean
-    null: Boolean
-    or: [JSON]
-    startsWith: JSON
-}
-
-input LeaderInput {
-    content: String
-    files: [Id]
-    title: String
-}
-
-input LeaderMenuInput {
-    items: [ComponentMenuItemInput]
-}
-
-input MemberRegistrationInput {
-    content: String
-    files: [Id]
-    title: String
-    visible: Boolean
-}
-
-input PaginationArg {
-    limit: Int
-    page: Int
-    pageSize: Int
-    start: Int
-}
-
-input PhotoGalleryInput {
-    troops: [ComponentMenuItemInput]
-}
-
-input PostFiltersInput {
-    and: [PostFiltersInput]
-    content: StringFilterInput
-    createdAt: DateTimeFilterInput
-    id: IDFilterInput
-    not: PostFiltersInput
-    or: [PostFiltersInput]
-    public: BooleanFilterInput
-    publishedAt: DateTimeFilterInput
-    schedule_publish_at: DateTimeFilterInput
-    title: StringFilterInput
-    troops: TroopFiltersInput
-    updatedAt: DateTimeFilterInput
-    user_likes: UsersPermissionsUserFiltersInput
-}
-
-input PostInput {
-    content: String
-    files: [Id]
-    public: Boolean
-    publishedAt: DateTime
-    schedule_publish_at: DateTime
-    title: String
-    troops: [Id]
-    user_likes: [Id]
-}
-
-input RemoveComment {
-    author: IdentifyCommentAuthor
-    id: Id
-    relation: String!
+input BooleanFilterInput {
+  and: [Boolean]
+  or: [Boolean]
+  not: BooleanFilterInput
+  eq: Boolean
+  eqi: Boolean
+  ne: Boolean
+  nei: Boolean
+  startsWith: Boolean
+  endsWith: Boolean
+  contains: Boolean
+  notContains: Boolean
+  containsi: Boolean
+  notContainsi: Boolean
+  gt: Boolean
+  gte: Boolean
+  lt: Boolean
+  lte: Boolean
+  null: Boolean
+  notNull: Boolean
+  in: [Boolean]
+  notIn: [Boolean]
+  between: [Boolean]
 }
 
 input StringFilterInput {
-    and: [String]
-    between: [String]
-    contains: String
-    containsi: String
-    endsWith: String
-    eq: String
-    eqi: String
-    gt: String
-    gte: String
-    in: [String]
-    lt: String
-    lte: String
-    ne: String
-    not: StringFilterInput
-    notContains: String
-    notContainsi: String
-    notIn: [String]
-    notNull: Boolean
-    null: Boolean
-    or: [String]
-    startsWith: String
+  and: [String]
+  or: [String]
+  not: StringFilterInput
+  eq: String
+  eqi: String
+  ne: String
+  nei: String
+  startsWith: String
+  endsWith: String
+  contains: String
+  notContains: String
+  containsi: String
+  notContainsi: String
+  gt: String
+  gte: String
+  lt: String
+  lte: String
+  null: Boolean
+  notNull: Boolean
+  in: [String]
+  notIn: [String]
+  between: [String]
 }
 
-input TopBarInput {
-    content: String
-    type: ENUM_TOPBAR_TYPE
+input IntFilterInput {
+  and: [Int]
+  or: [Int]
+  not: IntFilterInput
+  eq: Int
+  eqi: Int
+  ne: Int
+  nei: Int
+  startsWith: Int
+  endsWith: Int
+  contains: Int
+  notContains: Int
+  containsi: Int
+  notContainsi: Int
+  gt: Int
+  gte: Int
+  lt: Int
+  lte: Int
+  null: Boolean
+  notNull: Boolean
+  in: [Int]
+  notIn: [Int]
+  between: [Int]
 }
 
-input TotemInput {
-    legend: [ComponentTotemLegendInput]
-    publishedAt: DateTime
+input FloatFilterInput {
+  and: [Float]
+  or: [Float]
+  not: FloatFilterInput
+  eq: Float
+  eqi: Float
+  ne: Float
+  nei: Float
+  startsWith: Float
+  endsWith: Float
+  contains: Float
+  notContains: Float
+  containsi: Float
+  notContainsi: Float
+  gt: Float
+  gte: Float
+  lt: Float
+  lte: Float
+  null: Boolean
+  notNull: Boolean
+  in: [Float]
+  notIn: [Float]
+  between: [Float]
 }
 
-input TroopContactInput {
-    troop: [ComponentPersonCardTroopInput]
+input DateTimeFilterInput {
+  and: [DateTime]
+  or: [DateTime]
+  not: DateTimeFilterInput
+  eq: DateTime
+  eqi: DateTime
+  ne: DateTime
+  nei: DateTime
+  startsWith: DateTime
+  endsWith: DateTime
+  contains: DateTime
+  notContains: DateTime
+  containsi: DateTime
+  notContainsi: DateTime
+  gt: DateTime
+  gte: DateTime
+  lt: DateTime
+  lte: DateTime
+  null: Boolean
+  notNull: Boolean
+  in: [DateTime]
+  notIn: [DateTime]
+  between: [DateTime]
 }
 
-input TroopFiltersInput {
-    and: [TroopFiltersInput]
-    color: StringFilterInput
-    confidential: BooleanFilterInput
-    createdAt: DateTimeFilterInput
-    id: IDFilterInput
-    name: StringFilterInput
-    not: TroopFiltersInput
-    or: [TroopFiltersInput]
-    posts: PostFiltersInput
-    subscribed_users: UsersPermissionsUserFiltersInput
-    updatedAt: DateTimeFilterInput
+input JSONFilterInput {
+  and: [JSON]
+  or: [JSON]
+  not: JSONFilterInput
+  eq: JSON
+  eqi: JSON
+  ne: JSON
+  nei: JSON
+  startsWith: JSON
+  endsWith: JSON
+  contains: JSON
+  notContains: JSON
+  containsi: JSON
+  notContainsi: JSON
+  gt: JSON
+  gte: JSON
+  lt: JSON
+  lte: JSON
+  null: Boolean
+  notNull: Boolean
+  in: [JSON]
+  notIn: [JSON]
+  between: [JSON]
 }
 
-input TroopInput {
-    color: String
-    confidential: Boolean
-    name: String
-    posts: [Id]
-    subscribed_users: [Id]
+type ComponentTotemTotemComment {
+  id: ID!
+  attributes: ComponentTotemTotemComment! @deprecated(reason: "Use root level fields instead")
+  data: ComponentTotemTotemComment! @deprecated(reason: "Use root level fields instead")
+  name: String!
+  text: String!
 }
 
-input UpdateComment {
-    author: IdentifyCommentAuthor
-    content: String!
-    id: Id
-    relation: String!
+input ComponentTotemLegendFiltersInput {
+  title: StringFilterInput
+  and: [ComponentTotemLegendFiltersInput]
+  or: [ComponentTotemLegendFiltersInput]
+  not: ComponentTotemLegendFiltersInput
+}
+
+input ComponentTotemLegendInput {
+  id: ID
+  title: String
+  photo: ID
+  audio: ID
+}
+
+type ComponentTotemLegend {
+  id: ID!
+  attributes: ComponentTotemLegend! @deprecated(reason: "Use root level fields instead")
+  data: ComponentTotemLegend! @deprecated(reason: "Use root level fields instead")
+  title: String!
+  photo: UploadFile!
+  audio: UploadFile!
+}
+
+input ComponentPersonCardTroopFiltersInput {
+  name: StringFilterInput
+  contactCards: ComponentPersonCardKontaktFiltersInput
+  and: [ComponentPersonCardTroopFiltersInput]
+  or: [ComponentPersonCardTroopFiltersInput]
+  not: ComponentPersonCardTroopFiltersInput
+}
+
+input ComponentPersonCardTroopInput {
+  id: ID
+  name: String
+  contactCards: [ComponentPersonCardKontaktInput]
+}
+
+type ComponentPersonCardTroop {
+  id: ID!
+  attributes: ComponentPersonCardTroop! @deprecated(reason: "Use root level fields instead")
+  data: ComponentPersonCardTroop! @deprecated(reason: "Use root level fields instead")
+  name: String!
+  contactCards(filters: ComponentPersonCardKontaktFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentPersonCardKontakt]
+}
+
+input ComponentPersonCardKontaktFiltersInput {
+  name: StringFilterInput
+  nickname: StringFilterInput
+  role: StringFilterInput
+  phone: StringFilterInput
+  email: StringFilterInput
+  about: StringFilterInput
+  and: [ComponentPersonCardKontaktFiltersInput]
+  or: [ComponentPersonCardKontaktFiltersInput]
+  not: ComponentPersonCardKontaktFiltersInput
+}
+
+input ComponentPersonCardKontaktInput {
+  id: ID
+  name: String
+  nickname: String
+  role: String
+  phone: String
+  email: String
+  about: String
+  photo: ID
+}
+
+type ComponentPersonCardKontakt {
+  id: ID!
+  attributes: ComponentPersonCardKontakt! @deprecated(reason: "Use root level fields instead")
+  data: ComponentPersonCardKontakt! @deprecated(reason: "Use root level fields instead")
+  name: String!
+  nickname: String
+  role: String
+  phone: String
+  email: String
+  about: String
+  photo: UploadFile
+}
+
+input ComponentMenuItem2FiltersInput {
+  label: StringFilterInput
+  link: StringFilterInput
+  newTab: BooleanFilterInput
+  and: [ComponentMenuItem2FiltersInput]
+  or: [ComponentMenuItem2FiltersInput]
+  not: ComponentMenuItem2FiltersInput
+}
+
+input ComponentMenuItem2Input {
+  id: ID
+  label: String
+  link: String
+  newTab: Boolean
+}
+
+type ComponentMenuItem2 {
+  id: ID!
+  attributes: ComponentMenuItem2! @deprecated(reason: "Use root level fields instead")
+  data: ComponentMenuItem2! @deprecated(reason: "Use root level fields instead")
+  label: String!
+  link: String
+  newTab: Boolean
+}
+
+input ComponentMenuItemFiltersInput {
+  label: StringFilterInput
+  link: StringFilterInput
+  newTab: BooleanFilterInput
+  items: ComponentMenuItem2FiltersInput
+  and: [ComponentMenuItemFiltersInput]
+  or: [ComponentMenuItemFiltersInput]
+  not: ComponentMenuItemFiltersInput
+}
+
+input ComponentMenuItemInput {
+  id: ID
+  label: String
+  link: String
+  newTab: Boolean
+  items: [ComponentMenuItem2Input]
+}
+
+type ComponentMenuItem {
+  id: ID!
+  attributes: ComponentMenuItem! @deprecated(reason: "Use root level fields instead")
+  data: ComponentMenuItem! @deprecated(reason: "Use root level fields instead")
+  label: String!
+  link: String
+  newTab: Boolean
+  items(filters: ComponentMenuItem2FiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentMenuItem2]
+}
+
+input ComponentHomepageTroopFiltersInput {
+  title: StringFilterInput
+  description: StringFilterInput
+  age_gender_information: StringFilterInput
+  and: [ComponentHomepageTroopFiltersInput]
+  or: [ComponentHomepageTroopFiltersInput]
+  not: ComponentHomepageTroopFiltersInput
+}
+
+input ComponentHomepageTroopInput {
+  id: ID
+  title: String
+  description: String
+  age_gender_information: String
+  logo: ID
+}
+
+type ComponentHomepageTroop {
+  id: ID!
+  attributes: ComponentHomepageTroop! @deprecated(reason: "Use root level fields instead")
+  data: ComponentHomepageTroop! @deprecated(reason: "Use root level fields instead")
+  title: String!
+  description: String!
+  age_gender_information: String!
+  logo: UploadFile!
+}
+
+input ComponentHomepageHomeImageFiltersInput {
+  text: StringFilterInput
+  background_color: StringFilterInput
+  text_color: StringFilterInput
+  and: [ComponentHomepageHomeImageFiltersInput]
+  or: [ComponentHomepageHomeImageFiltersInput]
+  not: ComponentHomepageHomeImageFiltersInput
+}
+
+input ComponentHomepageHomeImageInput {
+  id: ID
+  text: String
+  photo: ID
+  background_color: String
+  text_color: String
+}
+
+type ComponentHomepageHomeImage {
+  id: ID!
+  attributes: ComponentHomepageHomeImage! @deprecated(reason: "Use root level fields instead")
+  data: ComponentHomepageHomeImage! @deprecated(reason: "Use root level fields instead")
+  text: String
+  photo: UploadFile!
+  background_color: String
+  text_color: String
 }
 
 input UploadFileFiltersInput {
-    alternativeText: StringFilterInput
-    and: [UploadFileFiltersInput]
-    caption: StringFilterInput
-    createdAt: DateTimeFilterInput
-    ext: StringFilterInput
-    folder: UploadFolderFiltersInput
-    folderPath: StringFilterInput
-    formats: JSONFilterInput
-    hash: StringFilterInput
-    height: IntFilterInput
-    id: IDFilterInput
-    mime: StringFilterInput
-    name: StringFilterInput
-    not: UploadFileFiltersInput
-    or: [UploadFileFiltersInput]
-    previewUrl: StringFilterInput
-    provider: StringFilterInput
-    provider_metadata: JSONFilterInput
-    size: FloatFilterInput
-    updatedAt: DateTimeFilterInput
-    url: StringFilterInput
-    width: IntFilterInput
+  documentId: IDFilterInput
+  name: StringFilterInput
+  alternativeText: StringFilterInput
+  caption: StringFilterInput
+  focalPoint: JSONFilterInput
+  width: IntFilterInput
+  height: IntFilterInput
+  formats: JSONFilterInput
+  hash: StringFilterInput
+  ext: StringFilterInput
+  mime: StringFilterInput
+  size: FloatFilterInput
+  url: StringFilterInput
+  previewUrl: StringFilterInput
+  provider: StringFilterInput
+  provider_metadata: JSONFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [UploadFileFiltersInput]
+  or: [UploadFileFiltersInput]
+  not: UploadFileFiltersInput
 }
 
-input UploadFileInput {
-    alternativeText: String
-    caption: String
-    ext: String
-    folder: Id
-    folderPath: String
-    formats: JSON
-    hash: String
-    height: Int
-    mime: String
-    name: String
-    previewUrl: String
-    provider: String
-    provider_metadata: JSON
-    size: Float
-    url: String
-    width: Int
+type UploadFile {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: UploadFile! @deprecated(reason: "Use root level fields instead")
+  data: UploadFile! @deprecated(reason: "Use root level fields instead")
+  name: String!
+  alternativeText: String
+  caption: String
+  focalPoint: JSON
+  width: Int
+  height: Int
+  formats: JSON
+  hash: String!
+  ext: String
+  mime: String!
+  size: Float!
+  url: String!
+  previewUrl: String
+  provider: String!
+  provider_metadata: JSON
+  related: [GenericMorph]
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type UploadFileEntityResponseCollection {
+  nodes: [UploadFile!]!
+  pageInfo: Pagination!
+  data: [UploadFile!]! @deprecated(reason: "Use `nodes` field instead")
+  meta: ResponseCollectionMeta! @deprecated(reason: "Use the `pageInfo` field instead")
+}
+
+type UploadFileRelationResponseCollection {
+  nodes: [UploadFile!]!
+  data: [UploadFile!]! @deprecated(reason: "Use `nodes` field instead")
 }
 
 input UploadFolderFiltersInput {
-    and: [UploadFolderFiltersInput]
-    children: UploadFolderFiltersInput
-    createdAt: DateTimeFilterInput
-    files: UploadFileFiltersInput
-    id: IDFilterInput
-    name: StringFilterInput
-    not: UploadFolderFiltersInput
-    or: [UploadFolderFiltersInput]
-    parent: UploadFolderFiltersInput
-    path: StringFilterInput
-    pathId: IntFilterInput
-    updatedAt: DateTimeFilterInput
+  documentId: IDFilterInput
+  name: StringFilterInput
+  pathId: IntFilterInput
+  parent: UploadFolderFiltersInput
+  children: UploadFolderFiltersInput
+  path: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [UploadFolderFiltersInput]
+  or: [UploadFolderFiltersInput]
+  not: UploadFolderFiltersInput
 }
 
-input UploadFolderInput {
-    children: [Id]
-    files: [Id]
-    name: String
-    parent: Id
-    path: String
-    pathId: Int
+type UploadFolder {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: UploadFolder! @deprecated(reason: "Use root level fields instead")
+  data: UploadFolder! @deprecated(reason: "Use root level fields instead")
+  name: String!
+  parent: UploadFolder
+  path: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+  namePath: String
 }
 
-input UsersPermissionsLoginInput {
-    identifier: String!
-    password: String!
-    provider: String! = "local"
+type UploadFolderEntityResponseCollection {
+  nodes: [UploadFolder!]!
+  pageInfo: Pagination!
+  data: [UploadFolder!]! @deprecated(reason: "Use `nodes` field instead")
+  meta: ResponseCollectionMeta! @deprecated(reason: "Use the `pageInfo` field instead")
+}
+
+input I18NLocaleFiltersInput {
+  documentId: IDFilterInput
+  name: StringFilterInput
+  code: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [I18NLocaleFiltersInput]
+  or: [I18NLocaleFiltersInput]
+  not: I18NLocaleFiltersInput
+}
+
+type I18NLocale {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: I18NLocale! @deprecated(reason: "Use root level fields instead")
+  data: I18NLocale! @deprecated(reason: "Use root level fields instead")
+  name: String
+  code: String
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type I18NLocaleEntityResponseCollection {
+  nodes: [I18NLocale!]!
+  pageInfo: Pagination!
+  data: [I18NLocale!]! @deprecated(reason: "Use `nodes` field instead")
+  meta: ResponseCollectionMeta! @deprecated(reason: "Use the `pageInfo` field instead")
+}
+
+input ReviewWorkflowsWorkflowFiltersInput {
+  documentId: IDFilterInput
+  name: StringFilterInput
+  stages: ReviewWorkflowsWorkflowStageFiltersInput
+  stageRequiredToPublish: ReviewWorkflowsWorkflowStageFiltersInput
+  contentTypes: JSONFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [ReviewWorkflowsWorkflowFiltersInput]
+  or: [ReviewWorkflowsWorkflowFiltersInput]
+  not: ReviewWorkflowsWorkflowFiltersInput
+}
+
+input ReviewWorkflowsWorkflowInput {
+  name: String
+  stages: [ID]
+  stageRequiredToPublish: ID
+  contentTypes: JSON
+  publishedAt: DateTime
+  locale: String
+}
+
+type ReviewWorkflowsWorkflow {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: ReviewWorkflowsWorkflow! @deprecated(reason: "Use root level fields instead")
+  data: ReviewWorkflowsWorkflow! @deprecated(reason: "Use root level fields instead")
+  name: String!
+  stages_connection(filters: ReviewWorkflowsWorkflowStageFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): ReviewWorkflowsWorkflowStageRelationResponseCollection
+  stages(filters: ReviewWorkflowsWorkflowStageFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ReviewWorkflowsWorkflowStage]!
+  stageRequiredToPublish: ReviewWorkflowsWorkflowStage
+  contentTypes: JSON!
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type ReviewWorkflowsWorkflowEntityResponseCollection {
+  nodes: [ReviewWorkflowsWorkflow!]!
+  pageInfo: Pagination!
+  data: [ReviewWorkflowsWorkflow!]! @deprecated(reason: "Use `nodes` field instead")
+  meta: ResponseCollectionMeta! @deprecated(reason: "Use the `pageInfo` field instead")
+}
+
+input ReviewWorkflowsWorkflowStageFiltersInput {
+  documentId: IDFilterInput
+  name: StringFilterInput
+  color: StringFilterInput
+  workflow: ReviewWorkflowsWorkflowFiltersInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [ReviewWorkflowsWorkflowStageFiltersInput]
+  or: [ReviewWorkflowsWorkflowStageFiltersInput]
+  not: ReviewWorkflowsWorkflowStageFiltersInput
+}
+
+input ReviewWorkflowsWorkflowStageInput {
+  name: String
+  color: String
+  workflow: ID
+  publishedAt: DateTime
+  locale: String
+}
+
+type ReviewWorkflowsWorkflowStage {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: ReviewWorkflowsWorkflowStage! @deprecated(reason: "Use root level fields instead")
+  data: ReviewWorkflowsWorkflowStage! @deprecated(reason: "Use root level fields instead")
+  name: String
+  color: String
+  workflow: ReviewWorkflowsWorkflow
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type ReviewWorkflowsWorkflowStageEntityResponseCollection {
+  nodes: [ReviewWorkflowsWorkflowStage!]!
+  pageInfo: Pagination!
+  data: [ReviewWorkflowsWorkflowStage!]! @deprecated(reason: "Use `nodes` field instead")
+  meta: ResponseCollectionMeta! @deprecated(reason: "Use the `pageInfo` field instead")
+}
+
+type ReviewWorkflowsWorkflowStageRelationResponseCollection {
+  nodes: [ReviewWorkflowsWorkflowStage!]!
+  data: [ReviewWorkflowsWorkflowStage!]! @deprecated(reason: "Use `nodes` field instead")
 }
 
 input UsersPermissionsPermissionFiltersInput {
-    action: StringFilterInput
-    and: [UsersPermissionsPermissionFiltersInput]
-    createdAt: DateTimeFilterInput
-    id: IDFilterInput
-    not: UsersPermissionsPermissionFiltersInput
-    or: [UsersPermissionsPermissionFiltersInput]
-    role: UsersPermissionsRoleFiltersInput
-    updatedAt: DateTimeFilterInput
+  documentId: IDFilterInput
+  action: StringFilterInput
+  role: UsersPermissionsRoleFiltersInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [UsersPermissionsPermissionFiltersInput]
+  or: [UsersPermissionsPermissionFiltersInput]
+  not: UsersPermissionsPermissionFiltersInput
 }
 
-input UsersPermissionsRegisterInput {
-    email: String!
-    password: String!
-    username: String!
+type UsersPermissionsPermission {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: UsersPermissionsPermission! @deprecated(reason: "Use root level fields instead")
+  data: UsersPermissionsPermission! @deprecated(reason: "Use root level fields instead")
+  action: String!
+  role: UsersPermissionsRole
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type UsersPermissionsPermissionRelationResponseCollection {
+  nodes: [UsersPermissionsPermission!]!
+  data: [UsersPermissionsPermission!]! @deprecated(reason: "Use `nodes` field instead")
 }
 
 input UsersPermissionsRoleFiltersInput {
-    and: [UsersPermissionsRoleFiltersInput]
-    createdAt: DateTimeFilterInput
-    description: StringFilterInput
-    id: IDFilterInput
-    name: StringFilterInput
-    not: UsersPermissionsRoleFiltersInput
-    or: [UsersPermissionsRoleFiltersInput]
-    permissions: UsersPermissionsPermissionFiltersInput
-    type: StringFilterInput
-    updatedAt: DateTimeFilterInput
-    users: UsersPermissionsUserFiltersInput
+  documentId: IDFilterInput
+  name: StringFilterInput
+  description: StringFilterInput
+  type: StringFilterInput
+  permissions: UsersPermissionsPermissionFiltersInput
+  users: UsersPermissionsUserFiltersInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [UsersPermissionsRoleFiltersInput]
+  or: [UsersPermissionsRoleFiltersInput]
+  not: UsersPermissionsRoleFiltersInput
 }
 
 input UsersPermissionsRoleInput {
-    description: String
-    name: String
-    permissions: [Id]
-    type: String
-    users: [Id]
+  name: String
+  description: String
+  type: String
+  permissions: [ID]
+  users: [ID]
+  publishedAt: DateTime
+  locale: String
+}
+
+type UsersPermissionsRole {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: UsersPermissionsRole! @deprecated(reason: "Use root level fields instead")
+  data: UsersPermissionsRole! @deprecated(reason: "Use root level fields instead")
+  name: String!
+  description: String
+  type: String
+  permissions_connection(filters: UsersPermissionsPermissionFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsPermissionRelationResponseCollection
+  permissions(filters: UsersPermissionsPermissionFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [UsersPermissionsPermission]!
+  users_connection(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsUserRelationResponseCollection
+  users(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [UsersPermissionsUser]!
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type UsersPermissionsRoleEntityResponseCollection {
+  nodes: [UsersPermissionsRole!]!
+  pageInfo: Pagination!
+  data: [UsersPermissionsRole!]! @deprecated(reason: "Use `nodes` field instead")
+  meta: ResponseCollectionMeta! @deprecated(reason: "Use the `pageInfo` field instead")
 }
 
 input UsersPermissionsUserFiltersInput {
-    and: [UsersPermissionsUserFiltersInput]
-    blocked: BooleanFilterInput
-    confirmationToken: StringFilterInput
-    confirmed: BooleanFilterInput
-    createdAt: DateTimeFilterInput
-    email: StringFilterInput
-    firstName: StringFilterInput
-    id: IDFilterInput
-    lastName: StringFilterInput
-    nickName: StringFilterInput
-    not: UsersPermissionsUserFiltersInput
-    or: [UsersPermissionsUserFiltersInput]
-    password: StringFilterInput
-    post_likes: PostFiltersInput
-    provider: StringFilterInput
-    resetPasswordToken: StringFilterInput
-    role: UsersPermissionsRoleFiltersInput
-    subscribing_troops: TroopFiltersInput
-    unsubscribeToken: StringFilterInput
-    updatedAt: DateTimeFilterInput
-    username: StringFilterInput
+  documentId: IDFilterInput
+  email: StringFilterInput
+  provider: StringFilterInput
+  confirmed: BooleanFilterInput
+  blocked: BooleanFilterInput
+  role: UsersPermissionsRoleFiltersInput
+  firstName: StringFilterInput
+  lastName: StringFilterInput
+  nickName: StringFilterInput
+  subscribing_troops: TroopFiltersInput
+  post_likes: PostFiltersInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [UsersPermissionsUserFiltersInput]
+  or: [UsersPermissionsUserFiltersInput]
+  not: UsersPermissionsUserFiltersInput
 }
 
 input UsersPermissionsUserInput {
-    blocked: Boolean
-    confirmationToken: String
-    confirmed: Boolean
-    email: String
-    firstName: String
-    lastName: String
-    nickName: String
-    password: String
-    post_likes: [Id]
-    provider: String
-    resetPasswordToken: String
-    role: Id
-    subscribing_troops: [Id]
-    unsubscribeToken: String
-    username: String
+  username: String
+  email: String
+  provider: String
+  password: String
+  resetPasswordToken: String
+  confirmationToken: String
+  confirmed: Boolean
+  blocked: Boolean
+  role: ID
+  firstName: String
+  lastName: String
+  nickName: String
+  subscribing_troops: [ID]
+  post_likes: [ID]
+  unsubscribeToken: String
+  publishedAt: DateTime
+  locale: String
+}
+
+type UsersPermissionsUser {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: UsersPermissionsUser! @deprecated(reason: "Use root level fields instead")
+  data: UsersPermissionsUser! @deprecated(reason: "Use root level fields instead")
+  email: String!
+  provider: String
+  confirmed: Boolean
+  blocked: Boolean
+  role: UsersPermissionsRole
+  firstName: String!
+  lastName: String
+  nickName: String
+  subscribing_troops_connection(filters: TroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): TroopRelationResponseCollection
+  subscribing_troops(filters: TroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [Troop]!
+  post_likes_connection(filters: PostFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): PostRelationResponseCollection
+  post_likes(filters: PostFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [Post]!
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type UsersPermissionsUserEntityResponse {
+  data: UsersPermissionsUser
+}
+
+type UsersPermissionsUserEntityResponseCollection {
+  nodes: [UsersPermissionsUser!]!
+  pageInfo: Pagination!
+  data: [UsersPermissionsUser!]! @deprecated(reason: "Use `nodes` field instead")
+  meta: ResponseCollectionMeta! @deprecated(reason: "Use the `pageInfo` field instead")
+}
+
+type UsersPermissionsUserRelationResponseCollection {
+  nodes: [UsersPermissionsUser!]!
+  data: [UsersPermissionsUser!]! @deprecated(reason: "Use `nodes` field instead")
+}
+
+input ClubroomInput {
+  title: String
+  content: String
+  photos: [ID]
+  publishedAt: DateTime
+  locale: String
+}
+
+type Clubroom {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: Clubroom! @deprecated(reason: "Use root level fields instead")
+  data: Clubroom! @deprecated(reason: "Use root level fields instead")
+  title: String
+  content: String
+  photos_connection(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFileRelationResponseCollection
+  photos(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [UploadFile]!
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+input ContactInput {
+  contactCards: [ComponentPersonCardKontaktInput]
+  publishedAt: DateTime
+  locale: String
+}
+
+type Contact {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: Contact! @deprecated(reason: "Use root level fields instead")
+  data: Contact! @deprecated(reason: "Use root level fields instead")
+  contactCards(filters: ComponentPersonCardKontaktFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentPersonCardKontakt]
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+input HomepageInput {
+  images: [ComponentHomepageHomeImageInput]
+  troops: [ComponentHomepageTroopInput]
+  about: String
+  publishedAt: DateTime
+  locale: String
+}
+
+type Homepage {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: Homepage! @deprecated(reason: "Use root level fields instead")
+  data: Homepage! @deprecated(reason: "Use root level fields instead")
+  images(filters: ComponentHomepageHomeImageFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentHomepageHomeImage]
+  troops(filters: ComponentHomepageTroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentHomepageTroop]
+  about: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+input LeaderInput {
+  title: String
+  content: String
+  files: [ID]
+  publishedAt: DateTime
+  locale: String
+}
+
+type Leader {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: Leader! @deprecated(reason: "Use root level fields instead")
+  data: Leader! @deprecated(reason: "Use root level fields instead")
+  title: String
+  content: String
+  files_connection(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFileRelationResponseCollection
+  files(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [UploadFile]!
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+input LeaderMenuInput {
+  items: [ComponentMenuItemInput]
+  publishedAt: DateTime
+  locale: String
+}
+
+type LeaderMenu {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: LeaderMenu! @deprecated(reason: "Use root level fields instead")
+  data: LeaderMenu! @deprecated(reason: "Use root level fields instead")
+  items(filters: ComponentMenuItemFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentMenuItem]
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+input MemberRegistrationInput {
+  title: String
+  content: String
+  files: [ID]
+  visible: Boolean
+  publishedAt: DateTime
+  locale: String
+}
+
+type MemberRegistration {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: MemberRegistration! @deprecated(reason: "Use root level fields instead")
+  data: MemberRegistration! @deprecated(reason: "Use root level fields instead")
+  title: String
+  content: String
+  files_connection(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFileRelationResponseCollection
+  files(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [UploadFile]!
+  visible: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+input PhotoGalleryInput {
+  troops: [ComponentMenuItemInput]
+  publishedAt: DateTime
+  locale: String
+}
+
+type PhotoGallery {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: PhotoGallery! @deprecated(reason: "Use root level fields instead")
+  data: PhotoGallery! @deprecated(reason: "Use root level fields instead")
+  troops(filters: ComponentMenuItemFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentMenuItem]
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+input PostFiltersInput {
+  documentId: IDFilterInput
+  title: StringFilterInput
+  content: StringFilterInput
+  troops: TroopFiltersInput
+  user_likes: UsersPermissionsUserFiltersInput
+  schedule_publish_at: DateTimeFilterInput
+  public: BooleanFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [PostFiltersInput]
+  or: [PostFiltersInput]
+  not: PostFiltersInput
+}
+
+input PostInput {
+  title: String
+  content: String
+  files: [ID]
+  troops: [ID]
+  user_likes: [ID]
+  schedule_publish_at: DateTime
+  public: Boolean
+  publishedAt: DateTime
+  locale: String
+}
+
+type Post {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: Post! @deprecated(reason: "Use root level fields instead")
+  data: Post! @deprecated(reason: "Use root level fields instead")
+  title: String!
+  content: String!
+  files_connection(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFileRelationResponseCollection
+  files(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [UploadFile]!
+  troops_connection(filters: TroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): TroopRelationResponseCollection
+  troops(filters: TroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [Troop]!
+  user_likes_connection(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsUserRelationResponseCollection
+  user_likes(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [UsersPermissionsUser]!
+  schedule_publish_at: DateTime
+  public: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type PostRelationResponseCollection {
+  nodes: [Post!]!
+  data: [Post!]! @deprecated(reason: "Use `nodes` field instead")
+}
+
+enum ENUM_TOPBAR_TYPE {
+  info
+  upozorneni
+}
+
+input TopBarInput {
+  content: String
+  type: ENUM_TOPBAR_TYPE
+  publishedAt: DateTime
+  locale: String
+}
+
+type TopBar {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: TopBar! @deprecated(reason: "Use root level fields instead")
+  data: TopBar! @deprecated(reason: "Use root level fields instead")
+  content: String
+  type: ENUM_TOPBAR_TYPE
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+input TotemInput {
+  legend: [ComponentTotemLegendInput]
+  publishedAt: DateTime
+  locale: String
+}
+
+type Totem {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: Totem! @deprecated(reason: "Use root level fields instead")
+  data: Totem! @deprecated(reason: "Use root level fields instead")
+  legend(filters: ComponentTotemLegendFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentTotemLegend]
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+input TroopFiltersInput {
+  documentId: IDFilterInput
+  name: StringFilterInput
+  subscribed_users: UsersPermissionsUserFiltersInput
+  posts: PostFiltersInput
+  color: StringFilterInput
+  confidential: BooleanFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [TroopFiltersInput]
+  or: [TroopFiltersInput]
+  not: TroopFiltersInput
+}
+
+input TroopInput {
+  name: String
+  subscribed_users: [ID]
+  posts: [ID]
+  color: String
+  confidential: Boolean
+  publishedAt: DateTime
+  locale: String
+}
+
+type Troop {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: Troop! @deprecated(reason: "Use root level fields instead")
+  data: Troop! @deprecated(reason: "Use root level fields instead")
+  name: String!
+  subscribed_users_connection(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsUserRelationResponseCollection
+  subscribed_users(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [UsersPermissionsUser]!
+  posts_connection(filters: PostFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): PostRelationResponseCollection
+  posts(filters: PostFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [Post]!
+  color: String
+  confidential: Boolean
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type TroopEntityResponseCollection {
+  nodes: [Troop!]!
+  pageInfo: Pagination!
+  data: [Troop!]! @deprecated(reason: "Use `nodes` field instead")
+  meta: ResponseCollectionMeta! @deprecated(reason: "Use the `pageInfo` field instead")
+}
+
+type TroopRelationResponseCollection {
+  nodes: [Troop!]!
+  data: [Troop!]! @deprecated(reason: "Use `nodes` field instead")
+}
+
+input TroopContactInput {
+  troop: [ComponentPersonCardTroopInput]
+  publishedAt: DateTime
+  locale: String
+}
+
+type TroopContact {
+  id: ID! @deprecated(reason: "Use `documentId` instead")
+  documentId: ID!
+  attributes: TroopContact! @deprecated(reason: "Use root level fields instead")
+  data: TroopContact! @deprecated(reason: "Use root level fields instead")
+  troop(filters: ComponentPersonCardTroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentPersonCardTroop]
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+union GenericMorph = ComponentTotemTotemComment | ComponentTotemLegend | ComponentPersonCardTroop | ComponentPersonCardKontakt | ComponentMenuItem2 | ComponentMenuItem | ComponentHomepageTroop | ComponentHomepageHomeImage | UploadFile | UploadFolder | I18NLocale | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Clubroom | Contact | Homepage | Leader | LeaderMenu | MemberRegistration | PhotoGallery | Post | TopBar | Totem | Troop | TroopContact
+
+input FileInfoInput {
+  name: String
+  alternativeText: String
+  caption: String
+}
+
+type UsersPermissionsMe {
+  id: ID!
+  documentId: ID!
+  username: String!
+  email: String
+  confirmed: Boolean
+  blocked: Boolean
+  role: UsersPermissionsMeRole
+}
+
+type UsersPermissionsMeRole {
+  id: ID!
+  name: String!
+  description: String
+  type: String
+}
+
+input UsersPermissionsRegisterInput {
+  username: String!
+  email: String!
+  password: String!
+}
+
+input UsersPermissionsLoginInput {
+  identifier: String!
+  password: String!
+  provider: String! = "local"
+}
+
+type UsersPermissionsPasswordPayload {
+  ok: Boolean!
+}
+
+type UsersPermissionsLoginPayload {
+  jwt: String
+  user: UsersPermissionsMe!
+}
+
+type UsersPermissionsCreateRolePayload {
+  ok: Boolean!
+}
+
+type UsersPermissionsUpdateRolePayload {
+  ok: Boolean!
+}
+
+type UsersPermissionsDeleteRolePayload {
+  ok: Boolean!
+}
+
+type CommentSingle {
+  id: ID
+  documentId: String
+  content: String!
+  blocked: Boolean
+  blockedThread: Boolean
+  removed: Boolean
+  approvalStatus: String
+  threadOf: CommentSingle
+  author: CommentAuthor
+  createdAt: String
+  updatedAt: String
+  reactions: [CommentReactionCount]
+}
+
+type CommentAuthor {
+  id: ID
+  name: String!
+  email: String!
+  avatar: String
+}
+
+"""User type which was the author of comment - Strapi built-in or generic"""
+enum CommentAuthorType {
+  GENERIC
+  STRAPI
+}
+
+type CommentNested {
+  id: ID
+  documentId: String
+  content: String!
+  blocked: Boolean
+  blockedThread: Boolean
+  approvalStatus: String
+  removed: Boolean
+  threadOf: CommentSingle
+  children: [CommentNested]
+  author: CommentAuthor
+  createdAt: String
+  updatedAt: String
+  reactions: [CommentReactionCount]
+}
+
+type CommentReactionCount {
+  slug: String!
+  count: Int!
+}
+
+type CommentReactionsMetaEntry {
+  documentId: String!
+  counts: [CommentReactionCount]!
+}
+
+input CreateComment {
+  content: String!
+  relation: String!
+  threadOf: ID
+  author: CreateCommentAuthor
+}
+
+input CreateCommentAuthor {
+  id: ID!
+  name: String!
+  email: String
+  avatar: String
+}
+
+input CreateReport {
+  commentId: ID
+  relation: String!
+  content: String!
+  reason: ReportReason
+}
+
+input IdentifyCommentAuthor {
+  id: ID!
+}
+
+input ModerateCommentInput {
+  id: ID!
+  relation: String!
+}
+
+input RemoveComment {
+  id: ID
+  relation: String!
+  author: IdentifyCommentAuthor
+}
+
+type ReportsResolveBatch {
+  count: Int!
+}
+
+input ResolveAbuseReportInput {
+  id: ID!
+  relation: String!
+  reportId: Int!
+}
+
+input ResolveCommentMultipleAbuseReportsInput {
+  id: ID!
+  relation: String!
+  reportIds: [Int!]!
+}
+
+input ResolveMultipleAbuseReportsInput {
+  relation: String!
+  reportIds: [Int!]!
+}
+
+"""Reason of abuse report"""
+enum ReportReason {
+  BAD_LANGUAGE
+  DISCRIMINATION
+  OTHER
+}
+
+type ResponseFindAll {
+  data: [CommentSingle]!
+  meta: ResponseMeta
+}
+
+type ResponseFindAllPerAuthor {
+  data: [CommentSingle]!
+  meta: ResponseMeta
+}
+
+type ResponseMeta {
+  pagination: ResponsePagination
+  reactions: [CommentReactionsMetaEntry]
+}
+
+type ResponsePagination {
+  page: Int
+  pageSize: Int
+  pageCount: Int
+  total: Int
+  start: Int
+  limit: Int
+}
+
+input UpdateComment {
+  id: ID
+  content: String!
+  relation: String!
+  author: IdentifyCommentAuthor
+}
+
+type Report {
+  id: ID
+  content: String!
+  reason: ReportReason
+  related: CommentSingle
+  createdAt: String
+  updatedAt: String
+}
+
+input PaginationArg {
+  page: Int
+  pageSize: Int
+  start: Int
+  limit: Int
+}
+
+input CommentsCommentFiltersInput {
+  id: IDFilterInput
+  content: StringFilterInput
+  blocked: BooleanFilterInput
+  blockedThread: BooleanFilterInput
+  blockReason: StringFilterInput
+  authorUser: UsersPermissionsUserFiltersInput
+  authorId: StringFilterInput
+  authorName: StringFilterInput
+  authorEmail: StringFilterInput
+  authorAvatar: StringFilterInput
+  isAdminComment: BooleanFilterInput
+  removed: BooleanFilterInput
+  approvalStatus: StringFilterInput
+  related: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  locale: StringFilterInput
+  and: [CommentsCommentFiltersInput]
+  or: [CommentsCommentFiltersInput]
+  not: CommentsCommentFiltersInput
+}
+
+type Query {
+  uploadFile(documentId: ID!, status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): UploadFile
+  uploadFiles_connection(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): UploadFileEntityResponseCollection
+  uploadFiles(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): [UploadFile]!
+  uploadFolder(documentId: ID!, status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): UploadFolder
+  uploadFolders_connection(filters: UploadFolderFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): UploadFolderEntityResponseCollection
+  uploadFolders(filters: UploadFolderFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): [UploadFolder]!
+  i18NLocale(documentId: ID!, status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): I18NLocale
+  i18NLocales_connection(filters: I18NLocaleFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): I18NLocaleEntityResponseCollection
+  i18NLocales(filters: I18NLocaleFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): [I18NLocale]!
+  reviewWorkflowsWorkflow(documentId: ID!, status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): ReviewWorkflowsWorkflow
+  reviewWorkflowsWorkflows_connection(filters: ReviewWorkflowsWorkflowFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): ReviewWorkflowsWorkflowEntityResponseCollection
+  reviewWorkflowsWorkflows(filters: ReviewWorkflowsWorkflowFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): [ReviewWorkflowsWorkflow]!
+  reviewWorkflowsWorkflowStage(documentId: ID!, status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): ReviewWorkflowsWorkflowStage
+  reviewWorkflowsWorkflowStages_connection(filters: ReviewWorkflowsWorkflowStageFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): ReviewWorkflowsWorkflowStageEntityResponseCollection
+  reviewWorkflowsWorkflowStages(filters: ReviewWorkflowsWorkflowStageFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): [ReviewWorkflowsWorkflowStage]!
+  usersPermissionsRole(documentId: ID!, status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): UsersPermissionsRole
+  usersPermissionsRoles_connection(filters: UsersPermissionsRoleFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): UsersPermissionsRoleEntityResponseCollection
+  usersPermissionsRoles(filters: UsersPermissionsRoleFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): [UsersPermissionsRole]!
+  usersPermissionsUser(documentId: ID!, status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): UsersPermissionsUser
+  usersPermissionsUsers_connection(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): UsersPermissionsUserEntityResponseCollection
+  usersPermissionsUsers(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): [UsersPermissionsUser]!
+  clubroom(status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): Clubroom
+  contact(status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): Contact
+  homepage(status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): Homepage
+  leader(status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): Leader
+  leaderMenu(status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): LeaderMenu
+  memberRegistration(status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): MemberRegistration
+  topBar(status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): TopBar
+  totem(status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): Totem
+  troop(documentId: ID!, status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): Troop
+  troops_connection(filters: TroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): TroopEntityResponseCollection
+  troops(filters: TroopFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], status: PublicationStatus = PUBLISHED, hasPublishedVersion: Boolean, publicationFilter: PublicationFilter): [Troop]!
+  me: UsersPermissionsMe
+  findAllFlat(relation: String!, filters: CommentsCommentFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): ResponseFindAll
+  findAllInHierarchy(relation: String!, sort: [String] = [], filters: CommentsCommentFiltersInput): [CommentNested]!
+  findAllPerAuthor(authorId: Int!, authorType: CommentAuthorType, filters: CommentsCommentFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): ResponseFindAllPerAuthor
+}
+
+type Mutation {
+  createReviewWorkflowsWorkflow(status: PublicationStatus = PUBLISHED, data: ReviewWorkflowsWorkflowInput!): ReviewWorkflowsWorkflow
+  updateReviewWorkflowsWorkflow(documentId: ID!, status: PublicationStatus = PUBLISHED, data: ReviewWorkflowsWorkflowInput!): ReviewWorkflowsWorkflow
+  deleteReviewWorkflowsWorkflow(documentId: ID!): DeleteMutationResponse
+  createReviewWorkflowsWorkflowStage(status: PublicationStatus = PUBLISHED, data: ReviewWorkflowsWorkflowStageInput!): ReviewWorkflowsWorkflowStage
+  updateReviewWorkflowsWorkflowStage(documentId: ID!, status: PublicationStatus = PUBLISHED, data: ReviewWorkflowsWorkflowStageInput!): ReviewWorkflowsWorkflowStage
+  deleteReviewWorkflowsWorkflowStage(documentId: ID!): DeleteMutationResponse
+  updateClubroom(status: PublicationStatus = PUBLISHED, data: ClubroomInput!): Clubroom
+  deleteClubroom: DeleteMutationResponse
+  updateContact(status: PublicationStatus = PUBLISHED, data: ContactInput!): Contact
+  deleteContact: DeleteMutationResponse
+  updateHomepage(status: PublicationStatus = PUBLISHED, data: HomepageInput!): Homepage
+  deleteHomepage: DeleteMutationResponse
+  updateLeader(status: PublicationStatus = PUBLISHED, data: LeaderInput!): Leader
+  deleteLeader: DeleteMutationResponse
+  updateLeaderMenu(status: PublicationStatus = PUBLISHED, data: LeaderMenuInput!): LeaderMenu
+  deleteLeaderMenu: DeleteMutationResponse
+  updateMemberRegistration(status: PublicationStatus = PUBLISHED, data: MemberRegistrationInput!): MemberRegistration
+  deleteMemberRegistration: DeleteMutationResponse
+  updatePhotoGallery(status: PublicationStatus = PUBLISHED, data: PhotoGalleryInput!): PhotoGallery
+  deletePhotoGallery: DeleteMutationResponse
+  createPost(status: PublicationStatus = PUBLISHED, data: PostInput!): Post
+  updatePost(documentId: ID!, status: PublicationStatus = PUBLISHED, data: PostInput!): Post
+  deletePost(documentId: ID!): DeleteMutationResponse
+  updateTopBar(status: PublicationStatus = PUBLISHED, data: TopBarInput!): TopBar
+  deleteTopBar: DeleteMutationResponse
+  updateTotem(status: PublicationStatus = PUBLISHED, data: TotemInput!): Totem
+  deleteTotem: DeleteMutationResponse
+  createTroop(status: PublicationStatus = PUBLISHED, data: TroopInput!): Troop
+  updateTroop(documentId: ID!, status: PublicationStatus = PUBLISHED, data: TroopInput!): Troop
+  deleteTroop(documentId: ID!): DeleteMutationResponse
+  updateTroopContact(status: PublicationStatus = PUBLISHED, data: TroopContactInput!): TroopContact
+  deleteTroopContact: DeleteMutationResponse
+  updateUploadFile(id: ID!, info: FileInfoInput): UploadFile!
+  deleteUploadFile(id: ID!): UploadFile
+
+  """Create a new role"""
+  createUsersPermissionsRole(data: UsersPermissionsRoleInput!): UsersPermissionsCreateRolePayload
+
+  """Update an existing role"""
+  updateUsersPermissionsRole(id: ID!, data: UsersPermissionsRoleInput!): UsersPermissionsUpdateRolePayload
+
+  """Delete an existing role"""
+  deleteUsersPermissionsRole(id: ID!): UsersPermissionsDeleteRolePayload
+
+  """Create a new user"""
+  createUsersPermissionsUser(data: UsersPermissionsUserInput!): UsersPermissionsUserEntityResponse!
+
+  """Update an existing user"""
+  updateUsersPermissionsUser(id: ID!, data: UsersPermissionsUserInput!): UsersPermissionsUserEntityResponse!
+
+  """Delete an existing user"""
+  deleteUsersPermissionsUser(id: ID!): UsersPermissionsUserEntityResponse!
+  login(input: UsersPermissionsLoginInput!): UsersPermissionsLoginPayload!
+
+  """Register a user"""
+  register(input: UsersPermissionsRegisterInput!): UsersPermissionsLoginPayload!
+
+  """Request a reset password token"""
+  forgotPassword(email: String!): UsersPermissionsPasswordPayload
+
+  """
+  Reset user password. Confirm with a code (resetToken from forgotPassword)
+  """
+  resetPassword(password: String!, passwordConfirmation: String!, code: String!): UsersPermissionsLoginPayload
+
+  """Change user password. Confirm with the current password."""
+  changePassword(currentPassword: String!, password: String!, passwordConfirmation: String!): UsersPermissionsLoginPayload
+
+  """Confirm an email users email address"""
+  emailConfirmation(confirmation: String!): UsersPermissionsLoginPayload
+  getCreateComment(input: CreateComment!): CommentSingle!
+  getUpdateComment(input: UpdateComment!): CommentSingle!
+  getRemoveComment(input: RemoveComment!): CommentSingle!
+  getCreateAbuseReport(input: CreateReport!): Report!
+  blockComment(input: ModerateCommentInput!): CommentSingle!
+  unblockComment(input: ModerateCommentInput!): CommentSingle!
+  blockCommentThread(input: ModerateCommentInput!): CommentSingle!
+  unblockCommentThread(input: ModerateCommentInput!): CommentSingle!
+  approveComment(input: ModerateCommentInput!): CommentSingle!
+  rejectComment(input: ModerateCommentInput!): CommentSingle!
+  resolveAbuseReport(input: ResolveAbuseReportInput!): Report!
+  resolveCommentMultipleAbuseReports(input: ResolveCommentMultipleAbuseReportsInput!): ReportsResolveBatch!
+  resolveAllAbuseReportsForComment(input: ModerateCommentInput!): ReportsResolveBatch!
+  resolveAllAbuseReportsForThread(input: ModerateCommentInput!): ReportsResolveBatch!
+  resolveMultipleAbuseReports(input: ResolveMultipleAbuseReportsInput!): ReportsResolveBatch!
 }

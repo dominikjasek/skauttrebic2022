@@ -50,8 +50,8 @@ export const PostBox: React.FC<PostBoxProps> = ({ post }) => {
 
   return (
     <Link href={((): string => {
-      if (!isRestrictedPost) return `${Routes.posts}/${post.id}`
-      if (!user) return `${Routes.login}?redirect=${Routes.posts}/${post.id}`
+      if (!isRestrictedPost) return `${Routes.posts}/${post.documentId}`
+      if (!user) return `${Routes.login}?redirect=${Routes.posts}/${post.documentId}`
       return ''
     })()}>
       <Card

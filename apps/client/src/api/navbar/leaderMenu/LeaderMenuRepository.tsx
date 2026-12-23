@@ -16,7 +16,7 @@ class LeaderMenuRepository {
   ) {}
 
   fetchLeaderMenu = async () => {
-    return (await this.fetch('/leader-menu?populate=deep')).data as LeaderMenuType
+    return (await this.fetch('/leader-menu?pLevel')).data as LeaderMenuType
   }
 }
 

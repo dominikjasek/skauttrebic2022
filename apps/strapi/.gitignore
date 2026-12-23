@@ -118,3 +118,7 @@ exports
 *.cache
 build
 .strapi-updater.json
+
+# Strapi 5
+.strapi
+types/generated

@@ -3,9 +3,8 @@ import {
   CreateCommentDocument,
   DeleteCommentDocument,
   GetCommentsDocument,
-  TroopEntity,
-  UploadFileEntity
 } from '~/src/api/gql/graphql'
+import { FileItem, TroopItem } from '~/src/api/strapiTypes'
 import { GraphQLClient } from 'graphql-request'
 import { useGraphqlRequestClient } from '~/src/api/lib/graphqlRequestClient'
 
@@ -23,11 +22,12 @@ export interface StrapiUser {
 
 export interface Post {
   id: number
+  documentId: string
   attributes: {
     title: string
     content: string
-    files: { data: UploadFileEntity[] | null }
-    troops: { data: TroopEntity[] | null }
+    files: { data: FileItem[] | null }
+    troops: { data: TroopItem[] | null }
     schedule_publish_at: string | null
     createdAt: string
     updatedAt: string
@@ -87,20 +87,27 @@ class PostsRepository {
     return (await this.fetch(`/posts?sort[0]=createdAt:desc&populate=*${filterString}${paginationString}`)).data as PostsResponse
   }
 
-  getPost = async (postId: number) => {
-    return (await this.fetch(`/posts/${postId}?populate=*`)).data as PostResponse
+  /**
+   * @param postId documentId of the post, or a numeric id from links created before Strapi 5
+   */
+  getPost = async (postId: string): Promise<PostResponse> => {
+    if (/^\d+$/.test(postId)) {
+      const response = (await this.fetch(`/posts?filters[id][$eq]=${postId}&populate=*`)).data as PostsResponse
+      return { data: response.data[0], meta: response.meta }
+    }
+    return (await this.fetch(`/posts/${encodeURIComponent(postId)}?populate=*`)).data as PostResponse
   }
 
-  getComments = async (postId: number) => {
-    return await this.graphqlRequestClient.request(GetCommentsDocument, { relation: `api::post.post:${postId}` })
+  getComments = async (postDocumentId: string) => {
+    return await this.graphqlRequestClient.request(GetCommentsDocument, { relation: `api::post.post:${postDocumentId}` })
   }
 
-  createComment = async (postId: number, commentContent: string) => {
-    return await this.graphqlRequestClient.request(CreateCommentDocument, { relation: `api::post.post:${postId}`, content: commentContent })
+  createComment = async (postDocumentId: string, commentContent: string) => {
+    return await this.graphqlRequestClient.request(CreateCommentDocument, { relation: `api::post.post:${postDocumentId}`, content: commentContent })
   }
 
-  deleteComment = async (postId: number, commentId: number) => {
-    return await this.graphqlRequestClient.request(DeleteCommentDocument, { relation: `api::post.post:${postId}`, id: commentId })
+  deleteComment = async (postDocumentId: string, commentId: string) => {
+    return await this.graphqlRequestClient.request(DeleteCommentDocument, { relation: `api::post.post:${postDocumentId}`, id: commentId })
   }
 
 }

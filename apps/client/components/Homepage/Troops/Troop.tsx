@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 
 export interface TroopProps {
     title: string,
-    id: number,
+    id: number | string,
     ageInfo: string,
     description: string,
     logo: {

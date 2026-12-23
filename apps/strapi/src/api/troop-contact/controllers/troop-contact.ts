@@ -3,13 +3,18 @@
  */
 
 import { factories } from '@strapi/strapi'
-import { Context } from 'koa'
+import { attrs, withAttrs } from '../../../utils/response-format'
 
-const isAuthorized = async (ctx: Context, strapi: any): Promise<boolean> => {
+type AuthHeaderContext = { request: { header: { authorization?: string } } }
+
+const isAuthorized = async (ctx: AuthHeaderContext, strapi: any): Promise<boolean> => {
   const jwt = ctx.request.header.authorization?.split(' ')[1]
-  const verify = strapi.service('plugin::users-permissions.jwt').verify
-  const isAuthorized = jwt ? await verify(jwt) : false
-  return isAuthorized
+  if (!jwt) return false
+  try {
+    return !!(await strapi.service('plugin::users-permissions.jwt').verify(jwt))
+  } catch {
+    return false
+  }
 }
 
 const anonymizeContactCard = (contactCard: any) => {
@@ -21,7 +26,7 @@ const anonymizeContactCard = (contactCard: any) => {
 
 // Anonymize all but first two contacts
 const anonymizeTroop = (troop: any) => {
-  if (troop.contactCards.length <= 2) return troop
+  if (!troop.contactCards || troop.contactCards.length <= 2) return troop
   return {
     id: troop.id,
     name: troop.name,
@@ -41,8 +46,8 @@ export default factories.createCoreController('api::troop-contact.troop-contact'
     // eslint-disable-next-line prefer-const
     let { data, meta } = await super.find(ctx);
 
-    if (!isUserAuthorized) {
-      data.attributes.troop = data.attributes.troop.map(anonymizeTroop)
+    if (!isUserAuthorized && data) {
+      return { data: withAttrs(data, { troop: (attrs(data).troop ?? []).map(anonymizeTroop) }), meta }
     }
 
     return { data, meta };

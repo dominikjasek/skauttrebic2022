@@ -1,5 +1,5 @@
 import React from 'react'
-import { TroopEntity } from '~/src/api/gql/graphql'
+import { TroopItem } from '~/src/api/strapiTypes'
 import {
   Accordion, AccordionDetails, AccordionSummary,
   Box,
@@ -10,7 +10,7 @@ import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { useScreen } from '~/src/utility/use-screen'
 
 interface PostsFilterProps {
-    troops: TroopEntity[]
+    troops: TroopItem[]
     selectedTroopIds: number[]
     onTroopsChanged: (selectedTroopIds: number[]) => void
 }
@@ -51,12 +51,12 @@ export const PostsFilter: React.FC<PostsFilterProps> = ({ troops, selectedTroopI
                 <Typography>
                   <Checkbox onChange={(_e, newValue) => {
                     if (newValue) {
-                      onTroopsChanged([...selectedTroopIds, troop.id])
+                      onTroopsChanged([...selectedTroopIds, Number(troop.id)])
                     } else (
-                      onTroopsChanged([...selectedTroopIds].filter(v => v !== troop.id))
+                      onTroopsChanged([...selectedTroopIds].filter(v => v !== Number(troop.id)))
                     )
                   }}
-                  checked={selectedTroopIds.includes(troop.id)}
+                  checked={selectedTroopIds.includes(Number(troop.id))}
                   sx={{ color, '&.Mui-checked': { color } }}
                   />
                   <Typography component={'span'} sx={{ verticalAlign: 'middle' }}>{troop.attributes?.name}</Typography>

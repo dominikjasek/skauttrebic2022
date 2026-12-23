@@ -9,9 +9,9 @@ import { Context } from 'koa';
 export default {
   unsubscribe: async (ctx: Context) => {
     try {
-      const token = ctx.request.body.token as string | null
+      const token = (ctx.request as { body?: any }).body?.token
 
-      if (!token) {
+      if (typeof token !== 'string' || !token) {
         return ctx.throw(401, 'token is missing');
       }
 
@@ -20,7 +20,8 @@ export default {
       ctx.response.status = 200
       ctx.send({ success: true })
     } catch (err) {
-      ctx.body = err;
+      ctx.status = 400;
+      ctx.body = { message: err.message };
     }
   }
 };

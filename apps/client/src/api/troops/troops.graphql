@@ -1,5 +1,5 @@
 query ListTroops {
-    troops {
+    troops: troops_connection(pagination: {limit: -1}) {
         data {
             attributes {
                 name

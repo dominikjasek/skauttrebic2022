@@ -1,83 +1,97 @@
-
+import crypto from 'crypto';
+import { errors } from '@strapi/utils';
 import { sendEmailToNewUser } from '../email/use-cases/sendEmailToNewUser';
 
-const crypto = require('crypto')
-const { ForbiddenError } = require('@strapi/utils').errors;
+const { ValidationError } = errors;
 
-import { AfterXXXEvent } from '../../api/post/content-types/post/interfaces';
+const USER_UID = 'plugin::users-permissions.user';
 
-module.exports = (plugin) => {
-  const originalCreate = plugin.controllers.contentmanageruser.create
-  plugin.controllers.contentmanageruser.create = async (ctx) => {
-    if(ctx.request.body.subscribing_troops === undefined || ctx.request.body.subscribing_troops.length === 0) {
-      throw new ForbiddenError('Uživatel musí mít přirazený nějaký oddíl')
-    }
+/** Unguessable token for links sent by email (registration confirmation, unsubscribe). */
+export const generateToken = () => crypto.randomBytes(32).toString('hex');
 
-    ctx.request.body.username = ctx.request.body.email // we don't want to work with username, but strapi somehow requires this field required, therefore we set some value
-    ctx.request.body.password = 'Abcd1234'
-
-    if (ctx.request.body.lastName === undefined) {
-      ctx.request.body.lastName = ctx.request.body.nickName ?? ''
-    }
-
-    await originalCreate(ctx)
+export default (plugin) => {
+  // Strapi 5 controllers can be factories ({ strapi }) => ({ ...actions })
+  const extendController = (name: string, extend: (controller: any) => any) => {
+    const original = plugin.controllers[name]
+    plugin.controllers[name] = typeof original === 'function'
+      ? (deps) => extend(original(deps))
+      : extend(original)
   }
 
-  const originalCallback = plugin.controllers.auth.callback;
-  plugin.controllers.auth.callback = async (ctx) => {
-    // Execute the standard login logic
-    await originalCallback(ctx);
+  extendController('contentmanageruser', (controller) => {
+    const originalCreate = controller.create
+    return {
+      ...controller,
+      async create(ctx) {
+        const body = ctx.request.body
+        const troops = body.subscribing_troops
+        const hasTroops = Array.isArray(troops)
+          ? troops.length > 0
+          : (troops?.connect?.length ?? 0) > 0 || (troops?.set?.length ?? 0) > 0
+        if (!hasTroops) {
+          throw new ValidationError('Uživatel musí mít přirazený nějaký oddíl')
+        }
 
-    // If login failed or no user returned, do nothing
-    if (!ctx.body || !ctx.body.user) return;
+        body.username = body.email // we don't want to work with username, but strapi requires it, therefore we set some value
+        // Placeholder password: unusable until the user sets one through the confirmation link
+        body.password = generateToken()
 
-    // Fetch the user again with the role populated
-    const userWithRole = await strapi.entityService.findOne(
-      'plugin::users-permissions.user',
-      ctx.body.user.id,
-      { populate: { role: { fields: ['type'] } } }
-    );
+        if (body.lastName === undefined) {
+          body.lastName = body.nickName ?? ''
+        }
 
-    // Attach the role to the existing response body
-    ctx.body.user.role = userWithRole.role;
-  };
+        return originalCreate.call(controller, ctx)
+      },
+    }
+  })
+
+  extendController('auth', (controller) => {
+    const originalCallback = controller.callback
+    return {
+      ...controller,
+      async callback(ctx) {
+        // Execute the standard login logic
+        await originalCallback.call(controller, ctx);
+
+        // If login failed or no user returned, do nothing
+        if (!ctx.body || !ctx.body.user) return;
+
+        // Attach the role type, the client uses it to decide what to show
+        const userWithRole = await strapi.db.query(USER_UID).findOne({
+          where: { id: ctx.body.user.id },
+          populate: { role: { select: ['type'] } },
+        });
+        ctx.body.user.role = { type: userWithRole?.role?.type };
+      },
+    }
+  })
 
   const originalBootstrap = plugin.bootstrap
   plugin.bootstrap = async ({ strapi }) => {
     strapi.db.lifecycles.subscribe({
-      models: ['plugin::users-permissions.user'],
-      async afterCreate(event: AfterXXXEvent) {
-        // Send email to user with reset password
-        const confirmRegistrationHash = crypto.createHash('sha256').update(event.result.id.toString()).digest('hex').toString();
-        const unsubscribeHash = crypto.createHash('sha256').update(event.result.id.toString()).digest('hex').toString();
+      models: [USER_UID],
+      async afterCreate(event) {
+        const confirmRegistrationToken = generateToken();
+        const unsubscribeToken = generateToken();
 
-        const user = await strapi.entityService.update('plugin::users-permissions.user', event.result.id, {
+        const user = await strapi.db.query(USER_UID).update({
+          where: { id: event.result.id },
           data: {
-            resetPasswordToken: confirmRegistrationHash,
-            unsubscribeToken: unsubscribeHash
-          }
+            resetPasswordToken: confirmRegistrationToken,
+            unsubscribeToken,
+          },
         })
 
-        const registrationLink = `${process.env.FRONTEND_URL}/potvrzeni-registrace?hash=${confirmRegistrationHash}&id=${user.id}&email=${user.email}&firstName=${user.firstName}&lastName=${user.lastName}`
+        const params = new URLSearchParams({
+          hash: confirmRegistrationToken,
+          id: String(user.id),
+          email: user.email ?? '',
+          firstName: user.firstName ?? '',
+          lastName: user.lastName ?? '',
+        })
+        const registrationLink = `${process.env.FRONTEND_URL}/potvrzeni-registrace?${params.toString()}`
         await sendEmailToNewUser({ to: user.email, link: registrationLink })
       },
-      afterCount(): void {return},
-      afterCreateMany(): void {return},
-      afterDelete(): void {return},
-      afterDeleteMany(): void {return},
-      afterFindMany(): void {return},
-      afterFindOne(): void {return},
-      afterUpdate(): void {return},
-      afterUpdateMany(): void {return},
-      beforeCount(): void {return},
-      beforeCreate(): void {return},
-      beforeCreateMany(): void {return},
-      beforeDelete(): void {return},
-      beforeDeleteMany(): void {return},
-      beforeFindMany(): void {return},
-      beforeFindOne(): void {return},
-      beforeUpdate(): void {return},
-      beforeUpdateMany(): void {return}
     });
 
     await originalBootstrap({ strapi })
